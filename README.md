@@ -102,22 +102,22 @@ The form includes a hidden honeypot field (`_gotcha`) that Formspree uses to fil
 The workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
 
 ```bash
-git remote add origin https://github.com/<your-username>/salah-breidi-site.git
+git remote add origin https://github.com/Hasfahani/salahbraidy.git
 git push -u origin main
 ```
 
 Then, on GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
 
-After about a minute, the site is live at `https://<your-username>.github.io/salah-breidi-site/`.
+After about a minute, the site is live at `https://hasfahani.github.io/salahbraidy/`.
 
-The workflow sets `SITE_URL` and `BASE_PATH` automatically, so every link works inside the `/salah-breidi-site/` sub-folder.
+The workflow sets `SITE_URL` and `BASE_PATH` automatically, so every link works inside the `/salahbraidy/` sub-folder.
 
 ---
 
 ## 6. Deploy to Cloudflare Pages (live site)
 
 1. Log in to [Cloudflare](https://dash.cloudflare.com) and go to **Workers & Pages → Create → Pages → Connect to Git**.
-2. Select the `salah-breidi-site` repository.
+2. Select the `salahbraidy` repository.
 3. Use these build settings:
    - Framework preset: **Astro**
    - Build command: `npm run build`

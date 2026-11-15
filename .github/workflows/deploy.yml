@@ -41,7 +41,7 @@ jobs:
         env:
           # e.g. https://username.github.io
           SITE_URL: ${{ steps.pages.outputs.origin }}
-          # e.g. /salah-breidi-site
+          # e.g. /salahbraidy
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
 
       - name: Upload artifact

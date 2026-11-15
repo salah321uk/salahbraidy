@@ -17,7 +17,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
 
 ## Rules
-- **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salah-breidi-site/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
+- **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salahbraidy/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
 - **Demo content:** placeholders are marked `// DEMO – CONFIRM WITH CLIENT` and/or `demo: true`. Setting `SHOW_DEMO_LABELS` in `site.ts` toggles the visible "Demo" tags. When the client confirms an item, update the value and remove its demo flag and comment.
 - **Contact form:** posts to Formspree using `contact.formspreeId`. The value `'YOUR_FORM_ID'` means demo mode (nothing is sent).
 - **Copy:** UK English. Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
@@ -29,10 +29,10 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - `npm run dev`: local development at http://localhost:4321
 - `npm run build`: must finish with zero errors or warnings
 - `npx astro check`: type check, must report 0 errors
-- Test the base path with `SITE_URL=https://example.github.io BASE_PATH=/salah-breidi-site npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
+- Test the base path with `SITE_URL=https://hasfahani.github.io BASE_PATH=/salahbraidy npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
 
 ## Deployment
-- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repo name: `salah-breidi-site`. Pages source: GitHub Actions.
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repository: `Hasfahani/salahbraidy` (always use the Hasfahani account). Pages source: GitHub Actions.
 - **Cloudflare Pages (later):** build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
 
 ## Git

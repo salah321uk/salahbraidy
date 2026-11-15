@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
  * deploys to GitHub Pages (sub-folder) and Cloudflare Pages (domain root).
  *
  *  - GitHub Pages: the workflow sets SITE_URL=https://<user>.github.io
- *                  and BASE_PATH=/salah-breidi-site
+ *                  and BASE_PATH=/salahbraidy
  *  - Cloudflare:   set SITE_URL=https://your-domain.co.uk (BASE_PATH unset = "/")
  *  - Local:        defaults below
  */
