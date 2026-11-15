@@ -1,0 +1,86 @@
+---
+/** CONTACT – form + contact details. Text from site.ts → contactPage, contact. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import LinkedInIcon from '../components/LinkedInIcon.astro';
+import DemoTag from '../components/DemoTag.astro';
+import { contact, contactPage as page, seo } from '../content/site';
+
+const crumbs = [{ label: 'Contact', href: '/contact/' }];
+---
+
+<BaseLayout title={seo.pages.contact.title} description={seo.pages.contact.description} rawTitle crumbs={crumbs}>
+  <PageHeader crumbs={crumbs} {...page.hero} />
+
+  <section class="section" aria-label="Enquiry form and contact details">
+    <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="reveal lg:col-span-8">
+        <h2 class="sr-only">Enquiry form</h2>
+        <ContactForm />
+      </div>
+
+      <aside class="lg:col-span-4" aria-labelledby="details-title">
+        <div class="reveal on-dark rounded-[var(--radius-card)] bg-navy-800 p-7 text-white lg:sticky lg:top-28" style="--reveal-delay:120ms">
+          <h2 id="details-title" class="text-2xl !text-white">{page.panelTitle}</h2>
+          <ul class="mt-6 space-y-5 text-[0.9375rem]">
+            <li class="flex gap-3.5">
+              <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <div>
+                <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Email</p>
+                <a href={`mailto:${contact.email}`} class="break-all text-white underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light">
+                  {contact.email}
+                </a>
+                <DemoTag show={contact.emailIsDemo} class="ml-1" />
+              </div>
+            </li>
+            {
+              contact.phone && (
+                <li class="flex gap-3.5">
+                  <Icon name="phone" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+                  <div>
+                    <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Phone</p>
+                    <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="text-white">
+                      {contact.phone}
+                    </a>
+                  </div>
+                </li>
+              )
+            }
+            <li class="flex gap-3.5">
+              <LinkedInIcon size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <div>
+                <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">LinkedIn</p>
+                <a href={contact.linkedin} target="_blank" rel="noopener" class="text-white underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light">
+                  View profile<span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            </li>
+            <li class="flex gap-3.5">
+              <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <div>
+                <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Location</p>
+                <p class="text-white">{contact.location}</p>
+              </div>
+            </li>
+            <li class="flex gap-3.5">
+              <Icon name="clock" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <div>
+                <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Response</p>
+                <p class="text-white">
+                  {contact.responseTime}
+                  <DemoTag show={contact.responseTimeIsDemo} class="ml-1" />
+                </p>
+              </div>
+            </li>
+          </ul>
+          <p class="mt-7 flex gap-3 border-t border-white/15 pt-6 text-sm leading-relaxed text-white/80">
+            <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-gold-light" />
+            {page.panelNote}
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

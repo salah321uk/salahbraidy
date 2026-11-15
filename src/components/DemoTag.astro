@@ -1,0 +1,28 @@
+---
+/**
+ * DemoTag – a small "Demo" label marking unconfirmed content.
+ * Hidden automatically when SHOW_DEMO_LABELS is false in site.ts.
+ */
+import { SHOW_DEMO_LABELS } from '../content/site';
+
+interface Props {
+  show?: boolean;
+  class?: string;
+  label?: string;
+}
+const { show = true, class: className = '', label = 'Demo' } = Astro.props;
+---
+
+{
+  SHOW_DEMO_LABELS && show && (
+    <span
+      class:list={[
+        'inline-flex items-center rounded-full border border-dashed border-gold-ink/60 bg-gold-100 px-2 py-1 align-middle font-sans text-[0.6875rem] leading-none font-semibold tracking-wider text-gold-ink uppercase',
+        className,
+      ]}
+      title="Demo content – to be confirmed with the client"
+    >
+      {label}
+    </span>
+  )
+}

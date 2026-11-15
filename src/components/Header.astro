@@ -1,0 +1,223 @@
+---
+/**
+ * Header – sticky top bar with logo, Services dropdown, main nav,
+ * "Instruct an Expert" button and an accessible mobile menu.
+ * Nav items come from site.ts → nav.
+ */
+import Monogram from './Monogram.astro';
+import Icon from './Icon.astro';
+import { nav, person } from '../content/site';
+import { isActive, url } from '../lib/utils';
+
+const path = Astro.url.pathname;
+const servicesActive = nav.services.some((s) => isActive(path, s.href));
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-50 border-b border-line/80 bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80"
+>
+  <div class="container-site flex h-[4.5rem] items-center justify-between gap-6">
+    <!-- Logo -->
+    <a href={url('/')} class="group flex min-w-0 items-center gap-3 rounded-sm" aria-label={`${person.name} – home`}>
+      <Monogram />
+      <span class="flex min-w-0 flex-col leading-tight">
+        <span class="truncate font-serif text-[1.125rem] font-semibold text-navy-900">{person.name}</span>
+        <span class="hidden truncate text-[0.6875rem] font-medium tracking-[0.14em] text-slate uppercase sm:block">
+          Forensic Toxicology
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        <li class="relative" data-dropdown>
+          <button
+            type="button"
+            class:list={[
+              'flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-navy-950',
+              servicesActive ? 'text-navy-950' : 'text-slate',
+            ]}
+            aria-expanded="false"
+            aria-controls="services-menu"
+            data-dropdown-button
+          >
+            Services
+            <Icon name="chevron-down" size={16} class="transition-transform duration-200" />
+          </button>
+          <div
+            id="services-menu"
+            class="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-200 data-[open=true]:visible data-[open=true]:opacity-100"
+            data-dropdown-menu
+          >
+            <ul class="card overflow-hidden p-2 shadow-[0_18px_40px_-18px_rgb(12_29_56/0.35)]">
+              {
+                nav.services.map((item) => (
+                  <li>
+                    <a
+                      href={url(item.href)}
+                      class="block rounded-md px-4 py-3 transition-colors hover:bg-ivory"
+                      aria-current={isActive(path, item.href) ? 'page' : undefined}
+                    >
+                      <span class="block font-semibold text-navy-900">{item.label}</span>
+                      <span class="block text-sm text-slate">{item.description}</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+        {
+          nav.main.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class:list={[
+                  'relative rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-navy-950',
+                  isActive(path, item.href) ? 'text-navy-950' : 'text-slate',
+                ]}
+                aria-current={isActive(path, item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={url(nav.cta.href)} class="btn btn-primary hidden !min-h-11 !px-5 sm:inline-flex">{nav.cta.label}</a>
+
+      <!-- Mobile menu toggle -->
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-ivory-200 lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-menu-button
+      >
+        <span data-icon-open><Icon name="menu" size={24} /></span>
+        <span data-icon-close hidden><Icon name="x" size={24} /></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div id="mobile-menu" class="border-t border-line bg-ivory lg:hidden" hidden data-menu>
+    <nav aria-label="Mobile" class="container-site max-h-[calc(100dvh-4.5rem)] overflow-y-auto py-6">
+      <p class="mb-2 text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Services</p>
+      <ul class="mb-6 divide-y divide-line border-y border-line">
+        {
+          nav.services.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class="flex items-center justify-between py-4 font-serif text-xl text-navy-900"
+                aria-current={isActive(path, item.href) ? 'page' : undefined}
+              >
+                {item.label}
+                <Icon name="chevron-right" size={18} class="text-gold-ink" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <ul class="mb-8 divide-y divide-line border-y border-line">
+        {
+          nav.main.map((item) => (
+            <li>
+              <a
+                href={url(item.href)}
+                class="flex items-center justify-between py-4 font-serif text-xl text-navy-900"
+                aria-current={isActive(path, item.href) ? 'page' : undefined}
+              >
+                {item.label}
+                <Icon name="chevron-right" size={18} class="text-gold-ink" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <a href={url(nav.cta.href)} class="btn btn-primary w-full">{nav.cta.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // --- Services dropdown (desktop) -----------------------------------------
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  if (dropdown) {
+    const button = dropdown.querySelector<HTMLButtonElement>('[data-dropdown-button]')!;
+    const menu = dropdown.querySelector<HTMLElement>('[data-dropdown-menu]')!;
+    const chevron = button.querySelector('svg');
+    let closeTimer: number | undefined;
+
+    const setOpen = (open: boolean) => {
+      button.setAttribute('aria-expanded', String(open));
+      menu.dataset.open = String(open);
+      chevron?.classList.toggle('rotate-180', open);
+    };
+
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+
+    // Hover support for mouse users
+    const hoverable = window.matchMedia('(hover: hover)').matches;
+    if (hoverable) {
+      dropdown.addEventListener('mouseenter', () => {
+        window.clearTimeout(closeTimer);
+        setOpen(true);
+      });
+      dropdown.addEventListener('mouseleave', () => {
+        closeTimer = window.setTimeout(() => setOpen(false), 150);
+      });
+    }
+
+    // Close on Escape or when focus / clicks move elsewhere
+    dropdown.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        setOpen(false);
+        button.focus();
+      }
+    });
+    dropdown.addEventListener('focusout', (e) => {
+      if (!dropdown.contains(e.relatedTarget as Node)) setOpen(false);
+    });
+    document.addEventListener('click', (e) => {
+      if (!dropdown.contains(e.target as Node)) setOpen(false);
+    });
+  }
+
+  // --- Mobile menu ----------------------------------------------------------
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const mobileMenu = document.querySelector<HTMLElement>('[data-menu]');
+  if (menuButton && mobileMenu) {
+    const iconOpen = menuButton.querySelector<HTMLElement>('[data-icon-open]')!;
+    const iconClose = menuButton.querySelector<HTMLElement>('[data-icon-close]')!;
+
+    const setMenu = (open: boolean) => {
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      mobileMenu.hidden = !open;
+      iconOpen.hidden = open;
+      iconClose.hidden = !open;
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !mobileMenu.hidden) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    // Close when resizing up to desktop, or after following an in-page link
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && setMenu(false));
+    mobileMenu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setMenu(false);
+    });
+  }
+</script>

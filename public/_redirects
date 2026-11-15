@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects – https://developers.cloudflare.com/pages/configuration/redirects/
+# Friendly short URLs
+/instruct     /contact/?service=expert-witness  302
+/cv           /cv/salah-breidi-cv.pdf           302
+/services     /expert-witness/                  301

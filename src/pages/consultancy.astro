@@ -1,0 +1,71 @@
+---
+/** LABORATORY & QUALITY CONSULTANCY – text from site.ts → consultancy. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Steps from '../components/Steps.astro';
+import CTA from '../components/CTA.astro';
+import { consultancy as page, seo } from '../content/site';
+
+const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
+---
+
+<BaseLayout title={seo.pages.consultancy.title} description={seo.pages.consultancy.description} crumbs={crumbs}>
+  <PageHeader crumbs={crumbs} {...page.hero} />
+
+  <!-- Who it is for -->
+  <section class="section" aria-labelledby="audience-title">
+    <div class="container-site">
+      <SectionHeading id="audience-title" title={page.audience.title} />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {page.audience.items.map((item, i) => <FeatureCard {...item} delay={i * 70} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section border-y border-line bg-paper" aria-labelledby="lab-services-title">
+    <div class="container-site">
+      <SectionHeading id="lab-services-title" eyebrow="What is provided" title={page.services.title} text={page.services.intro} />
+      <div class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+        {page.services.items.map((s, i) => <FeatureCard {...s} variant="plain" delay={(i % 3) * 70} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical expertise -->
+  <section class="section" aria-labelledby="expertise-title">
+    <div class="container-site">
+      <SectionHeading id="expertise-title" eyebrow="Expertise" title={page.expertise.title} />
+      <div class="mt-10 grid gap-6 lg:grid-cols-3">
+        {
+          page.expertise.groups.map((g, i) => (
+            <div class:list={['card reveal p-7', i === 2 && 'lg:col-span-1']} style={`--reveal-delay:${i * 80}ms`}>
+              <h3 class="font-sans text-xs font-semibold tracking-[0.16em] !text-gold-ink uppercase">{g.label}</h3>
+              <ul class="mt-5 flex flex-wrap gap-2">
+                {g.items.map((item) => (
+                  <li class="rounded-full border border-line-strong bg-ivory px-3.5 py-1.5 text-sm font-medium text-navy-800">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Engagement model -->
+  <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="engagement-title">
+    <div class="container-site">
+      <SectionHeading id="engagement-title" eyebrow="Engagement" title={page.engagement.title} text={page.engagement.intro} />
+      <div class="mt-12">
+        <Steps steps={page.engagement.steps} />
+      </div>
+    </div>
+  </section>
+
+  <CTA {...page.cta} />
+</BaseLayout>

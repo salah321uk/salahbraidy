@@ -1,0 +1,117 @@
+---
+/** EXPERT WITNESS SERVICES – text from site.ts → expertWitness and faqs. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Steps from '../components/Steps.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
+import DemoTag from '../components/DemoTag.astro';
+import { expertWitness as page, faqs, seo } from '../content/site';
+import { faqSchema } from '../lib/schema';
+import { url } from '../lib/utils';
+
+const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
+---
+
+<BaseLayout
+  title={seo.pages.expertWitness.title}
+  description={seo.pages.expertWitness.description}
+  crumbs={crumbs}
+  jsonLd={[faqSchema(faqs)]}
+>
+  <PageHeader crumbs={crumbs} {...page.hero} />
+
+  <!-- Who it is for -->
+  <section class="section" aria-labelledby="audience-title">
+    <div class="container-site">
+      <SectionHeading id="audience-title" title={page.audience.title} />
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {page.audience.items.map((item, i) => <FeatureCard {...item} delay={i * 70} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section border-y border-line bg-paper" aria-labelledby="ew-services-title">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <SectionHeading id="ew-services-title" eyebrow="What is provided" title={page.services.title} text={page.services.intro} />
+        </div>
+      </div>
+      <ul class="divide-y divide-line border-y border-line lg:col-span-8">
+        {
+          page.services.items.map((s, i) => (
+            <li class="reveal flex gap-5 py-7 sm:gap-7" style={`--reveal-delay:${i * 60}ms`}>
+              <span class="icon-tile">
+                <Icon name={s.icon} size={22} />
+              </span>
+              <div>
+                <h3 class="text-xl sm:text-2xl">
+                  {s.title}
+                  {s.demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}
+                </h3>
+                <p class="mt-2 text-slate">{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Case areas -->
+  <section class="section" aria-labelledby="areas-title">
+    <div class="container-site">
+      <SectionHeading id="areas-title" title={page.caseAreas.title} demo={page.caseAreas.demo} />
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {
+          page.caseAreas.items.map((a, i) => (
+            <li class="card reveal flex items-center gap-4 p-5 lg:flex-col lg:items-start" style={`--reveal-delay:${i * 60}ms`}>
+              <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-gold-ink" />
+              <span class="font-serif text-lg leading-snug text-navy-900">{a.label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How to instruct -->
+  <section class="section border-y border-line bg-ivory-200/60" aria-labelledby="process-title">
+    <div class="container-site">
+      <SectionHeading id="process-title" eyebrow="Process" title={page.process.title} text={page.process.intro} />
+      <div class="mt-12">
+        <Steps steps={page.process.steps} />
+      </div>
+
+      <div class="card reveal mt-14 flex flex-col gap-6 p-7 md:flex-row md:items-center md:justify-between md:p-9">
+        <div class="max-w-2xl">
+          <h3 class="text-2xl">
+            {page.fees.title}
+            {page.fees.demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}
+          </h3>
+          <p class="mt-2 text-slate">{page.fees.text}</p>
+        </div>
+        <a href={url(page.hero.cta.href)} class="btn btn-primary shrink-0">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section" aria-labelledby="faq-title">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <SectionHeading id="faq-title" eyebrow="FAQ" title={page.faqTitle} />
+      </div>
+      <div class="lg:col-span-8">
+        <FAQ items={faqs} />
+      </div>
+    </div>
+  </section>
+
+  <CTA {...page.cta} />
+</BaseLayout>

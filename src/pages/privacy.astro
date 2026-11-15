@@ -1,0 +1,38 @@
+---
+/** PRIVACY POLICY – text from site.ts → privacy. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DemoTag from '../components/DemoTag.astro';
+import { contact, person, privacy as page, seo } from '../content/site';
+
+const crumbs = [{ label: 'Privacy policy', href: '/privacy/' }];
+---
+
+<BaseLayout title={seo.pages.privacy.title} description={seo.pages.privacy.description} crumbs={crumbs}>
+  <PageHeader crumbs={crumbs} eyebrow="Legal" title="Privacy policy" text={page.intro}>
+    <p class="reveal mt-4 flex flex-wrap items-center gap-2 text-sm text-slate">
+      Last updated {page.updated}
+      <DemoTag show={page.demo} label="Draft – review before launch" />
+    </p>
+  </PageHeader>
+
+  <section class="section">
+    <div class="container-site">
+      <div class="prose-site">
+        {
+          page.sections.map((s, i) => (
+            <>
+              <h2 class:list={[i === 0 && '!mt-0']}>{`${i + 1}. ${s.title}`}</h2>
+              {s.body.map((p) => <p>{p}</p>)}
+            </>
+          ))
+        }
+        <h2>{`${page.sections.length + 1}. ${page.contactTitle}`}</h2>
+        <p>
+          For any question about this policy or your personal data, contact {person.name} at{' '}
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

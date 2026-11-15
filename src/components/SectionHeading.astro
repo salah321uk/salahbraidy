@@ -1,0 +1,24 @@
+---
+/** SectionHeading – eyebrow + H2 + optional intro, used to open each section. */
+import DemoTag from './DemoTag.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  text?: string;
+  align?: 'left' | 'center';
+  demo?: boolean;
+  id?: string;
+  dark?: boolean;
+}
+const { eyebrow, title, text, align = 'left', demo = false, id, dark = false } = Astro.props;
+---
+
+<div class:list={['reveal max-w-2xl', align === 'center' && 'mx-auto text-center']}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={id} class:list={['text-3xl sm:text-4xl', eyebrow && 'mt-4', dark && '!text-white']}>
+    {title}
+    {demo && <DemoTag class="ml-2 -translate-y-1" />}
+  </h2>
+  {text && <p class:list={['mt-4 text-lg', dark ? 'text-white/75' : 'text-slate', align === 'center' && 'mx-auto']}>{text}</p>}
+</div>

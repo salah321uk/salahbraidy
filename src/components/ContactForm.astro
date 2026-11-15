@@ -1,0 +1,247 @@
+---
+/**
+ * ContactForm – posts to Formspree (ID set in site.ts → contact.formspreeId).
+ * Features: client-side validation, accessible error messages, honeypot spam
+ * field, loading / success / error states, and a demo mode that sends nothing
+ * while the Formspree ID is still the placeholder.
+ * The ?service= query string (e.g. /contact/?service=training) pre-selects
+ * the service.
+ */
+import Icon from './Icon.astro';
+import { contact, contactPage } from '../content/site';
+import { url } from '../lib/utils';
+
+const { form } = contactPage;
+const isConfigured = Boolean(contact.formspreeId) && contact.formspreeId !== 'YOUR_FORM_ID';
+const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : '#';
+---
+
+<form
+  id="contact-form"
+  action={action}
+  method="POST"
+  novalidate
+  data-configured={String(isConfigured)}
+  class="card relative p-6 sm:p-8 md:p-10"
+  aria-describedby="form-required-note"
+>
+  <p id="form-required-note" class="mb-7 text-sm text-slate">
+    Fields marked <span class="text-gold-ink" aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.
+  </p>
+
+  <div class="grid gap-6 sm:grid-cols-2">
+    <div>
+      <label for="name" class="field-label">Name <span class="text-gold-ink" aria-hidden="true">*</span></label>
+      <input id="name" name="name" type="text" autocomplete="name" required class="field" aria-describedby="name-error" />
+      <p id="name-error" class="field-error" hidden>Please enter your name.</p>
+    </div>
+    <div>
+      <label for="organisation" class="field-label">Organisation</label>
+      <input id="organisation" name="organisation" type="text" autocomplete="organization" class="field" />
+    </div>
+    <div>
+      <label for="email" class="field-label">Email <span class="text-gold-ink" aria-hidden="true">*</span></label>
+      <input id="email" name="email" type="email" autocomplete="email" required class="field" aria-describedby="email-error" />
+      <p id="email-error" class="field-error" hidden>Please enter a valid email address.</p>
+    </div>
+    <div>
+      <label for="phone" class="field-label">Phone</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" class="field" />
+    </div>
+    <div>
+      <label for="service" class="field-label">Service needed <span class="text-gold-ink" aria-hidden="true">*</span></label>
+      <select id="service" name="service" required class="field appearance-none bg-[length:1rem] bg-[right_0.9rem_center] bg-no-repeat pr-10" aria-describedby="service-error" style="background-image:url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2312284a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E&quot;)">
+        <option value="">Please select</option>
+        {form.serviceOptions.map((o) => <option value={o.value}>{o.label}</option>)}
+      </select>
+      <p id="service-error" class="field-error" hidden>Please choose a service.</p>
+    </div>
+    <div>
+      <label for="deadline" class="field-label">Deadline or hearing date</label>
+      <input id="deadline" name="deadline" type="text" placeholder="e.g. 14 March, or 'urgent'" class="field" />
+    </div>
+    <div class="sm:col-span-2">
+      <label for="message" class="field-label">Message <span class="text-gold-ink" aria-hidden="true">*</span></label>
+      <textarea
+        id="message"
+        name="message"
+        rows="6"
+        required
+        minlength="10"
+        class="field min-h-40 resize-y"
+        aria-describedby="message-hint message-error"
+      ></textarea>
+      <p id="message-hint" class="mt-1.5 text-sm text-slate">
+        A brief outline only: type of proceedings, the questions for the expert and timescales.
+      </p>
+      <p id="message-error" class="field-error" hidden>Please enter a short message (at least 10 characters).</p>
+    </div>
+
+    <!-- Honeypot: hidden from people, tempting for bots. Formspree ignores submissions with it filled. -->
+    <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+      <label for="_gotcha">Leave this field empty</label>
+      <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="_subject" value="New website enquiry" />
+
+    <div class="space-y-4 sm:col-span-2">
+      <div>
+        <div class="flex items-start gap-3">
+          <input
+            id="confidential"
+            name="confidential_confirmed"
+            type="checkbox"
+            value="yes"
+            required
+            class="mt-1 h-5 w-5 shrink-0 accent-navy-800"
+            aria-describedby="confidential-error"
+          />
+          <label for="confidential" class="text-[0.9375rem] text-ink">
+            {form.confidentialityLabel} <span class="text-gold-ink" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <p id="confidential-error" class="field-error pl-8" hidden>Please confirm before sending.</p>
+      </div>
+      <div>
+        <div class="flex items-start gap-3">
+          <input
+            id="consent"
+            name="privacy_consent"
+            type="checkbox"
+            value="yes"
+            required
+            class="mt-1 h-5 w-5 shrink-0 accent-navy-800"
+            aria-describedby="consent-error"
+          />
+          <label for="consent" class="text-[0.9375rem] text-ink">
+            {form.consentLabel} <a href={url('/privacy/')} class="link">privacy policy</a>.
+            <span class="text-gold-ink" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <p id="consent-error" class="field-error pl-8" hidden>Please agree to the privacy policy.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="btn btn-primary sm:min-w-52" data-submit>
+      <span data-submit-label>{form.submitLabel}</span>
+      <Icon name="arrow-right" size={18} />
+    </button>
+    <p class="flex items-center gap-2 text-sm text-slate">
+      <Icon name="lock" size={16} class="text-gold-ink" />
+      Your details are used only to reply to your enquiry.
+    </p>
+  </div>
+
+  <!-- Status messages (announced to screen readers) -->
+  <div aria-live="polite" class="mt-6 empty:hidden" data-status></div>
+
+  <template id="status-success">
+    <div class="flex gap-4 rounded-md border border-[#2f6b4f]/30 bg-[#edf6f0] p-5 text-[#1f4d38]" role="status" tabindex="-1">
+      <Icon name="circle-check" size={24} class="mt-0.5 shrink-0" />
+      <div>
+        <p class="font-semibold">{form.successTitle}</p>
+        <p class="mt-1 text-[0.9375rem]">{form.successText}</p>
+        <p class="mt-2 text-sm font-semibold" data-demo-note hidden>{form.demoText}</p>
+      </div>
+    </div>
+  </template>
+  <template id="status-error">
+    <div class="rounded-md border border-[#a3261b]/30 bg-[#fbeeec] p-5 text-[#7d1d14]" role="alert">
+      <p class="font-semibold">Message not sent</p>
+      <p class="mt-1 text-[0.9375rem]">
+        {form.errorText} <a href={`mailto:${contact.email}`} class="font-semibold underline">{contact.email}</a>
+      </p>
+    </div>
+  </template>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const defaultLabel = submitLabel.textContent;
+    const configured = form.dataset.configured === 'true';
+
+    // Pre-select the service from ?service=…
+    const service = new URLSearchParams(window.location.search).get('service');
+    const select = form.querySelector<HTMLSelectElement>('#service');
+    if (service && select && [...select.options].some((o) => o.value === service)) select.value = service;
+
+    const fields = ['name', 'email', 'service', 'message', 'confidential', 'consent']
+      .map((id) => form.querySelector<HTMLInputElement>(`#${id}`))
+      .filter((el): el is HTMLInputElement => Boolean(el));
+
+    const isValid = (el: HTMLInputElement) => {
+      if (el.type === 'checkbox') return el.checked;
+      if (el.id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim());
+      if (el.id === 'message') return el.value.trim().length >= 10;
+      return el.value.trim().length > 0;
+    };
+
+    const showError = (el: HTMLInputElement, show: boolean) => {
+      el.setAttribute('aria-invalid', String(show));
+      const err = form.querySelector<HTMLElement>(`#${el.id}-error`);
+      if (err) err.hidden = !show;
+    };
+
+    // Re-validate a field once the user has interacted with it
+    fields.forEach((el) => {
+      const evt = el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'blur';
+      el.addEventListener(evt, () => showError(el, !isValid(el)));
+      el.addEventListener('input', () => {
+        if (el.getAttribute('aria-invalid') === 'true') showError(el, !isValid(el));
+      });
+    });
+
+    const showStatus = (id: 'status-success' | 'status-error', demo = false) => {
+      const tpl = document.querySelector<HTMLTemplateElement>(`#${id}`)!;
+      status.replaceChildren(tpl.content.cloneNode(true));
+      const note = status.querySelector<HTMLElement>('[data-demo-note]');
+      if (note) note.hidden = !demo;
+      status.querySelector<HTMLElement>('[tabindex="-1"]')?.focus();
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.replaceChildren();
+
+      const invalid = fields.filter((el) => !isValid(el));
+      fields.forEach((el) => showError(el, invalid.includes(el)));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+
+      submit.disabled = true;
+      submitLabel.textContent = 'Sending…';
+
+      try {
+        if (!configured) {
+          // Demo mode – nothing is sent.
+          await new Promise((r) => setTimeout(r, 600));
+          form.reset();
+          showStatus('status-success', true);
+          return;
+        }
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+        form.reset();
+        showStatus('status-success');
+      } catch {
+        showStatus('status-error');
+      } finally {
+        submit.disabled = false;
+        submitLabel.textContent = defaultLabel;
+      }
+    });
+  }
+</script>

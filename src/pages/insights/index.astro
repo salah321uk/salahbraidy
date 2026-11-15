@@ -1,0 +1,44 @@
+---
+/** INSIGHTS INDEX – lists Markdown articles from src/content/insights/. */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import InsightCard from '../../components/InsightCard.astro';
+import CTA from '../../components/CTA.astro';
+import { insightsPage as page, seo } from '../../content/site';
+import { readingTime } from '../../lib/utils';
+
+const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const crumbs = [{ label: 'Insights', href: '/insights/' }];
+---
+
+<BaseLayout title={seo.pages.insights.title} description={seo.pages.insights.description} crumbs={crumbs}>
+  <PageHeader crumbs={crumbs} {...page.hero} />
+
+  <section class="section" aria-label="Articles">
+    <div class="container-site">
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          posts.map((p, i) => (
+            <InsightCard
+              title={p.data.title}
+              description={p.data.description}
+              href={`/insights/${p.id}/`}
+              date={p.data.date}
+              tags={p.data.tags}
+              minutes={readingTime(p.body)}
+              demo={p.data.demo}
+              delay={(i % 3) * 80}
+              headingLevel="h2"
+            />
+          ))
+        }
+      </div>
+      <p class="reveal mt-12 max-w-2xl text-sm text-slate">{page.disclaimer}</p>
+    </div>
+  </section>
+
+  <CTA {...page.postCta} secondary={{ label: 'Expert witness services', href: '/expert-witness/' }} />
+</BaseLayout>

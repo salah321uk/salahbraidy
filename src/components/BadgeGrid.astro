@@ -1,0 +1,46 @@
+---
+/**
+ * BadgeGrid – credentials as text badges (no third-party logos).
+ *  - variant "row":  compact logo-style strip (home page)
+ *  - variant "grid": cards with the full name and a short explanation (About)
+ */
+interface Badge {
+  short: string;
+  name: string;
+  year?: string;
+  text?: string;
+}
+interface Props {
+  items: Badge[];
+  variant?: 'row' | 'grid';
+}
+const { items, variant = 'grid' } = Astro.props;
+---
+
+{
+  variant === 'row' ? (
+    <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-3 lg:grid-cols-6">
+      {items.map((b, i) => (
+        <li class="reveal flex flex-col items-center justify-center bg-paper px-4 py-6 text-center" style={`--reveal-delay:${i * 50}ms`}>
+          <span class="font-serif text-xl font-semibold tracking-wide text-navy-800">{b.short}</span>
+          <span class="mt-1.5 text-xs leading-snug text-slate">{b.name}</span>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {items.map((b, i) => (
+        <li class="card reveal flex gap-5 p-6" style={`--reveal-delay:${(i % 3) * 70}ms`}>
+          <span class="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-md border border-gold/60 bg-gold-100 px-2 font-serif text-[0.9375rem] font-semibold text-navy-800">
+            {b.short}
+          </span>
+          <div>
+            <h3 class="font-sans text-base leading-snug font-semibold text-navy-900">{b.name}</h3>
+            {b.year && <p class="mt-1 text-sm font-medium text-gold-ink">Since {b.year}</p>}
+            {b.text && <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-slate">{b.text}</p>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}

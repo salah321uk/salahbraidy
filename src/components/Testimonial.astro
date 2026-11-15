@@ -1,0 +1,24 @@
+---
+/** Testimonial – quote card. Roles only; never names without consent. */
+import Icon from './Icon.astro';
+import DemoTag from './DemoTag.astro';
+
+interface Props {
+  quote: string;
+  role: string;
+  demo?: boolean;
+  delay?: number;
+}
+const { quote, role, demo = false, delay = 0 } = Astro.props;
+---
+
+<figure class="card reveal relative flex h-full flex-col p-7 md:p-8" style={`--reveal-delay:${delay}ms`}>
+  <Icon name="quote" size={30} strokeWidth={1.25} class="text-gold" />
+  <blockquote class="mt-4 flex-1 font-serif text-[1.1875rem] leading-relaxed text-navy-900">
+    <p>{quote}</p>
+  </blockquote>
+  <figcaption class="mt-6 flex items-center justify-between gap-3 border-t border-line pt-5">
+    <span class="text-sm font-semibold text-slate">{role}</span>
+    <DemoTag show={demo} />
+  </figcaption>
+</figure>

@@ -1,0 +1,88 @@
+---
+/** INSIGHTS ARTICLE – one page per Markdown file in src/content/insights/. */
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AuthorBox from '../../components/AuthorBox.astro';
+import DemoTag from '../../components/DemoTag.astro';
+import Icon from '../../components/Icon.astro';
+import CTA from '../../components/CTA.astro';
+import { insightsPage, person } from '../../content/site';
+import { articleSchema } from '../../lib/schema';
+import { formatDate, readingTime, url } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights', ({ data }) => !data.hidden);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/insights/${post.id}/`;
+const minutes = readingTime(post.body);
+const crumbs = [
+  { label: 'Insights', href: '/insights/' },
+  { label: post.data.title, href: path },
+];
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={post.data.date}
+  modifiedTime={post.data.updated}
+  crumbs={crumbs}
+  jsonLd={[articleSchema({ ...post.data, path }, Astro.site)]}
+>
+  <article>
+    <header class="relative overflow-hidden border-b border-line bg-ivory-200/60">
+      <div
+        class="pattern-molecule pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)] md:block"
+        aria-hidden="true"
+      >
+      </div>
+      <div class="container-site relative py-12 md:py-16 lg:py-20">
+        <Breadcrumbs crumbs={crumbs} />
+        <div class="mt-10 max-w-3xl md:mt-12">
+          <div class="reveal flex flex-wrap items-center gap-2">
+            {
+              post.data.tags.map((t) => (
+                <span class="rounded-full bg-navy-100 px-2.5 py-1 text-xs leading-none font-semibold text-navy-800">{t}</span>
+              ))
+            }
+            <DemoTag show={post.data.demo} label="Draft for client approval" />
+          </div>
+          <h1 class="reveal mt-6 text-4xl leading-tight sm:text-5xl" style="--reveal-delay:80ms">{post.data.title}</h1>
+          <p class="lead reveal mt-6" style="--reveal-delay:140ms">{post.data.description}</p>
+          <p class="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate" style="--reveal-delay:200ms">
+            <span class="font-semibold text-navy-900">{person.name}</span>
+            <span class="flex items-center gap-1.5">
+              <Icon name="calendar" size={16} class="text-gold-ink" />
+              <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+            </span>
+            <span class="flex items-center gap-1.5">
+              <Icon name="clock" size={16} class="text-gold-ink" />
+              {minutes} min read
+            </span>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="container-site section">
+      <div class="prose-site mx-auto">
+        <Content />
+      </div>
+      <div class="mx-auto mt-14 max-w-[var(--container-prose)] space-y-8">
+        <AuthorBox />
+        <a href={url('/insights/')} class="link inline-flex items-center gap-2 font-semibold">
+          <Icon name="arrow-right" size={17} class="rotate-180" />
+          All insights
+        </a>
+      </div>
+    </div>
+  </article>
+
+  <CTA {...insightsPage.postCta} />
+</BaseLayout>

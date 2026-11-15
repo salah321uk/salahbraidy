@@ -1,0 +1,80 @@
+---
+/**
+ * Hero – home page introduction: name, post-nominals, title, promise,
+ * two calls to action and the headshot (or "SB" monogram placeholder).
+ */
+import Monogram from './Monogram.astro';
+import Icon from './Icon.astro';
+import DemoTag from './DemoTag.astro';
+import { home, person } from '../content/site';
+import { url } from '../lib/utils';
+
+const { hero } = home;
+---
+
+<section class="relative overflow-hidden border-b border-line">
+  <!-- Background accent: subtle molecular pattern fading out to the left -->
+  <div
+    class="pattern-molecule pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-60 [mask-image:linear-gradient(to_left,black,transparent)] lg:block"
+    aria-hidden="true"
+  >
+  </div>
+
+  <div class="container-site relative grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-16 lg:py-28">
+    <div class="lg:col-span-7">
+      <p class="eyebrow reveal">{hero.eyebrow}</p>
+      <h1 class="reveal mt-6 text-[2.625rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]" style="--reveal-delay:80ms">
+        {person.name}
+      </h1>
+      <p
+        class="reveal mt-4 font-sans text-sm font-semibold tracking-[0.12em] text-gold-ink sm:text-[0.9375rem]"
+        style="--reveal-delay:140ms"
+      >
+        {person.postNominals}
+      </p>
+      <p
+        class="reveal mt-7 font-serif text-[1.5rem] leading-snug text-navy-800 sm:text-[1.875rem]"
+        style="--reveal-delay:200ms"
+      >
+        {person.jobTitle}
+      </p>
+      <p class="lead reveal mt-5" style="--reveal-delay:260ms">{person.promise}</p>
+
+      <div class="reveal mt-9 flex flex-col gap-3 sm:flex-row" style="--reveal-delay:320ms">
+        <a href={url(hero.primaryCta.href)} class="btn btn-primary">
+          {hero.primaryCta.label}
+          <Icon name="arrow-right" size={18} />
+        </a>
+        <a href={url(hero.secondaryCta.href)} class="btn btn-secondary">{hero.secondaryCta.label}</a>
+      </div>
+      <p class="reveal mt-6 flex items-center gap-2 text-sm text-slate" style="--reveal-delay:380ms">
+        <Icon name="map-pin" size={16} class="text-gold-ink" />
+        {hero.note}
+      </p>
+    </div>
+
+    <!-- Portrait / monogram -->
+    <div class="reveal lg:col-span-5" style="--reveal-delay:200ms">
+      <div class="relative mx-auto max-w-[22rem] lg:max-w-none">
+        <div class="absolute -top-4 -right-4 h-full w-full rounded-[var(--radius-card)] border border-gold/50" aria-hidden="true"></div>
+        <div class="relative aspect-[5/6] overflow-hidden rounded-[var(--radius-card)] bg-navy-900 shadow-[0_30px_60px_-30px_rgb(12_29_56/0.55)]">
+          {
+            person.headshot ? (
+              <img
+                src={url(person.headshot)}
+                alt={person.headshotAlt}
+                width="800"
+                height="960"
+                class="h-full w-full object-cover"
+                fetchpriority="high"
+              />
+            ) : (
+              <Monogram size="lg" />
+            )
+          }
+        </div>
+        {!person.headshot && <DemoTag class="absolute bottom-3 left-3" label="Photo placeholder" />}
+      </div>
+    </div>
+  </div>
+</section>

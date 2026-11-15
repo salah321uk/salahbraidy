@@ -1,0 +1,109 @@
+---
+/**
+ * Footer – short bio, service links, contact details, LinkedIn,
+ * copyright, privacy link and website credit.
+ */
+import Monogram from './Monogram.astro';
+import Icon from './Icon.astro';
+import LinkedInIcon from './LinkedInIcon.astro';
+import DemoTag from './DemoTag.astro';
+import { contact, credit, footer, nav, person } from '../content/site';
+import { url } from '../lib/utils';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="on-dark relative overflow-hidden bg-navy-950 text-white/80">
+  <div class="container-site grid gap-12 py-16 md:grid-cols-12 md:py-20">
+    <!-- Brand -->
+    <div class="md:col-span-5">
+      <a href={url('/')} class="inline-flex items-center gap-3 rounded-sm">
+        <Monogram />
+        <span class="font-serif text-xl font-semibold text-white">{person.name}</span>
+      </a>
+      <p class="mt-2 text-sm tracking-wide text-gold-light">{person.postNominals}</p>
+      <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">{footer.bio}</p>
+    </div>
+
+    <!-- Services -->
+    <div class="md:col-span-3">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-light uppercase">Services</h2>
+      <ul class="mt-5 space-y-3 text-[0.9375rem]">
+        {
+          nav.services.map((s) => (
+            <li>
+              <a href={url(s.href)} class="transition-colors hover:text-white">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+        {
+          nav.main.map((s) => (
+            <li>
+              <a href={url(s.href)} class="transition-colors hover:text-white">
+                {s.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- Contact -->
+    <div class="md:col-span-4">
+      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-light uppercase">Contact</h2>
+      <ul class="mt-5 space-y-3 text-[0.9375rem]">
+        <li class="flex items-start gap-3">
+          <Icon name="mail" size={18} class="mt-1 shrink-0 text-gold-light" />
+          <span>
+            <a href={`mailto:${contact.email}`} class="break-all transition-colors hover:text-white">{contact.email}</a>
+            <DemoTag show={contact.emailIsDemo} class="ml-1" />
+          </span>
+        </li>
+        {
+          contact.phone && (
+            <li class="flex items-start gap-3">
+              <Icon name="phone" size={18} class="mt-1 shrink-0 text-gold-light" />
+              <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="transition-colors hover:text-white">
+                {contact.phone}
+              </a>
+            </li>
+          )
+        }
+        <li class="flex items-start gap-3">
+          <Icon name="map-pin" size={18} class="mt-1 shrink-0 text-gold-light" />
+          <span>{contact.location}</span>
+        </li>
+        <li class="flex items-start gap-3">
+          <LinkedInIcon size={18} class="mt-1 shrink-0 text-gold-light" />
+          <a href={contact.linkedin} class="transition-colors hover:text-white" rel="noopener" target="_blank">
+            LinkedIn profile<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div
+      class="container-site flex flex-col gap-3 py-6 text-[0.8125rem] text-white/70 md:flex-row md:items-center md:justify-between"
+    >
+      <p>&copy; {year} {person.name}. All rights reserved.</p>
+      <ul class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <li><a href={url('/privacy/')} class="transition-colors hover:text-white">Privacy policy</a></li>
+        <li>
+          {
+            credit.url ? (
+              <a href={credit.url} class="transition-colors hover:text-white" rel="noopener">
+                {credit.label}
+              </a>
+            ) : (
+              <span>{credit.label}</span>
+            )
+          }
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>

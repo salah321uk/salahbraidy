@@ -1,0 +1,44 @@
+---
+/** CTA – navy call-to-action band that closes every page. */
+import Icon from './Icon.astro';
+import { url } from '../lib/utils';
+
+interface Link {
+  label: string;
+  href: string;
+}
+interface Props {
+  title: string;
+  text?: string;
+  primary: Link;
+  secondary?: Link;
+}
+const { title, text, primary, secondary } = Astro.props;
+---
+
+<section class="on-dark relative overflow-hidden bg-navy-800 text-white" aria-labelledby="cta-title">
+  <div
+    class="pattern-molecule pointer-events-none absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_right,black,transparent_70%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <div class="container-site relative grid items-center gap-10 py-16 md:py-24 lg:grid-cols-12">
+    <div class="reveal lg:col-span-7">
+      <h2 id="cta-title" class="text-3xl !text-white sm:text-4xl lg:text-[2.75rem]">{title}</h2>
+      {text && <p class="mt-5 max-w-xl text-lg text-white/80">{text}</p>}
+    </div>
+    <div class="reveal flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end" style="--reveal-delay:120ms">
+      <a href={url(primary.href)} class="btn btn-gold">
+        {primary.label}
+        <Icon name="arrow-right" size={18} />
+      </a>
+      {
+        secondary && (
+          <a href={url(secondary.href)} class="btn btn-ghost-light">
+            {secondary.label}
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>

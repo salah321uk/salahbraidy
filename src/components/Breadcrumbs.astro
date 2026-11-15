@@ -1,0 +1,36 @@
+---
+/**
+ * Breadcrumbs – visual trail for inner pages. The matching BreadcrumbList
+ * JSON-LD is added by BaseLayout from the same `crumbs` array.
+ */
+import Icon from './Icon.astro';
+import { url } from '../lib/utils';
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  crumbs: Crumb[];
+}
+const { crumbs } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+---
+
+<nav aria-label="Breadcrumb">
+  <ol class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-slate">
+    {
+      trail.map((c, i) => (
+        <li class="flex items-center gap-2">
+          {i > 0 && <Icon name="chevron-right" size={14} class="text-gold-ink" />}
+          {i === trail.length - 1 ? (
+            <span aria-current="page" class="text-navy-900">
+              {c.label}
+            </span>
+          ) : (
+            <a href={url(c.href)} class="underline-offset-4 hover:text-navy-900 hover:underline">
+              {c.label}
+            </a>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
