@@ -11,7 +11,7 @@ import BadgeGrid from '../components/BadgeGrid.astro';
 import Testimonial from '../components/Testimonial.astro';
 import InsightCard from '../components/InsightCard.astro';
 import CTA from '../components/CTA.astro';
-import { credentials, finalCta, home, seo, services, testimonials, type PhotoName } from '../content/site';
+import { credentials, finalCta, home, seo, services, SHOW_DEMO_LABELS, testimonials, type PhotoName } from '../content/site';
 import { personSchema, professionalServiceSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
 import { readingTime, url } from '../lib/utils';
@@ -20,6 +20,8 @@ const posts = (await getCollection('insights', ({ data }) => !data.hidden))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
   .slice(0, 3);
 const labPhoto = showPhoto('laboratory');
+// Demo testimonials are never shown as real quotes: they are hidden once demo labels are switched off.
+const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
 ---
 
 <BaseLayout
@@ -98,15 +100,17 @@ const labPhoto = showPhoto('laboratory');
     </div>
   </section>
 
-  <!-- Testimonials -->
+  <!-- Testimonials (hidden when there are no real, approved quotes) -->
+  {quotes.length > 0 && (
   <section class="section" aria-labelledby="testimonials-title">
     <div class="container-site">
       <SectionHeading id="testimonials-title" {...home.testimonialsIntro} />
       <div class="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
-        {testimonials.map((t, i) => <Testimonial {...t} delay={i * 90} />)}
+        {quotes.map((t, i) => <Testimonial {...t} delay={i * 90} />)}
       </div>
     </div>
   </section>
+  )}
 
   <!-- Latest insights -->
   <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="insights-title">

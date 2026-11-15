@@ -9,13 +9,26 @@ import Monogram from '../components/Monogram.astro';
 import Icon from '../components/Icon.astro';
 import DemoTag from '../components/DemoTag.astro';
 import CTA from '../components/CTA.astro';
-import { about as page, career, credentials, education, memberships, person, seo } from '../content/site';
+import {
+  about as page,
+  career,
+  credentials,
+  education,
+  memberships,
+  person,
+  profiles,
+  publications,
+  research,
+  seo,
+} from '../content/site';
 import ImageSlot from '../components/ImageSlot.astro';
 import { personSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
 const crumbs = [{ label: 'About', href: '/about/' }];
+const links = profiles.filter((p) => p.url);
+const showResearch = publications.length > 0 || Boolean(research.summary);
 ---
 
 <BaseLayout
@@ -114,6 +127,40 @@ const crumbs = [{ label: 'About', href: '/about/' }];
     </div>
   </section>
 
+  <!-- Research & publications (hidden until confirmed entries are added in site.ts) -->
+  {
+    showResearch && (
+      <section class="section border-b border-line bg-paper" aria-labelledby="research-title">
+        <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4">
+            <SectionHeading id="research-title" title={research.title} text={research.summary || undefined} />
+          </div>
+          <ol class="divide-y divide-line border-y border-line lg:col-span-8">
+            {publications.map((pub, i) => (
+              <li class="reveal py-6" style={`--reveal-delay:${Math.min(i, 5) * 50}ms`}>
+                <p class="text-sm font-semibold text-gold-ink">
+                  {pub.type} · {pub.year}
+                </p>
+                <h3 class="mt-1.5 text-xl leading-snug">
+                  {pub.url ? (
+                    <a href={pub.url} class="link !text-navy-900" target="_blank" rel="noopener">
+                      {pub.title}
+                      <span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    pub.title
+                  )}
+                </h3>
+                {pub.authors && <p class="mt-1 text-[0.9375rem] text-slate">{pub.authors}</p>}
+                <p class="mt-0.5 text-[0.9375rem] text-slate italic">{pub.venue}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
   <!-- Qualifications & memberships -->
   <section class="section" aria-labelledby="credentials-title">
     <div class="container-site">
@@ -134,6 +181,34 @@ const crumbs = [{ label: 'About', href: '/about/' }];
       </ul>
     </div>
   </section>
+
+  <!-- Online profiles -->
+  {
+    links.length > 1 && (
+      <section class="pb-16 md:pb-24" aria-labelledby="profiles-title">
+        <div class="container-site">
+          <h2 id="profiles-title" class="reveal font-sans text-sm font-semibold tracking-[0.06em] !text-slate">
+            Find Dr Breidi online
+          </h2>
+          <ul class="reveal mt-4 flex flex-wrap gap-3">
+            {links.map((l) => (
+              <li>
+                <a
+                  href={l.url}
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-paper px-4 text-sm font-semibold text-navy-800 transition-colors hover:border-navy-800"
+                >
+                  {l.label}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
 
   <CTA {...page.cta} />
 </BaseLayout>

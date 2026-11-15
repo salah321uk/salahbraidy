@@ -2,7 +2,7 @@
  * JSON-LD structured data builders (Person, ProfessionalService,
  * BreadcrumbList, Article, FAQPage). All data comes from site.ts.
  */
-import { contact, credentials, education, memberships, person, services } from '../content/site';
+import { contact, credentials, education, memberships, person, profiles, publications, services } from '../content/site';
 import { absoluteUrl } from './utils';
 
 type Site = URL | undefined;
@@ -22,7 +22,8 @@ export function personSchema(site: Site) {
     url: absoluteUrl('/about/', site),
     image: absoluteUrl('images/og-image.png', site),
     ...(contact.emailIsDemo ? {} : { email: `mailto:${contact.email}` }),
-    sameAs: [contact.linkedin],
+    // All filled-in profile links (LinkedIn, ORCID, Google Scholar, …)
+    sameAs: [...new Set([contact.linkedin, ...profiles.map((p) => p.url).filter(Boolean)])],
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Bath',
@@ -36,6 +37,18 @@ export function personSchema(site: Site) {
       name: c.name,
     })),
     memberOf: memberships.map((m) => ({ '@type': 'Organization', name: m.name })),
+    ...(publications.length
+      ? {
+          // Confirmed publications only (site.ts → publications)
+          subjectOf: publications.map((p) => ({
+            '@type': p.type === 'PhD thesis' ? 'Thesis' : 'ScholarlyArticle',
+            name: p.title,
+            datePublished: p.year,
+            ...(p.url ? { url: p.url } : {}),
+            ...(p.venue ? { publisher: { '@type': 'Organization', name: p.venue } } : {}),
+          })),
+        }
+      : {}),
     knowsAbout: [
       'Forensic toxicology',
       'Expert witness evidence',

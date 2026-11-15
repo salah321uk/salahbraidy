@@ -15,6 +15,8 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - **Brand tokens** (colours, fonts, radius, spacing): the `@theme` block in `src/styles/global.css`.
 - **Components:** `src/components/`. **Pages:** `src/pages/`. **JSON-LD:** `src/lib/schema.ts`.
 - **Photos:** drop them into `src/assets/photos/` using the file names in `site.ts` → `photos` (guide: `PHOTOS.md`). Always render them with `<ImageSlot name="..." />`, which optimises them and shows a labelled placeholder while the photo is missing.
+- **GEO/SEO:** `src/pages/llms.txt.ts` (a summary for AI search tools) and the JSON-LD in `src/lib/schema.ts` are generated from `site.ts`. Profiles feed `sameAs` and publications feed `subjectOf`.
+- **Launch safety:** with `SHOW_DEMO_LABELS = false`, demo testimonials and empty photo spaces are hidden automatically.
 - **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
 
 ## Rules
@@ -45,6 +47,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - Email and phone number
 - Formspree ID
 - Photos: the 10 photo spaces in `PHOTOS.md`, starting with `headshot.jpg`
+- Publications, research summary and profile links (ORCID, Google Scholar, ResearchGate, Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `research`, `publications` and `profiles`. Empty sections stay hidden. Never add an unconfirmed publication.
 - Real CV PDF (then set `cvIsDemo: false`)
 - Report turnaround and response time
 - Sample types and case areas

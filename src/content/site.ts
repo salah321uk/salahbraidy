@@ -789,6 +789,53 @@ export const memberships = [
 ];
 
 /* ---------------------------------------------------------------------------
+ * 10b. RESEARCH, PUBLICATIONS & ONLINE PROFILES
+ *
+ *  Waiting for details from Dr Breidi. While a list is empty its section is
+ *  hidden, so nothing is shown until real details are added.
+ *  Never add a publication that has not been confirmed.
+ * ------------------------------------------------------------------------- */
+
+export interface Publication {
+  /** Exact title of the paper, thesis or talk. */
+  title: string;
+  /** e.g. 'Breidi S, Smith J, Jones A' (optional) */
+  authors?: string;
+  /** Journal, university or conference name. */
+  venue: string;
+  year: string;
+  /** 'Journal article', 'PhD thesis', 'Conference', 'Book chapter' or 'Article' */
+  type: string;
+  /** Link to the paper. A DOI link (https://doi.org/...) is best. */
+  url?: string;
+}
+
+export const research = {
+  title: 'Research and publications',
+  /** A short summary of research interests (leave '' to hide). */
+  summary: '', // DEMO – CONFIRM WITH CLIENT
+};
+
+/** Newest first. Example entry (copy, then fill in):
+ *  { title: '...', authors: '...', venue: 'Journal name', year: '2019', type: 'Journal article', url: 'https://doi.org/...' },
+ */
+export const publications: Publication[] = []; // DEMO – CONFIRM WITH CLIENT
+
+/**
+ * Online profiles. Filled-in links appear on the About page and are added to
+ * the site's structured data, so Google and AI search connect them to him.
+ */
+export const profiles: { label: string; url: string }[] = [
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/salah-eddine-breidi-expert-frsc-fibms-hcpc/' },
+  { label: 'ORCID', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'Google Scholar', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'ResearchGate', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'Experts Reports profile', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'AttoLife', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'Google Business Profile', url: '' }, // DEMO – CONFIRM WITH CLIENT
+];
+
+/* ---------------------------------------------------------------------------
  * 11. TESTIMONIALS. DEMO – CONFIRM WITH CLIENT
  *     Replace with real, approved quotes. Never use names without consent.
  * ------------------------------------------------------------------------- */

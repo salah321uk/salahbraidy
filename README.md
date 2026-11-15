@@ -35,6 +35,10 @@ Tips:
 - Keep the quotes `' '` and the commas at the end of lines.
 - For an apostrophe inside text, use the typographic one (`’`), as in the existing copy.
 
+### Publications and online profiles
+
+In `site.ts`, fill in `research` (a short summary), `publications` (one entry per paper, thesis or talk) and `profiles` (ORCID, Google Scholar and others). A "Research and publications" section and "Find Dr Breidi online" links then appear on the About page. They are also added to the structured data and to `/llms.txt`, which help Google and AI search tools recognise him. While these are empty, the sections stay hidden.
+
 ### Insights articles
 
 Articles are Markdown files in [`src/content/insights/`](src/content/insights/). To add one, copy an existing file, rename it (the file name becomes the URL) and edit the details at the top:
