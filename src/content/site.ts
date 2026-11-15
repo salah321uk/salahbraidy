@@ -636,10 +636,10 @@ export const career = [
 ];
 
 export const education = [
-  { award: 'PhD in Toxicology', institution: 'Kingston University London' },
-  { award: 'MSc in Forensic and Chemical Analysis', institution: '' }, // DEMO – CONFIRM WITH CLIENT (institution)
-  { award: 'BSc in Medical Laboratory Sciences', institution: 'University of Balamand' },
-  { award: 'Teaching qualification in UK Higher Education', institution: '' },
+  { award: 'PhD in Toxicology', institution: 'Kingston University London', demo: false },
+  { award: 'MSc in Forensic and Chemical Analysis', institution: '', demo: true }, // DEMO – CONFIRM WITH CLIENT (institution)
+  { award: 'BSc in Medical Laboratory Sciences', institution: 'University of Balamand', demo: false },
+  { award: 'Teaching qualification in UK Higher Education', institution: '', demo: false },
 ];
 
 /**

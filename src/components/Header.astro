@@ -19,13 +19,14 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
 >
   <div class="container-site flex h-[4.5rem] items-center justify-between gap-6">
     <!-- Logo -->
-    <a href={url('/')} class="group flex min-w-0 items-center gap-3 rounded-sm" aria-label={`${person.name} – home`}>
+    <a href={url('/')} class="group flex min-w-0 items-center gap-3 rounded-sm">
       <Monogram />
       <span class="flex min-w-0 flex-col leading-tight">
         <span class="truncate font-serif text-[1.125rem] font-semibold text-navy-900">{person.name}</span>
         <span class="hidden truncate text-[0.6875rem] font-medium tracking-[0.14em] text-slate uppercase sm:block">
           Forensic Toxicology
         </span>
+        <span class="sr-only">– home</span>
       </span>
     </a>
 
