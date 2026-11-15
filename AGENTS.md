@@ -1,0 +1,61 @@
+# AGENTS.md – project context for AI coding agents
+
+Website for **Dr Salah Breidi, PhD, FRSC, FIBMS, HCPC, ERT**, UK forensic toxicology expert witness and laboratory consultant (Bath, England).
+Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. After he confirms the content, it becomes his live site.
+
+## Stack
+- Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and TypeScript. Fully static output, no server code.
+- Fonts are self-hosted via `@fontsource-variable` (Source Serif 4 for headings, Inter for body).
+- Icons come from `@lucide/astro`, mapped by short name in `src/components/Icon.astro`. Lucide has no brand icons, so LinkedIn is `LinkedInIcon.astro`.
+- Node 22+.
+
+## Where things live (keep this structure)
+- **All text and data:** `src/content/site.ts`, the only file a non-developer edits. Never hard-code copy in pages or components.
+- **Articles:** Markdown files in `src/content/insights/` (schema in `src/content.config.ts`).
+- **Brand tokens** (colours, fonts, radius, spacing): the `@theme` block in `src/styles/global.css`.
+- **Components:** `src/components/`. **Pages:** `src/pages/`. **JSON-LD:** `src/lib/schema.ts`.
+- **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
+
+## Rules
+- **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salah-breidi-site/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
+- **Demo content:** placeholders are marked `// DEMO – CONFIRM WITH CLIENT` and/or `demo: true`. Setting `SHOW_DEMO_LABELS` in `site.ts` toggles the visible "Demo" tags. When the client confirms an item, update the value and remove its demo flag and comment.
+- **Contact form:** posts to Formspree using `contact.formspreeId`. The value `'YOUR_FORM_ID'` means demo mode (nothing is sent).
+- **Copy:** UK English. Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
+- **Never invent:** real clients, case outcomes, statistics, prices, accreditation of his own practice or legal compliance claims.
+- **Accessibility and performance:** keep Lighthouse at 95+ performance and 100 for accessibility, best practices and SEO. Respect `prefers-reduced-motion`. Keep the skip link, focus states and ARIA on the menus.
+- **Reveal animation:** add the `.reveal` class to elements that should animate in on scroll.
+
+## Commands
+- `npm run dev`: local development at http://localhost:4321
+- `npm run build`: must finish with zero errors or warnings
+- `npx astro check`: type check, must report 0 errors
+- Test the base path with `SITE_URL=https://example.github.io BASE_PATH=/salah-breidi-site npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
+
+## Deployment
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repo name: `salah-breidi-site`. Pages source: GitHub Actions.
+- **Cloudflare Pages (later):** build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
+
+## Git
+- Commit after each logical change with a clear message. Do not commit `dist/`, `node_modules/` or `qa/`.
+- Before pushing, run `npm run build` and `npx astro check`.
+
+## Outstanding DEMO items (update as they are confirmed)
+**Must confirm before launch:**
+- Email and phone number
+- Formspree ID
+- Headshot (`public/images/headshot.jpg`, then set `person.headshot`)
+- Real CV PDF (then set `cvIsDemo: false`)
+- Report turnaround and response time
+- Sample types and case areas
+- FAQ answers on timescales, legal aid, remote attendance and confidentiality; fees and legal aid wording
+- Interim leadership service
+- Privacy policy review
+- Approval of the 3 articles (then set `demo: false`)
+- Real testimonials, or remove the section
+- Final domain (set `SITE_URL`), then `SHOW_DEMO_LABELS = false`
+
+**Nice to have:**
+- MSc institution
+- ERT registration year
+- In-house training topics
+- Plausible analytics
