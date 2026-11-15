@@ -39,7 +39,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
-          <SectionHeading id="ew-services-title" eyebrow="What is provided" title={page.services.title} text={page.services.intro} />
+          <SectionHeading id="ew-services-title" title={page.services.title} text={page.services.intro} />
         </div>
       </div>
       <ul class="divide-y divide-line border-y border-line lg:col-span-8">
@@ -83,7 +83,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   <!-- How to instruct -->
   <section class="section border-y border-line bg-ivory-200/60" aria-labelledby="process-title">
     <div class="container-site">
-      <SectionHeading id="process-title" eyebrow="Process" title={page.process.title} text={page.process.intro} />
+      <SectionHeading id="process-title" title={page.process.title} text={page.process.intro} />
       <div class="mt-12">
         <Steps steps={page.process.steps} />
       </div>
@@ -105,7 +105,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   <section id="faq" class="section" aria-labelledby="faq-title">
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
-        <SectionHeading id="faq-title" eyebrow="FAQ" title={page.faqTitle} />
+        <SectionHeading id="faq-title" title={page.faqTitle} />
       </div>
       <div class="lg:col-span-8">
         <FAQ items={faqs} />

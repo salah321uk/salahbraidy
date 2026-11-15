@@ -3,6 +3,7 @@ title: "Brorphine and the ‘orphine’ class: what legal professionals should k
 description: "Brorphine is a potent synthetic opioid that falls outside routine drug screens. What it is, why it matters in casework and what to ask about testing."
 date: 2026-10-20
 tags: ["Emerging drugs", "Synthetic opioids"]
+photo: insightBrorphine
 demo: true # DEMO – draft for client approval
 ---
 
@@ -10,7 +11,7 @@ Synthetic opioids that are chemically unrelated to heroin, morphine or fentanyl 
 
 ## What is brorphine?
 
-Brorphine is a synthetic opioid first identified on the illicit drug market around 2019–2020. It had appeared in pharmacological research literature, but it was never developed or approved as a medicine. Chemically, it belongs to a different structural family from fentanyl and from the nitazenes, which is one reason it can be overlooked.
+Brorphine is a synthetic opioid first identified on the illicit drug market around 2019 and 2020. It had appeared in pharmacological research literature, but it was never developed or approved as a medicine. Chemically, it belongs to a different structural family from fentanyl and from the nitazenes, which is one reason it can be overlooked.
 
 Like other potent opioids, brorphine acts on the body's opioid receptors. It has been reported in seized drug samples, in toxicology casework and in deaths, often alongside other substances such as fentanyl, heroin or benzodiazepines. Brorphine has been placed under international control, and analogues sharing its core structure have since been reported by drug monitoring agencies.
 

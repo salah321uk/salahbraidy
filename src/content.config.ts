@@ -16,6 +16,8 @@ const insights = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /** Photo space name from site.ts → photos, e.g. 'insightBrorphine'. */
+    photo: z.string().optional(),
     /** Shows a "Draft" tag while SHOW_DEMO_LABELS is on. Set false once approved. */
     demo: z.boolean().default(false),
     /** Set true to hide the article from the site entirely. */

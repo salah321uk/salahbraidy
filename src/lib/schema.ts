@@ -20,7 +20,7 @@ export function personSchema(site: Site) {
     jobTitle: person.jobTitle,
     description: person.promise,
     url: absoluteUrl('/about/', site),
-    image: absoluteUrl(person.headshot || 'images/og-image.png', site),
+    image: absoluteUrl('images/og-image.png', site),
     ...(contact.emailIsDemo ? {} : { email: `mailto:${contact.email}` }),
     sameAs: [contact.linkedin],
     address: {

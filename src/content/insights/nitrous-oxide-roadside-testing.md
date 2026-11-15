@@ -3,6 +3,7 @@ title: "Nitrous oxide roadside testing: what the UK trials mean"
 description: "Roadside devices to detect nitrous oxide use are being trialled. The science behind them, the evidential challenges and what lawyers should look for."
 date: 2026-09-15
 tags: ["Drug driving", "Roadside testing"]
+photo: insightNitrousOxide
 demo: true # DEMO – draft for client approval
 ---
 

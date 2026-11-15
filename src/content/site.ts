@@ -1,18 +1,19 @@
 /**
  * ============================================================================
- *  SITE CONTENT – the ONE file to edit for all text on the website
+ *  SITE CONTENT: the ONE file to edit for all text on the website
  * ============================================================================
  *
  *  How to edit:
  *   - Change any text between quotes ' ' and save. The site rebuilds itself.
- *   - Keep the quotes and commas. If text contains an apostrophe, either use
- *     a typographic one (’) or wrap the text in backticks ` `.
+ *   - Keep the quotes and commas. For an apostrophe inside text, use the
+ *     curly one (’) as in the existing copy.
  *   - Lines marked  // DEMO – CONFIRM WITH CLIENT  are placeholders that must
  *     be checked with Dr Breidi before launch. Items with `demo: true` show a
  *     small "Demo" tag on the site while SHOW_DEMO_LABELS is true.
  *
- *  Insights articles live separately in src/content/insights/*.md
- *  Colours and fonts live in src/styles/global.css
+ *  Photos:   drop files into src/assets/photos/ (see section 2b and PHOTOS.md)
+ *  Articles: src/content/insights/*.md
+ *  Colours and fonts: src/styles/global.css
  * ============================================================================
  */
 
@@ -20,10 +21,14 @@
  * 1. GLOBAL SWITCHES
  * ------------------------------------------------------------------------- */
 
-/** Show small "Demo" tags next to unconfirmed content. Set to false for launch. */
+/**
+ * Show small "Demo" tags next to unconfirmed content, and show the empty photo
+ * spaces with their file names. Set to false for launch: missing photos are
+ * then hidden automatically.
+ */
 export const SHOW_DEMO_LABELS = true;
 
-/** Optional, cookie-free analytics (Plausible). Off by default – no cookie banner needed. */
+/** Optional, cookie-free analytics (Plausible). Off by default, so no cookie banner is needed. */
 export const analytics = {
   plausibleEnabled: false,
   plausibleDomain: '', // e.g. 'salahbreidi.co.uk'
@@ -38,7 +43,7 @@ export const person = {
   name: 'Dr Salah Breidi',
   fullName: 'Salah Breidi',
   firstName: 'Salah',
-  surnameRef: 'Dr Breidi', // how he is referred to in running copy
+  surnameRef: 'Dr Breidi',
   postNominals: 'PhD, FRSC, FIBMS, HCPC, ERT',
   initials: 'SB',
   jobTitle: 'Forensic Toxicology Expert & Laboratory Consultant',
@@ -46,9 +51,6 @@ export const person = {
     'Independent expert evidence and scientific consultancy on drugs, alcohol and laboratory quality.',
   location: 'Bath, England',
   coverage: 'Working across the UK and internationally',
-  /** Path inside /public. Leave empty ('') to show the "SB" monogram instead. */
-  headshot: '', // DEMO – CONFIRM WITH CLIENT (add public/images/headshot.jpg then set 'images/headshot.jpg')
-  headshotAlt: 'Portrait of Dr Salah Breidi',
   /** Path inside /public to the CV PDF. */
   cv: 'cv/salah-breidi-cv.pdf', // DEMO – CONFIRM WITH CLIENT (placeholder PDF)
   cvIsDemo: true,
@@ -59,11 +61,11 @@ export const contact = {
   emailIsDemo: true,
   phone: '', // DEMO – CONFIRM WITH CLIENT (leave '' to hide)
   linkedin: 'https://www.linkedin.com/in/salah-eddine-breidi-expert-frsc-fibms-hcpc/',
-  location: 'Bath, England – UK-wide and international',
-  responseTime: 'Response within 1–2 working days', // DEMO – CONFIRM WITH CLIENT
+  location: 'Bath, England. Instructed across the UK and internationally.',
+  responseTime: 'Reply within one to two working days', // DEMO – CONFIRM WITH CLIENT
   responseTimeIsDemo: true,
   /**
-   * Formspree form ID – the part after /f/ in your Formspree endpoint,
+   * Formspree form ID: the part after /f/ in your Formspree endpoint,
    * e.g. 'xyzabcd'. While this is 'YOUR_FORM_ID' the form runs in demo mode
    * and nothing is sent.
    */
@@ -74,6 +76,103 @@ export const contact = {
 export const credit = { label: 'Website by Habib Asfahani', url: '' };
 
 /* ---------------------------------------------------------------------------
+ * 2b. PHOTOS
+ *
+ *  Each entry is one photo space on the site. To add a photo:
+ *    1. Name the file exactly as `file` (any of .jpg .jpeg .png .webp)
+ *    2. Put it in  src/assets/photos/
+ *    3. Save. The empty space is replaced by the photo, resized and
+ *       compressed automatically for mobile.
+ *  `alt` is read aloud by screen readers. `brief` describes the photo to take.
+ *  Full guide with sizes: PHOTOS.md
+ * ------------------------------------------------------------------------- */
+
+export const photos = {
+  headshot: {
+    file: 'headshot',
+    ratio: 'portrait', // tall, 4:5
+    alt: 'Dr Salah Breidi',
+    brief:
+      'A professional portrait of Dr Breidi from the chest up. Dark suit, plain light or soft grey background, natural light, a calm friendly expression, looking at the camera.',
+    where: 'Home page top, About page, article author box',
+  },
+  laboratory: {
+    file: 'home-laboratory',
+    ratio: 'portrait',
+    alt: 'Dr Breidi working in a toxicology laboratory',
+    brief:
+      'Dr Breidi in a real laboratory, in a white lab coat, next to an instrument such as a mass spectrometer. Bright, clean and natural. Not posed with coloured liquids.',
+    where: 'Home page, “Why instruct Dr Breidi” section',
+  },
+  expertWitness: {
+    file: 'service-expert-witness',
+    ratio: 'landscape', // wide, 3:2
+    alt: 'Reviewing a toxicology expert report at a desk',
+    brief:
+      'A desk with a printed report, a pen and reading glasses, seen from above or the side. Calm, tidy and well lit. Dr Breidi’s hands can be in the picture. No real case names visible.',
+    where: 'Home service card and Expert Witness page top',
+  },
+  consultancy: {
+    file: 'service-consultancy',
+    ratio: 'landscape',
+    alt: 'Laboratory instruments in a modern testing laboratory',
+    brief:
+      'Inside a modern, tidy laboratory: instruments, sample racks or a scientist at work. Clean white and steel tones, soft light. No company logos visible.',
+    where: 'Home service card and Laboratory Consultancy page top',
+  },
+  training: {
+    file: 'service-training',
+    ratio: 'landscape',
+    alt: 'Dr Breidi delivering a training session',
+    brief:
+      'Dr Breidi presenting to a small group, or speaking to camera at a desk for a webinar. Professional room, slides blurred in the background.',
+    where: 'Home service card and Training page top',
+  },
+  aboutWorking: {
+    file: 'about-working',
+    ratio: 'wide', // very wide, 21:9
+    alt: 'Dr Breidi at work',
+    brief:
+      'A wide photo of Dr Breidi at work: reading documents at a desk, or walking through a laboratory. Relaxed and natural, not looking at the camera.',
+    where: 'About page, between the biography and the career history',
+  },
+  bath: {
+    file: 'contact-bath',
+    ratio: 'landscape',
+    alt: 'The city of Bath',
+    brief:
+      'A calm view of Bath: the Royal Crescent, the honey coloured stone streets or Pulteney Bridge. Soft daylight. Your own photo or one you have a licence for.',
+    where: 'Contact page, under the contact details',
+  },
+  insightBrorphine: {
+    file: 'insight-brorphine',
+    ratio: 'landscape',
+    alt: 'Sample vials in a laboratory rack',
+    brief:
+      'Close up of small sample vials in a rack in a laboratory, shallow focus, cool white light. No drugs or powders shown.',
+    where: 'Article: Brorphine and the ‘orphine’ class',
+  },
+  insightNitrousOxide: {
+    file: 'insight-nitrous-oxide',
+    ratio: 'landscape',
+    alt: 'A quiet road at dusk',
+    brief:
+      'A quiet British road at dusk with soft car lights, slightly blurred. No people or number plates visible.',
+    where: 'Article: Nitrous oxide roadside testing',
+  },
+  insightExpertReport: {
+    file: 'insight-expert-report',
+    ratio: 'landscape',
+    alt: 'A printed report with highlighted text',
+    brief:
+      'A printed report on a desk with a few lines highlighted and a pen beside it. Neutral colours, no readable names.',
+    where: 'Article: How to read a toxicology expert report',
+  },
+} as const;
+
+export type PhotoName = keyof typeof photos;
+
+/* ---------------------------------------------------------------------------
  * 3. NAVIGATION
  * ------------------------------------------------------------------------- */
 
@@ -82,12 +181,12 @@ export const nav = {
     {
       label: 'Expert Witness',
       href: '/expert-witness/',
-      description: 'Toxicology reports and court evidence',
+      description: 'Toxicology reports and evidence for court',
     },
     {
       label: 'Laboratory Consultancy',
       href: '/consultancy/',
-      description: 'ISO 15189, quality and lab strategy',
+      description: 'ISO 15189, quality and laboratory strategy',
     },
     {
       label: 'Training & CPD',
@@ -104,11 +203,11 @@ export const nav = {
 };
 
 /* ---------------------------------------------------------------------------
- * 4. SEO – page titles (≈50–60 chars) and descriptions (≈140–160 chars)
+ * 4. SEO: page titles (about 50 to 60 characters) and descriptions (140 to 160)
  * ------------------------------------------------------------------------- */
 
 export const seo = {
-  siteName: 'Dr Salah Breidi – Forensic Toxicology',
+  siteName: 'Dr Salah Breidi, Forensic Toxicology',
   titleSuffix: ' | Dr Salah Breidi',
   locale: 'en_GB',
   twitterHandle: '', // optional, e.g. '@handle'
@@ -117,25 +216,25 @@ export const seo = {
     home: {
       title: 'Forensic Toxicology Expert Witness UK | Dr Salah Breidi',
       description:
-        'Dr Salah Breidi is a UK forensic toxicology expert witness and laboratory consultant providing independent toxicology expert reports and ISO 15189 consultancy.',
+        'Dr Salah Breidi is a UK forensic toxicology expert witness and laboratory consultant, providing independent toxicology expert reports and ISO 15189 consultancy.',
     },
     expertWitness: {
       title: 'Toxicology Expert Witness & Expert Reports',
       description:
-        'Independent toxicology expert reports for criminal, civil and family proceedings. Hair, blood and urine drug and alcohol testing interpretation for UK courts.',
+        'Independent toxicology expert reports for criminal, civil and family proceedings. Interpretation of hair, blood and urine drug and alcohol tests for UK courts.',
     },
     consultancy: {
       title: 'Toxicology Laboratory Consultancy & ISO 15189',
       description:
-        'Toxicology laboratory consultancy: ISO 15189 and ISO 22870 readiness, quality systems, method validation, chain of custody and laboratory scale-up.',
+        'Toxicology laboratory consultancy covering ISO 15189 and ISO 22870 readiness, quality systems, method validation, chain of custody and laboratory growth.',
     },
     training: {
       title: 'Toxicology Training & CPD for Legal Teams',
       description:
-        'CPD-accredited training for solicitors, barristers and local authorities on reading toxicology expert reports and drug, alcohol and DNA evidence.',
+        'CPD accredited training for solicitors, barristers and local authorities on reading toxicology expert reports and on drug, alcohol and DNA evidence.',
     },
     about: {
-      title: 'About Dr Salah Breidi – Forensic Toxicologist',
+      title: 'About Dr Salah Breidi, Forensic Toxicologist',
       description:
         'Forensic toxicologist, expert witness and former laboratory director. PhD in Toxicology, FRSC, FIBMS, HCPC registered and European Registered Toxicologist.',
     },
@@ -147,12 +246,12 @@ export const seo = {
     contact: {
       title: 'Contact & Instruct Dr Salah Breidi',
       description:
-        'Instruct a forensic toxicology expert witness or enquire about laboratory consultancy and training. Based in Bath, working across the UK.',
+        'Instruct a forensic toxicology expert witness or ask about laboratory consultancy and training. Based in Bath and working across the UK.',
     },
     privacy: {
       title: 'Privacy Policy',
       description:
-        'How personal data submitted through this website is collected, used and stored under UK GDPR, and how to exercise your rights.',
+        'How personal data sent through this website is collected, used and stored under UK GDPR, and how to exercise your rights.',
     },
     notFound: {
       title: 'Page not found',
@@ -172,86 +271,77 @@ export const home = {
     secondaryCta: { label: 'Book a Consultation', href: '/contact/?service=consultancy' },
     note: 'Based in Bath. Instructed across the UK and internationally.',
   },
+  /** Four short facts in the dark band under the hero. */
   trust: [
-    { icon: 'landmark', text: 'Expert Witness at the UK High Court, Magistrates’ and Family Courts' },
-    { icon: 'file-check', text: 'Thousands of toxicology cases investigated and reported' },
-    { icon: 'flask', text: '15+ years in forensic and analytical science' },
-    { icon: 'award', text: 'Fellow of the Royal Society of Chemistry' },
+    { title: 'UK courts', text: 'Expert witness at the High Court, Magistrates’ and Family Courts' },
+    { title: 'Thousands', text: 'of toxicology cases investigated and reported' },
+    { title: '15+ years', text: 'in forensic and analytical science' },
+    { title: 'FRSC', text: 'Fellow of the Royal Society of Chemistry' },
   ],
   servicesIntro: {
-    eyebrow: 'How I can help',
-    title: 'Scientific evidence you can rely on, from the laboratory to the courtroom',
-    text: 'Three areas of practice, one standard: clear, impartial and well-reasoned scientific opinion delivered on time.',
+    title: 'How I can help',
+    text: 'Clear, impartial scientific opinion for the courts, and practical support for laboratories.',
   },
   why: {
     eyebrow: 'Why instruct Dr Breidi',
-    title: 'Courtroom experience grounded in laboratory practice',
-    text: 'Dr Breidi has led toxicology laboratories and given evidence on their results. That combination of perspectives shapes every report.',
+    title: 'Experience on both sides of the result',
+    text: 'Dr Breidi has run toxicology laboratories and given evidence on their results in court. He knows how a result is produced, and how it should be explained.',
     points: [
       {
-        icon: 'scale',
         title: 'Court experience',
-        text: 'Expert witness at the UK High Court, Magistrates’ Courts and Family Courts, with thousands of toxicology cases investigated and reported across criminal, civil and family proceedings.',
+        text: 'Expert witness at the UK High Court, Magistrates’ Courts and Family Courts, with thousands of toxicology cases investigated and reported.',
       },
       {
-        icon: 'microscope',
         title: 'Laboratory leadership',
-        text: 'Former Laboratory Director, Toxicology Director and General Manager of forensic services. He understands how results are produced, and where they can go wrong.',
+        text: 'Former Laboratory Director, Toxicology Director and General Manager of forensic services, working to ISO 15189 and ISO 22870.',
       },
       {
-        icon: 'graduation',
         title: 'Academic depth',
-        text: 'PhD in Toxicology and nine years lecturing analytical and physical chemistry at Kingston University. Complex science, explained plainly.',
+        text: 'A PhD in Toxicology and nine years lecturing in analytical and physical chemistry at Kingston University.',
       },
       {
-        icon: 'globe',
         title: 'International certification',
-        text: 'Certified forensic scientist with Justice Rapid Response and the International Association of Forensic Sciences, supporting States, the UN and the International Criminal Court.',
+        text: 'Certified forensic scientist with Justice Rapid Response and the International Association of Forensic Sciences.',
       },
     ],
   },
-  credentialsTitle: 'Qualifications & professional bodies',
+  credentialsTitle: 'Qualifications and professional bodies',
   testimonialsIntro: {
-    eyebrow: 'Feedback',
     title: 'What instructing professionals say',
   },
   insightsIntro: {
-    eyebrow: 'Insights',
-    title: 'Latest commentary',
+    title: 'Latest insights',
     text: 'Short, practical notes on emerging drugs, testing and evidence.',
   },
 };
 
 /* ---------------------------------------------------------------------------
- * 6. SERVICE OVERVIEW CARDS (home page + footer)
+ * 6. SERVICE OVERVIEW CARDS (home page)
  * ------------------------------------------------------------------------- */
 
 export const services = [
   {
-    icon: 'scale',
+    photo: 'expertWitness' as const,
     title: 'Expert Witness',
     href: '/expert-witness/',
-    text: 'Independent toxicology expert reports and oral evidence for criminal, civil and family proceedings and tribunals.',
-    points: ['Drug and alcohol test interpretation', 'Review of third-party reports', 'Court attendance'],
+    text: 'Independent toxicology reports and oral evidence in criminal, civil and family proceedings and tribunals.',
     cta: 'Expert witness services',
   },
   {
-    icon: 'flask',
+    photo: 'consultancy' as const,
     title: 'Laboratory Consultancy',
     href: '/consultancy/',
-    text: 'Practical support for toxicology and testing laboratories on accreditation, quality systems, methods and growth.',
-    points: ['ISO 15189 / ISO 22870 readiness', 'Method development and validation', 'Lab setup and scale-up'],
+    text: 'Hands-on support for testing laboratories with accreditation, quality systems, methods and growth.',
     cta: 'Laboratory consultancy',
   },
   {
-    icon: 'presentation',
+    photo: 'training' as const,
     title: 'Training & CPD',
     href: '/training/',
-    text: 'CPD-accredited training that helps legal teams read, question and use toxicology evidence with confidence.',
-    points: ['“How To Read An Expert Witness Report”', 'In-house sessions', 'Local authority teams'],
+    text: 'CPD accredited training that helps legal teams read, question and use toxicology evidence.',
     cta: 'Training and CPD',
   },
-];
+] as const;
 
 /* ---------------------------------------------------------------------------
  * 7. EXPERT WITNESS PAGE
@@ -260,48 +350,49 @@ export const services = [
 export const expertWitness = {
   hero: {
     eyebrow: 'Expert Witness Services',
-    title: 'Forensic toxicology expert witness for UK courts',
-    text: 'Clear, independent toxicology expert reports for criminal, civil and family proceedings and tribunals. Written for the court, reasoned from the science, and delivered to your deadline.',
+    title: 'Toxicology expert witness for UK courts',
+    text: 'Independent toxicology expert reports for criminal, civil and family proceedings and tribunals. Written for the court, based on the science and delivered on time.',
     cta: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
+    photo: 'expertWitness' as const,
   },
   audience: {
     title: 'Who instructs Dr Breidi',
     items: [
-      { icon: 'briefcase', title: 'Solicitors', text: 'Family, criminal, civil and regulatory practitioners.' },
-      { icon: 'gavel', title: 'Barristers', text: 'Counsel needing a clear view of the science before conference or trial.' },
-      { icon: 'building', title: 'Local authorities', text: 'Children’s services and legal teams in care and child protection proceedings.' },
-      { icon: 'landmark', title: 'Courts & tribunals', text: 'Single joint expert appointments and court-directed instructions.' },
+      { title: 'Solicitors', text: 'Family, criminal, civil and regulatory practitioners.' },
+      { title: 'Barristers', text: 'Counsel who need a clear view of the science before conference or trial.' },
+      { title: 'Local authorities', text: 'Children’s services and legal teams in care and child protection cases.' },
+      { title: 'Courts and tribunals', text: 'Single joint expert appointments and court directed instructions.' },
     ],
   },
   services: {
-    title: 'Services',
-    intro: 'Each report sets out the evidence, the method and the reasoning so that the court can follow how every opinion was reached.',
+    title: 'What is provided',
+    intro: 'Every report sets out the evidence, the method and the reasoning, so the court can follow how each opinion was reached.',
     items: [
       {
         icon: 'file-text',
         title: 'Toxicology expert reports',
-        text: 'Expert reports for criminal, civil and family proceedings and tribunals, prepared in line with the expert’s duty to the court.',
+        text: 'Reports for criminal, civil and family proceedings and tribunals, prepared in line with the expert’s duty to the court.',
       },
       {
         icon: 'test-tubes',
         title: 'Drug and alcohol test interpretation',
-        text: 'Interpretation of results from hair, blood, urine and nail testing, including what the findings can and cannot show.',
+        text: 'What results from hair, blood, urine and nail tests can show, and what they cannot.',
         demo: true, // DEMO – CONFIRM WITH CLIENT (sample types)
       },
       {
         icon: 'file-search',
-        title: 'Review of third-party reports',
-        text: 'Critical review of toxicology reports and laboratory data produced by others, including methods, cut-offs and conclusions.',
+        title: 'Review of other experts’ reports',
+        text: 'A careful review of toxicology reports and laboratory data produced by others, including methods, cut-offs and conclusions.',
       },
       {
         icon: 'list-checks',
-        title: 'Addendum reports & written questions',
-        text: 'Addendum reports on new evidence and prompt, considered answers to written questions from the parties.',
+        title: 'Addendum reports and written questions',
+        text: 'Addendum reports on new evidence, and prompt, considered answers to written questions from the parties.',
       },
       {
         icon: 'landmark',
-        title: 'Court attendance & oral evidence',
-        text: 'Attendance at hearings in person or by video link, and participation in experts’ meetings.',
+        title: 'Court attendance and oral evidence',
+        text: 'Attendance at hearings in person or by video link, and at experts’ meetings.',
       },
     ],
   },
@@ -318,38 +409,38 @@ export const expertWitness = {
   },
   process: {
     title: 'How to instruct',
-    intro: 'A straightforward process, designed around court timetables.',
+    intro: 'A simple process that fits around court timetables.',
     steps: [
       {
         title: 'Enquiry',
-        text: 'Send a short outline of the matter, the questions for the expert and any hearing dates. Please do not include confidential case details at this stage.',
+        text: 'Send a short outline of the case, the questions for the expert and any hearing dates. Please leave out confidential details at this stage.',
       },
       {
         title: 'Conflict check and quote',
-        text: 'A conflict check is completed and you receive a written fee estimate and a realistic timetable for the report.',
+        text: 'A conflict check is carried out, and you receive a written fee estimate and a realistic timetable.',
       },
       {
-        title: 'Letter of instruction and bundle',
-        text: 'Once agreed, send the letter of instruction, the relevant bundle and the laboratory documentation.',
+        title: 'Instruction and bundle',
+        text: 'Once agreed, send the letter of instruction, the bundle and the laboratory documents.',
       },
       {
         title: 'Report delivered',
-        text: 'The report is delivered to the agreed deadline, typically within 2–4 weeks of receiving the full bundle.',
+        text: 'The report is delivered by the agreed date, usually within two to four weeks of receiving the full bundle.',
         demo: true, // DEMO – CONFIRM WITH CLIENT (turnaround)
       },
     ],
   },
   fees: {
     title: 'Fees and availability on request',
-    text: 'Fees depend on the volume of material and the questions asked. A written estimate is provided before any work begins, and legal aid rates can be discussed.',
+    text: 'Fees depend on the amount of material and the questions asked. You receive a written estimate before any work begins. Legal aid rates can be discussed.',
     demo: true, // DEMO – CONFIRM WITH CLIENT (legal aid wording)
   },
-  faqTitle: 'Frequently asked questions',
+  faqTitle: 'Common questions',
   cta: {
     title: 'Need a toxicology expert for a case?',
-    text: 'Send a brief outline and your deadlines. You will receive a conflict check, fee estimate and timetable.',
+    text: 'Send a brief outline and your deadlines. You will receive a conflict check, a fee estimate and a timetable.',
     primary: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
-    secondary: { label: 'Read the FAQs', href: '#faq' },
+    secondary: { label: 'Read the questions', href: '#faq' },
   },
 };
 
@@ -357,30 +448,30 @@ export const expertWitness = {
 export const faqs = [
   {
     q: 'How do I instruct Dr Breidi?',
-    a: 'Use the contact form or email with a short summary of the matter, the type of proceedings, the questions you need answered and any hearing dates. You will receive a conflict check, fee estimate and timetable before any work starts.',
+    a: 'Use the contact form or send an email with a short summary of the case, the type of proceedings, the questions you need answered and any hearing dates. You will receive a conflict check, a fee estimate and a timetable before any work starts.',
   },
   {
     q: 'What documents are needed?',
-    a: 'Usually a letter of instruction, the relevant court order or directions, the laboratory reports and, where available, the underlying data such as chain-of-custody forms, chromatograms and the laboratory’s cut-offs and accreditation details. A list tailored to your case can be provided.',
+    a: 'Usually the letter of instruction, the relevant court order, the laboratory reports and, where available, the underlying data such as chain of custody forms and the laboratory’s cut-offs and accreditation details. A list for your case can be provided.',
   },
   {
     q: 'How long does a report take?',
-    a: 'Timescales depend on the size of the bundle and the questions asked. Standard reports are typically delivered within 2–4 weeks of receiving the full bundle, and urgent timetables can often be accommodated.',
+    a: 'It depends on the size of the bundle and the questions asked. Standard reports are usually delivered within two to four weeks of receiving the full bundle. Urgent timetables can often be met.',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
   {
     q: 'Do you accept legal aid instructions?',
-    a: 'Yes. Legal aid instructions are welcome, and a fee estimate suitable for prior authority applications can be provided on request.',
+    a: 'Yes. Legal aid instructions are welcome, and a fee estimate for prior authority applications can be provided on request.',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
   {
     q: 'Can you attend court remotely?',
-    a: 'Yes. Dr Breidi attends hearings in person or by video link, as directed by the court, and can take part in experts’ meetings remotely.',
+    a: 'Yes. Dr Breidi attends hearings in person or by video link, as the court directs, and can join experts’ meetings remotely.',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
   {
     q: 'How is confidentiality handled?',
-    a: 'Case papers are treated as strictly confidential and used only for the purpose of the instruction. Please do not send case details through the website form; secure transfer arrangements are agreed once instructed.',
+    a: 'Case papers are kept strictly confidential and used only for the instruction. Please do not send case details through the website form. Secure transfer is arranged once you instruct.',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
 ];
@@ -391,28 +482,29 @@ export const faqs = [
 
 export const consultancy = {
   hero: {
-    eyebrow: 'Laboratory & Quality Consultancy',
-    title: 'Toxicology laboratory consultancy, from accreditation to scale',
-    text: 'Senior, hands-on support from a former Laboratory Director and Head of Toxicology. Build quality in, prepare for ISO 15189 and ISO 22870 assessment, and grow with confidence.',
+    eyebrow: 'Laboratory and Quality Consultancy',
+    title: 'Support for toxicology laboratories, from accreditation to growth',
+    text: 'Senior, hands-on help from a former Laboratory Director and Head of Toxicology. Build quality in, prepare for ISO 15189 and ISO 22870 assessment, and grow with confidence.',
     cta: { label: 'Book a discovery call', href: '/contact/?service=consultancy' },
+    photo: 'consultancy' as const,
   },
   audience: {
     title: 'Who it is for',
     items: [
-      { icon: 'test-tubes', title: 'Toxicology & testing labs', text: 'Clinical, forensic and workplace laboratories improving quality or preparing for assessment.' },
-      { icon: 'heart-pulse', title: 'Clinics', text: 'Clinics adding point-of-care or near-patient testing under ISO 22870.' },
-      { icon: 'rocket', title: 'New entrants', text: 'Start-ups and organisations entering the drug, alcohol or DNA testing market.' },
-      { icon: 'layers', title: 'Scaling organisations', text: 'Laboratories increasing capacity, adding sites or introducing new methods.' },
+      { title: 'Toxicology and testing laboratories', text: 'Clinical, forensic and workplace laboratories improving quality or preparing for assessment.' },
+      { title: 'Clinics', text: 'Clinics adding point of care testing under ISO 22870.' },
+      { title: 'New providers', text: 'Organisations entering the drug, alcohol or DNA testing market.' },
+      { title: 'Growing laboratories', text: 'Laboratories adding capacity, new sites or new methods.' },
     ],
   },
   services: {
-    title: 'Services',
-    intro: 'Support is tailored to your laboratory, your risks and your timeline.',
+    title: 'What is provided',
+    intro: 'Support is shaped around your laboratory, your risks and your timeline.',
     items: [
       {
         icon: 'shield-check',
-        title: 'ISO 15189 / ISO 22870 readiness',
-        text: 'Gap analysis, documentation review and practical preparation for accreditation assessment.',
+        title: 'ISO 15189 and ISO 22870 readiness',
+        text: 'Gap analysis, document review and practical preparation for accreditation assessment.',
       },
       {
         icon: 'clipboard-check',
@@ -421,23 +513,23 @@ export const consultancy = {
       },
       {
         icon: 'atom',
-        title: 'Method development & validation',
-        text: 'Development and validation of methods using LC-MS/MS, GC-MS, ICP, AAS, UV and FT-IR.',
+        title: 'Method development and validation',
+        text: 'Developing and validating methods using LC-MS/MS, GC-MS, ICP, AAS, UV and FT-IR.',
       },
       {
         icon: 'route',
-        title: 'Sample collection & chain of custody',
-        text: 'Collection quality, sample preparation and extraction, and chain-of-custody processes that stand up to scrutiny.',
+        title: 'Sample collection and chain of custody',
+        text: 'Collection quality, sample preparation and chain of custody processes that stand up to scrutiny.',
       },
       {
         icon: 'workflow',
-        title: 'Lab setup, scale-up & strategy',
-        text: 'Process design, screening and confirmatory workflows, results issuing and operational strategy for growth.',
+        title: 'Setup, growth and strategy',
+        text: 'Process design, screening and confirmation workflows, results reporting and plans for growth.',
       },
       {
         icon: 'users',
         title: 'Interim leadership',
-        text: 'Interim Laboratory Director or Head of Toxicology support during transition or recruitment.',
+        text: 'Interim Laboratory Director or Head of Toxicology support during a transition or recruitment.',
         demo: true, // DEMO – CONFIRM WITH CLIENT
       },
     ],
@@ -456,21 +548,21 @@ export const consultancy = {
           'Competency',
           'KPIs',
           'Sample collection quality',
-          'Sample preparation & extraction',
-          'Screening & confirmatory testing',
-          'Results issuing & interpretation',
+          'Sample preparation',
+          'Screening and confirmation',
+          'Results and interpretation',
         ],
       },
     ],
   },
   engagement: {
-    title: 'How an engagement works',
-    intro: 'A clear sequence, so you always know what comes next.',
+    title: 'How it works',
+    intro: 'Four clear stages, so you always know what comes next.',
     steps: [
-      { title: 'Discovery call', text: 'A short, no-obligation call to understand your laboratory, goals and deadlines.' },
-      { title: 'Assessment', text: 'Review of processes, documentation, data and people against the relevant standard.' },
+      { title: 'Discovery call', text: 'A short call, with no obligation, to understand your laboratory, goals and deadlines.' },
+      { title: 'Assessment', text: 'A review of processes, documents, data and people against the relevant standard.' },
       { title: 'Roadmap', text: 'A prioritised, costed plan with clear owners, milestones and quick wins.' },
-      { title: 'Implementation support', text: 'Hands-on help to deliver the plan, train staff and prepare for assessment.' },
+      { title: 'Implementation', text: 'Practical help to deliver the plan, train staff and prepare for assessment.' },
     ],
   },
   cta: {
@@ -487,31 +579,32 @@ export const consultancy = {
 
 export const training = {
   hero: {
-    eyebrow: 'Training & CPD',
+    eyebrow: 'Training and CPD',
     title: 'Toxicology training for legal professionals',
-    text: 'Practical, CPD-accredited training that helps solicitors, barristers and local authority teams read, question and use toxicology evidence with confidence.',
-    cta: { label: 'Enquire about training', href: '/contact/?service=training' },
+    text: 'Practical, CPD accredited training that helps solicitors, barristers and local authority teams read, question and use toxicology evidence with confidence.',
+    cta: { label: 'Ask about training', href: '/contact/?service=training' },
+    photo: 'training' as const,
   },
   webinar: {
-    label: 'CPD-accredited webinar',
+    label: 'CPD accredited webinar',
     title: 'How To Read An Expert Witness Report',
     audience: 'For family law solicitors, barristers and local authority teams.',
-    text: 'Toxicology reports can be dense and technical. This session gives legal teams a structured way to find what matters, test the reasoning and make better use of expert evidence.',
-    outcomesTitle: 'Learning outcomes',
+    text: 'Toxicology reports can be long and technical. This session gives legal teams a simple way to find what matters, test the reasoning and make better use of expert evidence.',
+    outcomesTitle: 'You will learn to',
     outcomes: [
-      'Identify the key findings and red flags in an expert report',
-      'Navigate complex scientific data with confidence',
+      'Find the key findings and warning signs in an expert report',
+      'Work through complex scientific data with confidence',
       'Ask the right questions of the expert and the laboratory',
-      'Strengthen cases through the effective use of expert evidence',
+      'Make effective use of expert evidence in your case',
     ],
   },
   inHouse: {
     title: 'In-house training',
-    text: 'Sessions for law firms, chambers and local authorities, tailored to the cases your team handles. Delivered online or in person.',
+    text: 'Sessions for law firms, chambers and local authorities, built around the cases your team handles. Online or in person.',
     demo: true, // DEMO – CONFIRM WITH CLIENT (topics)
     topics: [
       'Hair drug and alcohol testing: what results mean',
-      'Alcohol biomarkers, including EtG, FAEE and PEth',
+      'Alcohol markers, including EtG, FAEE and PEth',
       'Blood and urine testing in criminal and driving cases',
       'DNA and relationship testing in family proceedings',
       'New psychoactive substances and emerging drugs',
@@ -520,7 +613,7 @@ export const training = {
   },
   academic: {
     title: 'An experienced teacher',
-    text: 'Dr Breidi lectured in analytical and physical chemistry at Kingston University for nine years and holds a teaching qualification in UK Higher Education. He is used to explaining complex science to non-specialists, clearly and without jargon.',
+    text: 'Dr Breidi lectured in analytical and physical chemistry at Kingston University for nine years and holds a teaching qualification in UK Higher Education. He explains complex science clearly, without jargon.',
     stats: [
       { value: '9 years', label: 'lecturing at Kingston University' },
       { value: 'CPD', label: 'accredited webinar for legal teams' },
@@ -529,8 +622,8 @@ export const training = {
   },
   cta: {
     title: 'Train your team on toxicology evidence',
-    text: 'Tell us about your team, the cases you handle and your preferred format.',
-    primary: { label: 'Enquire about training', href: '/contact/?service=training' },
+    text: 'Tell us about your team, the cases you handle and the format you prefer.',
+    primary: { label: 'Ask about training', href: '/contact/?service=training' },
     secondary: { label: 'Read the insights', href: '/insights/' },
   },
 };
@@ -546,17 +639,17 @@ export const about = {
     text: 'Forensic toxicologist, expert witness and laboratory consultant.',
   },
   bio: [
-    'Dr Salah Breidi is a forensic toxicologist and expert witness who brings laboratory leadership, academic rigour and courtroom experience to every instruction. He has investigated and reported on thousands of toxicology cases and gives expert evidence at the UK High Court, Magistrates’ Courts and Family Courts.',
-    'His career spans the full life of a toxicology result. He has led laboratories as Laboratory Director, Toxicology Director and General Manager of forensic services, and has worked to ISO 15189 and ISO 22870. He now leads AttoLife, providing drug, alcohol and DNA testing for the legal sector, and reports as an expert with Experts Reports in Oxford.',
+    'Dr Salah Breidi is a forensic toxicologist and expert witness. He brings laboratory leadership, academic training and courtroom experience to every instruction. He has investigated and reported on thousands of toxicology cases and gives expert evidence at the UK High Court, Magistrates’ Courts and Family Courts.',
+    'His career covers every stage of a toxicology result. He has led laboratories as Laboratory Director, Toxicology Director and General Manager of forensic services, working to ISO 15189 and ISO 22870. He now leads AttoLife, which provides drug, alcohol and DNA testing for the legal sector, and reports as an expert with Experts Reports in Oxford.',
     'Alongside his forensic work, Dr Breidi spent nine years lecturing in analytical and physical chemistry at Kingston University, where he also completed his PhD in Toxicology.',
     'He is a Fellow of the Royal Society of Chemistry, a Fellow of the Institute of Biomedical Science, registered with the Health and Care Professions Council and a European Registered Toxicologist.',
   ],
   timelineTitle: 'Career',
   educationTitle: 'Education',
-  credentialsTitle: 'Qualifications & memberships',
+  credentialsTitle: 'Qualifications and memberships',
   international: {
     title: 'International work',
-    text: 'In 2014 Dr Breidi was certified as a forensic scientist by Justice Rapid Response, together with the International Association of Forensic Sciences (IAFS). The certification supports deployment of forensic expertise to States, the United Nations and the International Criminal Court in the investigation of serious international crimes.',
+    text: 'In 2014 Dr Breidi was certified as a forensic scientist by Justice Rapid Response, together with the International Association of Forensic Sciences (IAFS). The certification supports the deployment of forensic experts to States, the United Nations and the International Criminal Court in the investigation of serious international crimes.',
   },
   cv: {
     title: 'Curriculum vitae',
@@ -571,66 +664,66 @@ export const about = {
   },
 };
 
-/** Career history – newest first. */
+/** Career history, newest first. */
 export const career = [
   {
-    role: 'Venture Lead & Director',
+    role: 'Venture Lead and Director',
     org: 'AttoLife',
-    period: '2024 – present',
+    period: '2024 to present',
     text: 'Drug, alcohol and DNA testing for the legal sector.',
   },
   {
-    role: 'Forensic Toxicologist & Expert Witness',
+    role: 'Forensic Toxicologist and Expert Witness',
     org: 'Experts Reports, Oxford',
-    period: '2022 – present',
+    period: '2022 to present',
     text: 'Toxicology expert reports and evidence for the courts.',
   },
   {
     role: 'General Manager',
     org: 'Eurofins Forensic Services, London',
-    period: '2023 – 2024',
+    period: '2023 to 2024',
     text: 'Leadership of forensic services operations.',
   },
   {
-    role: 'Toxicology Director & Laboratory Director',
+    role: 'Toxicology Director and Laboratory Director',
     org: 'Katalyst Laboratories',
-    period: '2022 – 2023',
+    period: '2022 to 2023',
     text: 'Laboratory leadership under ISO 15189 and ISO 22870.',
   },
   {
-    role: 'Head of Toxicology & Expert Witness',
+    role: 'Head of Toxicology and Expert Witness',
     org: 'DNA Legal',
-    period: '2017 – 2022',
-    text: 'Led toxicology services and reported as expert witness.',
+    period: '2017 to 2022',
+    text: 'Led toxicology services and reported as an expert witness.',
   },
   {
     role: 'Laboratory Director',
     org: 'DNA Workplace, Somerset',
-    period: '2020 – 2022',
+    period: '2020 to 2022',
     text: 'Directed laboratory operations for workplace testing.',
   },
   {
     role: 'Forensic Toxicologist',
     org: 'DNA Worldwide Group',
-    period: '2016 – 2018',
+    period: '2016 to 2018',
     text: 'Forensic toxicology analysis and reporting.',
   },
   {
-    role: 'Lecturer in Analytical & Physical Chemistry',
+    role: 'Lecturer in Analytical and Physical Chemistry',
     org: 'Kingston University',
-    period: '2013 – 2022',
+    period: '2013 to 2022',
     text: 'Teaching analytical and physical chemistry.',
   },
   {
     role: 'Scientific Researcher',
     org: 'Kingston University',
-    period: '2010 – 2016',
+    period: '2010 to 2016',
     text: 'Toxicology research.',
   },
   {
-    role: 'Lab Supervisor & Lab Demonstrator',
+    role: 'Lab Supervisor and Lab Demonstrator',
     org: 'Kingston University',
-    period: '2010 – 2015',
+    period: '2010 to 2015',
     text: 'Supervision of laboratory teaching.',
   },
 ];
@@ -643,8 +736,8 @@ export const education = [
 ];
 
 /**
- * Credentials – shown as badges (home page row + About page grid).
- * `short` is the badge text; `name` and `text` explain the acronym.
+ * Credentials, shown as badges (home page row and About page grid).
+ * `short` is the badge text; `name` and `text` explain the letters.
  */
 export const credentials = [
   {
@@ -663,13 +756,13 @@ export const credentials = [
     short: 'HCPC',
     name: 'Health and Care Professions Council',
     year: '2021',
-    text: 'Registered with the UK statutory regulator of health and care professions.',
+    text: 'Registered with the UK regulator of health and care professions.',
   },
   {
     short: 'ERT',
     name: 'European Registered Toxicologist (EUROTOX)',
     year: '',
-    text: 'Registration through EUROTOX, the federation of European toxicology societies.',
+    text: 'Registered through EUROTOX, the federation of European toxicology societies.',
   },
   {
     short: 'MIACFT',
@@ -679,7 +772,7 @@ export const credentials = [
   },
   {
     short: 'JRR / IAFS',
-    name: 'Justice Rapid Response & International Association of Forensic Sciences',
+    name: 'Justice Rapid Response and International Association of Forensic Sciences',
     year: '2014',
     text: 'Certified forensic scientist supporting States, the UN and the International Criminal Court.',
   },
@@ -692,11 +785,11 @@ export const memberships = [
   { short: 'EWDTS', name: 'European Workplace Drug Testing Society' },
   { short: 'SoHT', name: 'Society of Hair Testing' },
   { short: 'MCSFS', name: 'Member of the Chartered Society of Forensic Sciences' },
-  { short: 'EUROTOX', name: 'Federation of European Toxicologists & European Societies of Toxicology' },
+  { short: 'EUROTOX', name: 'Federation of European Toxicologists and European Societies of Toxicology' },
 ];
 
 /* ---------------------------------------------------------------------------
- * 11. TESTIMONIALS – DEMO – CONFIRM WITH CLIENT
+ * 11. TESTIMONIALS. DEMO – CONFIRM WITH CLIENT
  *     Replace with real, approved quotes. Never use names without consent.
  * ------------------------------------------------------------------------- */
 
@@ -709,13 +802,13 @@ export const testimonials = [
   },
   {
     quote:
-      'Measured and thorough under cross-examination. Dr Breidi was careful to stay within his expertise and explained the limits of the evidence plainly.',
+      'Measured and thorough under cross-examination. Dr Breidi stayed within his expertise and explained the limits of the evidence plainly.',
     role: 'Barrister, Criminal Chambers',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
   {
     quote:
-      'His review of our quality system gave us a practical, prioritised plan. Our team understood exactly what needed to change before assessment.',
+      'His review of our quality system gave us a practical plan. Our team understood exactly what needed to change before assessment.',
     role: 'Quality Manager, Testing Laboratory',
     demo: true, // DEMO – CONFIRM WITH CLIENT
   },
@@ -729,7 +822,7 @@ export const contactPage = {
   hero: {
     eyebrow: 'Contact',
     title: 'Instruct an expert or start a conversation',
-    text: 'Send a brief outline and any deadlines. You will receive a reply, a conflict check where relevant and clear next steps.',
+    text: 'Send a brief outline and any deadlines. You will receive a reply, a conflict check where needed and clear next steps.',
   },
   form: {
     serviceOptions: [
@@ -739,20 +832,20 @@ export const contactPage = {
       { value: 'other', label: 'Other' },
     ],
     confidentialityLabel: 'I will not include confidential case details in this form.',
-    consentLabel: 'I agree to my details being used to respond to this enquiry, as described in the',
+    consentLabel: 'I agree to my details being used to reply to this enquiry, as set out in the',
     submitLabel: 'Send enquiry',
-    successTitle: 'Thank you – your enquiry has been sent',
-    successText: 'Dr Breidi will reply as soon as possible, usually within 1–2 working days.',
-    errorText: 'Sorry, something went wrong and your message was not sent. Please try again or email directly.',
-    demoText: 'Demo mode: the form is not yet connected, so this message was not sent.',
+    successTitle: 'Thank you. Your enquiry has been sent.',
+    successText: 'Dr Breidi will reply as soon as possible, usually within one to two working days.',
+    errorText: 'Sorry, something went wrong and your message was not sent. Please try again or email directly:',
+    demoText: 'Demo mode: the form is not connected yet, so this message was not sent.',
   },
   panelTitle: 'Contact details',
   panelNote:
-    'Please do not send confidential case papers by email or through this form. Secure transfer is arranged once instructed.',
+    'Please do not send confidential case papers by email or through this form. Secure transfer is arranged once you instruct.',
 };
 
 /* ---------------------------------------------------------------------------
- * 13. PRIVACY POLICY – DEMO – CONFIRM WITH CLIENT
+ * 13. PRIVACY POLICY. DEMO – CONFIRM WITH CLIENT
  *     Have this reviewed before launch. Update `updated` when you change it.
  * ------------------------------------------------------------------------- */
 
@@ -760,7 +853,7 @@ export const privacy = {
   updated: '15 November 2026',
   demo: true, // DEMO – CONFIRM WITH CLIENT (controller details and wording)
   intro:
-    'This policy explains how personal data submitted through this website is collected and used, in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.',
+    'This policy explains how personal data sent through this website is collected and used, in line with the UK General Data Protection Regulation (UK GDPR) and the Data Protection Act 2018.',
   sections: [
     {
       title: 'Who is responsible for your data',
@@ -771,36 +864,36 @@ export const privacy = {
     {
       title: 'What data is collected',
       body: [
-        'When you use the contact form, the following is collected: your name, organisation, email address, telephone number (optional), the service you are interested in, any deadline or hearing date you provide, and your message.',
-        'Please do not include confidential case details or special category data (such as health information) in the form.',
-        'This website does not use advertising or tracking cookies. If privacy-friendly analytics are enabled, they collect anonymous, aggregated usage data without cookies and without identifying you.',
+        'When you use the contact form, we collect your name, organisation, email address, telephone number (optional), the service you are interested in, any deadline or hearing date you give, and your message.',
+        'Please do not include confidential case details or sensitive information, such as health information, in the form.',
+        'This website does not use advertising or tracking cookies. If privacy friendly analytics are turned on, they collect anonymous, combined usage data without cookies and without identifying you.',
       ],
     },
     {
       title: 'Why it is collected and the lawful basis',
       body: [
-        'Your data is used only to respond to your enquiry, carry out conflict checks and, where you choose to proceed, to take steps towards an engagement.',
+        'Your data is used only to reply to your enquiry, carry out conflict checks and, if you choose to go ahead, to take steps towards an engagement.',
         'The lawful basis is legitimate interests in responding to professional enquiries and, where relevant, taking steps at your request before entering into a contract.',
       ],
     },
     {
       title: 'Who your data is shared with',
       body: [
-        'Form submissions are processed by Formspree, a form-handling service, and delivered by email. Formspree may process data outside the UK, subject to appropriate safeguards.',
-        'Your data is not sold or used for marketing, and is shared with no one else unless required by law.',
+        'Form submissions are processed by Formspree, a form handling service, and delivered by email. Formspree may process data outside the UK, subject to appropriate safeguards.',
+        'Your data is not sold or used for marketing, and is not shared with anyone else unless the law requires it.',
       ],
     },
     {
       title: 'How long it is kept',
       body: [
-        'Enquiries that do not lead to an instruction are deleted within 12 months. Where an instruction follows, records are kept for as long as is necessary for professional, legal and regulatory purposes.',
+        'Enquiries that do not lead to an instruction are deleted within 12 months. Where an instruction follows, records are kept for as long as needed for professional, legal and regulatory purposes.',
       ],
     },
     {
       title: 'Your rights',
       body: [
-        'You have the right to access, correct or erase your personal data, to restrict or object to its processing, and to data portability. To exercise any of these rights, please get in touch using the details below.',
-        'You also have the right to complain to the Information Commissioner’s Office (ICO) at ico.org.uk, although we would appreciate the chance to address your concerns first.',
+        'You have the right to access, correct or erase your personal data, to restrict or object to its use, and to data portability. To use any of these rights, please get in touch using the details below.',
+        'You also have the right to complain to the Information Commissioner’s Office (ICO) at ico.org.uk. We would appreciate the chance to deal with your concerns first.',
       ],
     },
   ],
@@ -828,18 +921,18 @@ export const insightsPage = {
 };
 
 export const footer = {
-  bio: 'Independent forensic toxicology expert witness and laboratory consultant, based in Bath and working across the UK and internationally.',
+  bio: 'Independent forensic toxicology expert witness and laboratory consultant. Based in Bath, working across the UK and internationally.',
 };
 
 export const notFound = {
   title: 'This page could not be found',
-  text: 'The page may have moved or the link may be incorrect. These pages may help:',
+  text: 'The page may have moved, or the link may be wrong. These pages may help:',
 };
 
-/** Default CTA band used at the bottom of the home page. */
+/** Call to action band at the bottom of the home page. */
 export const finalCta = {
   title: 'Discuss your case with an independent toxicology expert',
-  text: 'Send a brief outline and your deadlines. You will receive a prompt reply with a conflict check and clear next steps.',
+  text: 'Send a brief outline and your deadlines. You will receive a prompt reply, a conflict check and clear next steps.',
   primary: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
   secondary: { label: 'Book a Consultation', href: '/contact/?service=consultancy' },
 };

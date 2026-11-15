@@ -27,9 +27,9 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
   <!-- Services -->
   <section class="section border-y border-line bg-paper" aria-labelledby="lab-services-title">
     <div class="container-site">
-      <SectionHeading id="lab-services-title" eyebrow="What is provided" title={page.services.title} text={page.services.intro} />
+      <SectionHeading id="lab-services-title" title={page.services.title} text={page.services.intro} />
       <div class="mt-12 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-        {page.services.items.map((s, i) => <FeatureCard {...s} variant="plain" delay={(i % 3) * 70} />)}
+        {page.services.items.map((s, i) => <FeatureCard {...s} delay={(i % 3) * 70} />)}
       </div>
     </div>
   </section>
@@ -37,7 +37,7 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
   <!-- Technical expertise -->
   <section class="section" aria-labelledby="expertise-title">
     <div class="container-site">
-      <SectionHeading id="expertise-title" eyebrow="Expertise" title={page.expertise.title} />
+      <SectionHeading id="expertise-title" title={page.expertise.title} />
       <div class="mt-10 grid gap-6 lg:grid-cols-3">
         {
           page.expertise.groups.map((g, i) => (
@@ -60,7 +60,7 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
   <!-- Engagement model -->
   <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="engagement-title">
     <div class="container-site">
-      <SectionHeading id="engagement-title" eyebrow="Engagement" title={page.engagement.title} text={page.engagement.intro} />
+      <SectionHeading id="engagement-title" title={page.engagement.title} text={page.engagement.intro} />
       <div class="mt-12">
         <Steps steps={page.engagement.steps} />
       </div>

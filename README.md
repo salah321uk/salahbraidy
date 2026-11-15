@@ -58,14 +58,17 @@ All brand colours, fonts, corner radius and spacing are in the `@theme` block at
 
 ---
 
-## 3. Add the photo and CV
+## 3. Add photos and the CV
 
-**Headshot**
+**Photos**
 
-1. Save a portrait photo as `public/images/headshot.jpg` (about 800 × 960 px, portrait 5:6, under 200 KB).
-2. In `site.ts`, set `headshot: 'images/headshot.jpg'`.
+The site has 10 photo spaces. Each one shows its file name and a description until the photo is added.
 
-The "SB" monogram is replaced on the home and About pages and in the author box.
+1. Name the photo exactly as listed in [PHOTOS.md](PHOTOS.md), for example `headshot.jpg`.
+2. Put it in `src/assets/photos/`.
+3. Rebuild or push. The site resizes and compresses it automatically.
+
+[PHOTOS.md](PHOTOS.md) explains in plain English what each photo should show, with the minimum sizes.
 
 **CV**
 
@@ -159,12 +162,13 @@ No cookie banner is needed with Plausible.
 
 ```
 public/                 Static files copied as-is
-  images/               og-image.png, logo.svg, (headshot.jpg)
+  images/               og-image.png, logo.svg
   cv/                   salah-breidi-cv.pdf
   _headers, _redirects  Cloudflare Pages configuration
   favicon.svg, icons, site.webmanifest
 scripts/                generate-assets.mjs (OG image, icons, placeholder CV)
 src/
+  assets/photos/        ← Photos (see PHOTOS.md)
   content/site.ts       ← ALL site text and settings
   content/insights/     ← Insights articles (Markdown)
   content.config.ts     Article fields (schema)

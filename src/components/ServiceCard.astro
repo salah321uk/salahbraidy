@@ -1,45 +1,43 @@
 ---
-/** ServiceCard – overview card for one of the three practice areas. */
+/** ServiceCard – photo, title, short text and link for one practice area. */
 import Icon from './Icon.astro';
+import ImageSlot from './ImageSlot.astro';
+import type { PhotoName } from '../content/site';
+import { showPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
 interface Props {
-  icon: string;
+  photo?: PhotoName;
   title: string;
   text: string;
   href: string;
-  points?: string[];
   cta?: string;
   delay?: number;
 }
-const { icon, title, text, href, points = [], cta = 'Learn more', delay = 0 } = Astro.props;
+const { photo, title, text, href, cta = 'Learn more', delay = 0 } = Astro.props;
 ---
 
-<article
-  class="card reveal group relative flex h-full flex-col p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-gold/60 hover:shadow-[0_24px_50px_-28px_rgb(12_29_56/0.4)] md:p-8"
-  style={`--reveal-delay:${delay}ms`}
->
-  <span class="icon-tile"><Icon name={icon} size={24} /></span>
-  <h3 class="mt-6 text-2xl">
-    <a href={url(href)} class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-gold-ink">
+<article class="reveal group relative flex h-full flex-col" style={`--reveal-delay:${delay}ms`}>
+  {
+    photo && showPhoto(photo) && (
+      <ImageSlot
+        name={photo}
+        sizes="(min-width: 768px) 33vw, 100vw"
+        class="photo mb-6 transition-transform duration-500 group-hover:scale-[1.01]"
+      />
+    )
+  }
+  <h3 class="text-2xl">
+    <a
+      href={url(href)}
+      class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-gold-ink"
+    >
       {title}
     </a>
   </h3>
   <p class="mt-3 text-slate">{text}</p>
-  {
-    points.length > 0 && (
-      <ul class="mt-5 space-y-2 border-t border-line pt-5 text-[0.9375rem] text-ink">
-        {points.map((p) => (
-          <li class="flex gap-2.5">
-            <Icon name="check" size={18} class="mt-1 shrink-0 text-gold-ink" />
-            <span>{p}</span>
-          </li>
-        ))}
-      </ul>
-    )
-  }
-  <span class="mt-auto inline-flex items-center gap-2 pt-7 text-[0.9375rem] font-semibold text-navy-800" aria-hidden="true">
-    {cta}
+  <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-semibold text-navy-800" aria-hidden="true">
+    <span class="underline decoration-gold/60 underline-offset-4 group-hover:decoration-navy-800">{cta}</span>
     <Icon name="arrow-right" size={17} class="transition-transform duration-300 group-hover:translate-x-1" />
   </span>
 </article>

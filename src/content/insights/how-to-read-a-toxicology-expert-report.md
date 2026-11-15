@@ -3,6 +3,7 @@ title: "How to read a toxicology expert report: 5 things to check"
 description: "A practical checklist for solicitors and local authority teams reviewing a toxicology expert report in family, criminal or civil proceedings."
 date: 2026-11-05
 tags: ["Expert evidence", "Hair testing"]
+photo: insightExpertReport
 demo: true # DEMO – draft for client approval
 ---
 

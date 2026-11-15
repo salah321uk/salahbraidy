@@ -7,6 +7,9 @@ import AuthorBox from '../../components/AuthorBox.astro';
 import DemoTag from '../../components/DemoTag.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
+import ImageSlot from '../../components/ImageSlot.astro';
+import { showPhoto } from '../../lib/photos';
+import type { PhotoName } from '../../content/site';
 import { insightsPage, person } from '../../content/site';
 import { articleSchema } from '../../lib/schema';
 import { formatDate, readingTime, url } from '../../lib/utils';
@@ -20,6 +23,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const path = `/insights/${post.id}/`;
 const minutes = readingTime(post.body);
+const photo = post.data.photo as PhotoName | undefined;
 const crumbs = [
   { label: 'Insights', href: '/insights/' },
   { label: post.data.title, href: path },
@@ -71,6 +75,13 @@ const crumbs = [
     </header>
 
     <div class="container-site section">
+      {
+        photo && showPhoto(photo) && (
+          <div class="mx-auto mb-12 max-w-3xl">
+            <ImageSlot name={photo} sizes="(min-width: 768px) 48rem, 100vw" class="photo" />
+          </div>
+        )
+      }
       <div class="prose-site mx-auto">
         <Content />
       </div>

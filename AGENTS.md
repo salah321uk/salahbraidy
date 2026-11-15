@@ -14,13 +14,14 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - **Articles:** Markdown files in `src/content/insights/` (schema in `src/content.config.ts`).
 - **Brand tokens** (colours, fonts, radius, spacing): the `@theme` block in `src/styles/global.css`.
 - **Components:** `src/components/`. **Pages:** `src/pages/`. **JSON-LD:** `src/lib/schema.ts`.
+- **Photos:** drop them into `src/assets/photos/` using the file names in `site.ts` → `photos` (guide: `PHOTOS.md`). Always render them with `<ImageSlot name="..." />`, which optimises them and shows a labelled placeholder while the photo is missing.
 - **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
 
 ## Rules
 - **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salahbraidy/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
 - **Demo content:** placeholders are marked `// DEMO – CONFIRM WITH CLIENT` and/or `demo: true`. Setting `SHOW_DEMO_LABELS` in `site.ts` toggles the visible "Demo" tags. When the client confirms an item, update the value and remove its demo flag and comment.
 - **Contact form:** posts to Formspree using `contact.formspreeId`. The value `'YOUR_FORM_ID'` means demo mode (nothing is sent).
-- **Copy:** UK English. Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
+- **Copy:** UK English. Avoid en and em dashes in visible text; use commas, full stops or "to". Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
 - **Never invent:** real clients, case outcomes, statistics, prices, accreditation of his own practice or legal compliance claims.
 - **Accessibility and performance:** keep Lighthouse at 95+ performance and 100 for accessibility, best practices and SEO. Respect `prefers-reduced-motion`. Keep the skip link, focus states and ARIA on the menus.
 - **Reveal animation:** add the `.reveal` class to elements that should animate in on scroll.
@@ -43,7 +44,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 **Must confirm before launch:**
 - Email and phone number
 - Formspree ID
-- Headshot (`public/images/headshot.jpg`, then set `person.headshot`)
+- Photos: the 10 photo spaces in `PHOTOS.md`, starting with `headshot.jpg`
 - Real CV PDF (then set `cvIsDemo: false`)
 - Report turnaround and response time
 - Sample types and case areas

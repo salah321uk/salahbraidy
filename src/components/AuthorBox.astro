@@ -1,18 +1,23 @@
 ---
 /** AuthorBox – shown at the end of each Insights article. */
+import { Image } from 'astro:assets';
 import Monogram from './Monogram.astro';
 import { person } from '../content/site';
+import { getPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
+
+const headshot = getPhoto('headshot');
 ---
 
 <aside class="card flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:p-7" aria-label="About the author">
   {
-    person.headshot ? (
-      <img
-        src={url(person.headshot)}
+    headshot ? (
+      <Image
+        src={headshot}
         alt=""
-        width="64"
-        height="64"
+        width={128}
+        height={128}
+        format="webp"
         loading="lazy"
         class="h-16 w-16 shrink-0 rounded-full object-cover"
       />
@@ -21,9 +26,9 @@ import { url } from '../lib/utils';
     )
   }
   <div>
-    <p class="text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Written by</p>
+    <p class="text-sm font-semibold text-gold-ink">Written by</p>
     <p class="mt-1 font-serif text-xl font-semibold text-navy-900">
-      {person.name}, <span class="text-base font-normal text-slate">{person.postNominals}</span>
+      {person.name} <span class="text-base font-normal text-slate">{person.postNominals}</span>
     </p>
     <p class="mt-1.5 text-[0.9375rem] text-slate">
       Forensic toxicologist, expert witness and laboratory consultant based in Bath.{' '}

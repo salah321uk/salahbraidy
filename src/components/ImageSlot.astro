@@ -1,0 +1,82 @@
+---
+/**
+ * ImageSlot – one photo space on the site.
+ *  - Photo added  → responsive, compressed image (WebP, sized for mobile)
+ *  - No photo yet → while SHOW_DEMO_LABELS is on, an elegant placeholder
+ *                   showing the file name to use and what the photo should show
+ *                 → when demo labels are off, the <slot /> fallback (or nothing)
+ * Photo names and briefs are defined in site.ts → photos.
+ */
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { photos, SHOW_DEMO_LABELS, type PhotoName } from '../content/site';
+import { getPhoto } from '../lib/photos';
+
+interface Props {
+  name: PhotoName;
+  class?: string;
+  /** Responsive sizes hint, e.g. "(min-width: 1024px) 33vw, 100vw" */
+  sizes?: string;
+  /** Load immediately (use for the first image on a page). */
+  priority?: boolean;
+  /** Keep the placeholder compact (small cards). */
+  compact?: boolean;
+  /** Override the default aspect ratio from site.ts. */
+  ratio?: 'portrait' | 'landscape' | 'wide' | 'square';
+}
+
+const { name, class: className = '', sizes = '100vw', priority = false, compact = false, ratio } = Astro.props;
+const slot = photos[name];
+const image = getPhoto(name);
+const aspect = {
+  portrait: 'aspect-[4/5]',
+  landscape: 'aspect-[3/2]',
+  wide: 'aspect-[16/9] md:aspect-[21/9]',
+  square: 'aspect-square',
+}[ratio ?? slot.ratio];
+const hasFallback = Astro.slots.has('default');
+---
+
+{
+  image ? (
+    <div class:list={['overflow-hidden bg-ivory-200', aspect, className]}>
+      <Image
+        src={image}
+        alt={slot.alt}
+        widths={[480, 800, 1200, 1600].filter((w) => w <= image.width)}
+        sizes={sizes}
+        format="webp"
+        quality={78}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="h-full w-full object-cover"
+      />
+    </div>
+  ) : hasFallback ? (
+    <div class:list={['relative overflow-hidden', aspect, className]}>
+      <slot />
+      {SHOW_DEMO_LABELS && (
+        <span class="absolute bottom-3 left-3 rounded-full border border-dashed border-gold-ink/60 bg-gold-100 px-2.5 py-1 text-[0.6875rem] leading-none font-semibold text-gold-ink">
+          Add photo: {slot.file}.jpg
+        </span>
+      )}
+    </div>
+  ) : (
+    SHOW_DEMO_LABELS && (
+      <div
+        class:list={[
+          'photo-placeholder relative flex flex-col items-center justify-center overflow-hidden border border-dashed border-gold/60 bg-ivory-200 text-center',
+          compact ? 'gap-1.5 p-4' : 'gap-3 p-6 sm:p-8',
+          aspect,
+          className,
+        ]}
+        role="img"
+        aria-label={`Photo space: ${slot.alt}`}
+      >
+        <Icon name="camera" size={compact ? 22 : 28} strokeWidth={1.25} class="text-gold-ink" />
+        <p class="font-mono text-[0.8125rem] font-semibold text-navy-800">{slot.file}.jpg</p>
+        {!compact && <p class="max-w-sm text-[0.8125rem] leading-relaxed text-slate">{slot.brief}</p>}
+      </div>
+    )
+  )
+}

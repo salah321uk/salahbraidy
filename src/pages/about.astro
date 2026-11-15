@@ -10,7 +10,9 @@ import Icon from '../components/Icon.astro';
 import DemoTag from '../components/DemoTag.astro';
 import CTA from '../components/CTA.astro';
 import { about as page, career, credentials, education, memberships, person, seo } from '../content/site';
+import ImageSlot from '../components/ImageSlot.astro';
 import { personSchema } from '../lib/schema';
+import { showPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
 const crumbs = [{ label: 'About', href: '/about/' }];
@@ -32,16 +34,9 @@ const crumbs = [{ label: 'About', href: '/about/' }];
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="reveal lg:col-span-4">
         <div class="relative mx-auto max-w-xs lg:sticky lg:top-28 lg:max-w-none">
-          <div class="aspect-[5/6] overflow-hidden rounded-[var(--radius-card)] bg-navy-900">
-            {
-              person.headshot ? (
-                <img src={url(person.headshot)} alt={person.headshotAlt} width="800" height="960" class="h-full w-full object-cover" />
-              ) : (
-                <Monogram size="lg" />
-              )
-            }
-          </div>
-          {!person.headshot && <DemoTag class="absolute bottom-3 left-3" label="Photo placeholder" />}
+          <ImageSlot name="headshot" sizes="(min-width: 1024px) 30vw, 20rem" class="photo bg-navy-900">
+            <Monogram size="lg" />
+          </ImageSlot>
         </div>
       </div>
       <div class="lg:col-span-8">
@@ -69,17 +64,26 @@ const crumbs = [{ label: 'About', href: '/about/' }];
     </div>
   </section>
 
+  <!-- Wide photo of Dr Breidi at work -->
+  {
+    showPhoto('aboutWorking') && (
+      <div class="container-site reveal pb-16 md:pb-24">
+        <ImageSlot name="aboutWorking" sizes="(min-width: 1200px) 72rem, 100vw" class="photo" />
+      </div>
+    )
+  }
+
   <!-- Career + education -->
   <section class="section border-y border-line bg-paper" aria-labelledby="career-title">
     <div class="container-site grid gap-14 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-7">
-        <SectionHeading id="career-title" eyebrow="Experience" title={page.timelineTitle} />
+        <SectionHeading id="career-title" title={page.timelineTitle} />
         <div class="mt-10">
           <Timeline items={career} />
         </div>
       </div>
       <div class="lg:col-span-5">
-        <SectionHeading eyebrow="Academic" title={page.educationTitle} />
+        <SectionHeading title={page.educationTitle} />
         <ul class="mt-10 space-y-4">
           {
             education.map((e, i) => (
@@ -113,7 +117,7 @@ const crumbs = [{ label: 'About', href: '/about/' }];
   <!-- Qualifications & memberships -->
   <section class="section" aria-labelledby="credentials-title">
     <div class="container-site">
-      <SectionHeading id="credentials-title" eyebrow="Credentials" title={page.credentialsTitle} />
+      <SectionHeading id="credentials-title" title={page.credentialsTitle} />
       <div class="mt-10">
         <BadgeGrid items={credentials} />
       </div>

@@ -1,24 +1,31 @@
 ---
-/** FeatureCard – icon + title + short text. Used for services and audiences. */
+/**
+ * FeatureCard – title + short text, with an optional quiet icon.
+ *  - "line":  thin gold rule on top, no box (default; calm and easy to scan)
+ *  - "card":  white card with border
+ */
 import Icon from './Icon.astro';
 import DemoTag from './DemoTag.astro';
 
 interface Props {
-  icon: string;
+  icon?: string;
   title: string;
   text: string;
   demo?: boolean;
   delay?: number;
-  variant?: 'card' | 'plain';
+  variant?: 'line' | 'card';
 }
-const { icon, title, text, demo = false, delay = 0, variant = 'card' } = Astro.props;
+const { icon, title, text, demo = false, delay = 0, variant = 'line' } = Astro.props;
 ---
 
-<div class:list={['reveal h-full', variant === 'card' ? 'card p-7' : 'py-2']} style={`--reveal-delay:${delay}ms`}>
-  <span class="icon-tile"><Icon name={icon} size={22} /></span>
-  <h3 class="mt-5 text-xl">
+<div
+  class:list={['reveal h-full', variant === 'card' ? 'card p-7' : 'border-t border-gold/60 pt-5']}
+  style={`--reveal-delay:${delay}ms`}
+>
+  {icon && <Icon name={icon} size={24} strokeWidth={1.4} class="mb-4 text-gold-ink" />}
+  <h3 class="text-xl">
     {title}
     {demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}
   </h3>
-  <p class="mt-2.5 text-[0.9875rem] leading-relaxed text-slate">{text}</p>
+  <p class="mt-2 text-[0.9875rem] leading-relaxed text-slate">{text}</p>
 </div>
