@@ -12,7 +12,7 @@ import Testimonial from '../components/Testimonial.astro';
 import InsightCard from '../components/InsightCard.astro';
 import CTA from '../components/CTA.astro';
 import { credentials, finalCta, home, seo, services, SHOW_DEMO_LABELS, testimonials, type PhotoName } from '../content/site';
-import { personSchema, professionalServiceSchema } from '../lib/schema';
+import { personSchema, professionalServiceSchema, websiteSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
 import { readingTime, url } from '../lib/utils';
 
@@ -28,7 +28,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
   title={seo.pages.home.title}
   description={seo.pages.home.description}
   rawTitle
-  jsonLd={[personSchema(Astro.site), professionalServiceSchema(Astro.site)]}
+  jsonLd={[websiteSchema(Astro.site), personSchema(Astro.site), professionalServiceSchema(Astro.site)]}
 >
   <Hero />
 

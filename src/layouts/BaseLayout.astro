@@ -20,6 +20,7 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   noindex?: boolean;
+  tags?: string[];
   /** Breadcrumb trail (without "Home") – also emitted as BreadcrumbList JSON-LD. */
   crumbs?: Crumb[];
   jsonLd?: Record<string, unknown>[];

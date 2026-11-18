@@ -1,6 +1,7 @@
 ---
 /** TRAINING & CPD – text from site.ts → training. */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceSchema } from '../lib/schema';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
@@ -12,7 +13,24 @@ import { url } from '../lib/utils';
 const crumbs = [{ label: 'Training & CPD', href: '/training/' }];
 ---
 
-<BaseLayout title={seo.pages.training.title} description={seo.pages.training.description} crumbs={crumbs}>
+<BaseLayout
+  title={seo.pages.training.title}
+  description={seo.pages.training.description}
+  crumbs={crumbs}
+  jsonLd={[
+    serviceSchema(
+      {
+        name: 'Toxicology Training and CPD',
+        serviceType: 'Professional training for legal teams',
+        description: seo.pages.training.description,
+        path: '/training/',
+        audience: ['Solicitors', 'Barristers', 'Local authority legal teams'],
+        offers: [page.webinar.title],
+      },
+      Astro.site,
+    ),
+  ]}
+>
   <PageHeader crumbs={crumbs} {...page.hero} />
 
   <!-- CPD webinar -->

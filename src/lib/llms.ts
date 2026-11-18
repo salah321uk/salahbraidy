@@ -1,0 +1,152 @@
+/**
+ * Builds /llms.txt (short summary) and /llms-full.txt (full text) for AI
+ * search tools (ChatGPT, Perplexity, Claude, Gemini and others).
+ * See https://llmstxt.org. Generated from site.ts and the Insights articles,
+ * so it always matches the website. Unconfirmed (demo) answers, services
+ * and draft articles are left out of the full text.
+ */
+import { getCollection } from 'astro:content';
+import {
+  about,
+  career,
+  consultancy,
+  contact,
+  credentials,
+  education,
+  expertWitness,
+  faqs,
+  memberships,
+  nav,
+  person,
+  profiles,
+  publications,
+  research,
+  seo,
+  services,
+  training,
+} from '../content/site';
+import { absoluteUrl } from './utils';
+
+const confirmed = <T extends object>(items: readonly T[]) => items.filter((i) => !('demo' in i && i.demo));
+
+export async function buildLlms(site: URL | undefined, full: boolean): Promise<string> {
+  const abs = (path: string) => absoluteUrl(path, site);
+  const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  );
+  const confirmedFaqs = confirmed(faqs);
+  const links = profiles.filter((p) => p.url);
+
+  const lines = [
+    `# ${person.name}, ${person.postNominals}`,
+    '',
+    `> ${person.jobTitle}. ${person.promise} Based in ${person.location}. ${person.coverage}.`,
+    '',
+    about.bio.join('\n\n'),
+    '',
+    '## Key facts',
+    `- Name: ${person.name} (${person.fullName})`,
+    `- Role: ${person.jobTitle}`,
+    `- Post-nominals: ${person.postNominals}`,
+    `- Location: ${person.location}. ${person.coverage}.`,
+    `- Areas of expertise: ${seo.knowsAbout.join('; ')}`,
+    `- About page: ${abs('/about/')}`,
+    '',
+    '## Services',
+    ...services.map((s) => `- [${s.title}](${abs(s.href)}): ${s.text}`),
+  ];
+
+  if (full) {
+    lines.push(
+      '',
+      `### ${expertWitness.hero.title}`,
+      expertWitness.hero.text,
+      '',
+      `Instructed by: ${expertWitness.audience.items.map((i) => `${i.title} (${i.text.replace(/\.$/, '')})`).join('; ')}.`,
+      '',
+      ...confirmed(expertWitness.services.items).map((i) => `- ${i.title}: ${i.text}`),
+      '',
+      `How to instruct: ${confirmed(expertWitness.process.steps).map((s, n) => `${n + 1}. ${s.title}: ${s.text}`).join(' ')}`,
+      '',
+      `### ${consultancy.hero.title}`,
+      consultancy.hero.text,
+      '',
+      ...confirmed(consultancy.services.items).map((i) => `- ${i.title}: ${i.text}`),
+      ...consultancy.expertise.groups.map((g) => `- ${g.label}: ${g.items.join(', ')}`),
+      '',
+      `### ${training.hero.title}`,
+      training.hero.text,
+      '',
+      `${training.webinar.label}: "${training.webinar.title}". ${training.webinar.audience} ${training.webinar.text}`,
+      ...training.webinar.outcomes.map((o) => `- ${o}`),
+      '',
+      training.academic.text,
+      '',
+      '## International work',
+      about.international.text,
+    );
+  }
+
+  lines.push(
+    '',
+    '## Qualifications and registrations',
+    ...credentials.map((c) => `- ${c.short}: ${c.name}${c.year ? ` (${c.year})` : ''}${full ? `. ${c.text}` : ''}`),
+    ...memberships.map((m) => `- ${m.short}: ${m.name}`),
+    '',
+    '## Education',
+    ...education.map((e) => `- ${e.award}${e.institution ? `, ${e.institution}` : ''}`),
+    '',
+    '## Career',
+    ...career.map((c) => `- ${c.role}, ${c.org} (${c.period})${full ? `: ${c.text}` : ''}`),
+  );
+
+  if (research.summary) lines.push('', `## ${research.title}`, research.summary);
+  if (publications.length) {
+    lines.push(
+      '',
+      '## Publications',
+      ...publications.map((p) => `- ${p.url ? `[${p.title}](${p.url})` : p.title}. ${p.venue}, ${p.year}. ${p.type}.`),
+    );
+  }
+
+  if (posts.length) {
+    lines.push('', '## Insights', ...posts.map((p) => `- [${p.data.title}](${abs(`/insights/${p.id}/`)}): ${p.data.description}`));
+  }
+  if (confirmedFaqs.length) {
+    lines.push('', '## Common questions', ...confirmedFaqs.map((f) => full ? `### ${f.q}\n${f.a}\n` : `- **${f.q}** ${f.a}`));
+  }
+
+  if (full) {
+    for (const p of confirmed(posts.map((p) => ({ ...p, demo: p.data.demo })))) {
+      lines.push(
+        '',
+        '---',
+        '',
+        `## ${p.data.title}`,
+        '',
+        `Source: ${abs(`/insights/${p.id}/`)}`,
+        `Author: ${person.name}, ${person.jobTitle}`,
+        `Published: ${p.data.date.toISOString().slice(0, 10)}${p.data.updated ? `, updated ${p.data.updated.toISOString().slice(0, 10)}` : ''}`,
+        '',
+        // Demote headings by one level so each article nests under its title
+        (p.body ?? '').trim().replace(/^(#{1,5}) /gm, '#$1 '),
+      );
+    }
+  }
+
+  lines.push(
+    '',
+    '## Pages',
+    ...[...nav.services, ...nav.main].map((n) => `- [${n.label}](${abs(n.href)})`),
+    ...(full ? [] : [`- [Full text for AI tools](${abs('/llms-full.txt')})`]),
+    '',
+    '## Contact',
+    `- Instruct or enquire: ${abs('/contact/')}`,
+    ...(contact.emailIsDemo ? [] : [`- Email: ${contact.email}`]),
+    ...(contact.phone ? [`- Phone: ${contact.phone}`] : []),
+    ...links.map((l) => `- ${l.label}: ${l.url}`),
+    '',
+  );
+
+  return lines.join('\n');
+}

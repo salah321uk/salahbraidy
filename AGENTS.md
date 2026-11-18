@@ -15,7 +15,11 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - **Brand tokens** (colours, fonts, radius, spacing): the `@theme` block in `src/styles/global.css`.
 - **Components:** `src/components/`. **Pages:** `src/pages/`. **JSON-LD:** `src/lib/schema.ts`.
 - **Photos:** drop them into `src/assets/photos/` using the file names in `site.ts` → `photos` (guide: `PHOTOS.md`). Always render them with `<ImageSlot name="..." />`, which optimises them and shows a labelled placeholder while the photo is missing.
-- **GEO/SEO:** `src/pages/llms.txt.ts` (a summary for AI search tools) and the JSON-LD in `src/lib/schema.ts` are generated from `site.ts`. Profiles feed `sameAs` and publications feed `subjectOf`.
+- **GEO/SEO:** all generated from `site.ts` and the articles:
+  - JSON-LD in `src/lib/schema.ts`, linked by `@id` (WebSite, Person, ProfessionalService, ProfilePage on About, Service on each service page, FAQPage, ContactPage, CollectionPage, Article, BreadcrumbList). Profiles feed `sameAs`, publications feed `subjectOf`, `seo.knowsAbout` feeds `knowsAbout`. The Person image switches to `headshot.jpg` once it is added.
+  - `/llms.txt` (summary) and `/llms-full.txt` (full text, confirmed content and approved articles only), both built in `src/lib/llms.ts`.
+  - `/robots.txt` names and allows search and AI crawlers. `/insights/rss.xml` is the article feed. The sitemap carries article `lastmod` dates.
+  - **Indexing:** `seo.allowIndexing` follows `!SHOW_DEMO_LABELS`, so every page is `noindex` during the demo and indexable at launch. Search Console and Bing codes go in `seo.verification`.
 - **Launch safety:** with `SHOW_DEMO_LABELS = false`, demo testimonials and empty photo spaces are hidden automatically.
 - **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
 
@@ -56,7 +60,8 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - Privacy policy review
 - Approval of the 3 articles (then set `demo: false`)
 - Real testimonials, or remove the section
-- Final domain (set `SITE_URL`), then `SHOW_DEMO_LABELS = false`
+- Final domain (set `SITE_URL`), then `SHOW_DEMO_LABELS = false` (this also makes the site indexable)
+- After launch: verify the domain in Google Search Console and Bing Webmaster Tools (codes in `seo.verification`), submit `sitemap-index.xml`, and link the site from LinkedIn and the Google Business Profile
 
 **Nice to have:**
 - MSc institution

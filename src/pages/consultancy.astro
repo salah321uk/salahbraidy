@@ -1,6 +1,7 @@
 ---
 /** LABORATORY & QUALITY CONSULTANCY – text from site.ts → consultancy. */
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { serviceSchema } from '../lib/schema';
 import PageHeader from '../components/PageHeader.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import FeatureCard from '../components/FeatureCard.astro';
@@ -11,7 +12,24 @@ import { consultancy as page, seo } from '../content/site';
 const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
 ---
 
-<BaseLayout title={seo.pages.consultancy.title} description={seo.pages.consultancy.description} crumbs={crumbs}>
+<BaseLayout
+  title={seo.pages.consultancy.title}
+  description={seo.pages.consultancy.description}
+  crumbs={crumbs}
+  jsonLd={[
+    serviceSchema(
+      {
+        name: 'Toxicology Laboratory Consultancy',
+        serviceType: 'Laboratory quality and accreditation consultancy',
+        description: seo.pages.consultancy.description,
+        path: '/consultancy/',
+        audience: page.audience.items.map((i) => i.title),
+        offers: page.services.items.filter((i) => !('demo' in i && i.demo)).map((i) => i.title),
+      },
+      Astro.site,
+    ),
+  ]}
+>
   <PageHeader crumbs={crumbs} {...page.hero} />
 
   <!-- Who it is for -->

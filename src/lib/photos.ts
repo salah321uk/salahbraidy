@@ -22,6 +22,12 @@ export function getPhoto(name: PhotoName): ImageMetadata | undefined {
   return byName.get(photos[name].file);
 }
 
+/** Absolute URL of an added photo (for structured data), or undefined. */
+export function photoUrl(name: PhotoName, site: URL | undefined): string | undefined {
+  const img = getPhoto(name);
+  return img ? new URL(img.src, site ?? 'http://localhost:4321').toString() : undefined;
+}
+
 /**
  * Whether a photo space should take up room on the page: always when the
  * photo exists, and as a labelled placeholder while demo labels are on.

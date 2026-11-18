@@ -22,7 +22,7 @@ import {
   seo,
 } from '../content/site';
 import ImageSlot from '../components/ImageSlot.astro';
-import { personSchema } from '../lib/schema';
+import { profilePageSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
@@ -36,7 +36,7 @@ const showResearch = publications.length > 0 || Boolean(research.summary);
   description={seo.pages.about.description}
   rawTitle
   crumbs={crumbs}
-  jsonLd={[personSchema(Astro.site)]}
+  jsonLd={[profilePageSchema(Astro.site)]}
 >
   <PageHeader crumbs={crumbs} eyebrow={page.hero.eyebrow} title={page.hero.title} text={page.hero.text}>
     <p class="reveal mt-3 text-sm font-semibold tracking-[0.12em] text-gold-ink">{person.postNominals}</p>

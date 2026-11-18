@@ -8,7 +8,7 @@ import DemoTag from '../../components/DemoTag.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
-import { showPhoto } from '../../lib/photos';
+import { photoUrl, showPhoto } from '../../lib/photos';
 import type { PhotoName } from '../../content/site';
 import { insightsPage, person } from '../../content/site';
 import { articleSchema } from '../../lib/schema';
@@ -24,6 +24,7 @@ const { Content } = await render(post);
 const path = `/insights/${post.id}/`;
 const minutes = readingTime(post.body);
 const photo = post.data.photo as PhotoName | undefined;
+const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
 const crumbs = [
   { label: 'Insights', href: '/insights/' },
   { label: post.data.title, href: path },
@@ -35,9 +36,15 @@ const crumbs = [
   description={post.data.description}
   type="article"
   publishedTime={post.data.date}
-  modifiedTime={post.data.updated}
+  modifiedTime={post.data.updated ?? post.data.date}
+  tags={post.data.tags}
   crumbs={crumbs}
-  jsonLd={[articleSchema({ ...post.data, path }, Astro.site)]}
+  jsonLd={[
+    articleSchema(
+      { ...post.data, path, wordCount: words, image: photo ? photoUrl(photo, Astro.site) : undefined },
+      Astro.site,
+    ),
+  ]}
 >
   <article>
     <header class="relative overflow-hidden border-b border-line bg-ivory-200/60">
@@ -60,11 +67,18 @@ const crumbs = [
           <h1 class="reveal mt-6 text-4xl leading-tight sm:text-5xl" style="--reveal-delay:80ms">{post.data.title}</h1>
           <p class="lead reveal mt-6" style="--reveal-delay:140ms">{post.data.description}</p>
           <p class="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate" style="--reveal-delay:200ms">
-            <span class="font-semibold text-navy-900">{person.name}</span>
+            <a href={url('/about/')} rel="author" class="link font-semibold text-navy-900">{person.name}</a>
             <span class="flex items-center gap-1.5">
               <Icon name="calendar" size={16} class="text-gold-ink" />
               <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             </span>
+            {
+              post.data.updated && (
+                <span>
+                  Updated <time datetime={post.data.updated.toISOString()}>{formatDate(post.data.updated)}</time>
+                </span>
+              )
+            }
             <span class="flex items-center gap-1.5">
               <Icon name="clock" size={16} class="text-gold-ink" />
               {minutes} min read

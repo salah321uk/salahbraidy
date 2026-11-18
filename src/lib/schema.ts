@@ -1,18 +1,64 @@
 /**
- * JSON-LD structured data builders (Person, ProfessionalService,
- * BreadcrumbList, Article, FAQPage). All data comes from site.ts.
+ * JSON-LD structured data builders. All data comes from site.ts.
+ *
+ * Entities are linked by `@id`, so Google and AI search tools see one
+ * connected graph: WebSite → Person (the expert) → ProfessionalService →
+ * Services, Articles, FAQs and pages.
  */
-import { contact, credentials, education, memberships, person, profiles, publications, services } from '../content/site';
+import { career, contact, credentials, education, memberships, person, profiles, publications, seo, services } from '../content/site';
+import { photoUrl } from './photos';
 import { absoluteUrl } from './utils';
 
 type Site = URL | undefined;
 
+const ids = (site: Site) => {
+  const root = absoluteUrl('/', site);
+  return {
+    website: `${root}#website`,
+    person: `${root}#person`,
+    service: `${root}#service`,
+  };
+};
+
+const ogImage = (site: Site) => absoluteUrl(seo.defaultImage, site);
+
+/** Headshot when added, otherwise the Open Graph image. */
+const personImage = (site: Site) => photoUrl('headshot', site) ?? ogImage(site);
+
+const sameAs = () => [...new Set([contact.linkedin, ...profiles.map((p) => p.url).filter(Boolean)])];
+
+const ukAddress = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Bath',
+  addressRegion: 'Somerset',
+  addressCountry: 'GB',
+};
+
+export function websiteSchema(site: Site) {
+  const id = ids(site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': id.website,
+    name: seo.siteName,
+    url: absoluteUrl('/', site),
+    inLanguage: 'en-GB',
+    description: person.promise,
+    publisher: { '@id': id.person },
+    about: { '@id': id.person },
+  };
+}
+
 export function personSchema(site: Site) {
+  const id = ids(site);
+  // Current roles ("... to present") become worksFor
+  const current = career.filter((c) => /present/i.test(c.period));
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    '@id': `${absoluteUrl('/', site)}#person`,
+    '@id': id.person,
     name: person.name,
+    alternateName: person.fullName,
     givenName: 'Salah',
     familyName: 'Breidi',
     honorificPrefix: 'Dr',
@@ -20,23 +66,40 @@ export function personSchema(site: Site) {
     jobTitle: person.jobTitle,
     description: person.promise,
     url: absoluteUrl('/about/', site),
-    image: absoluteUrl('images/og-image.png', site),
+    image: personImage(site),
+    mainEntityOfPage: absoluteUrl('/about/', site),
     ...(contact.emailIsDemo ? {} : { email: `mailto:${contact.email}` }),
+    ...(contact.phone ? { telephone: contact.phone } : {}),
     // All filled-in profile links (LinkedIn, ORCID, Google Scholar, …)
-    sameAs: [...new Set([contact.linkedin, ...profiles.map((p) => p.url).filter(Boolean)])],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Bath',
-      addressCountry: 'GB',
+    sameAs: sameAs(),
+    address: ukAddress,
+    workLocation: { '@type': 'Place', name: person.location, address: ukAddress },
+    hasOccupation: {
+      '@type': 'Occupation',
+      name: 'Forensic Toxicologist',
+      occupationLocation: { '@type': 'Country', name: 'United Kingdom' },
     },
+    worksFor: current.map((c) => ({ '@type': 'Organization', name: c.org.split(',')[0].trim() })),
     alumniOf: education
       .filter((e) => e.institution)
       .map((e) => ({ '@type': 'CollegeOrUniversity', name: e.institution })),
-    hasCredential: credentials.map((c) => ({
-      '@type': 'EducationalOccupationalCredential',
-      name: c.name,
-    })),
-    memberOf: memberships.map((m) => ({ '@type': 'Organization', name: m.name })),
+    hasCredential: [
+      ...education.map((e) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: e.award,
+        credentialCategory: 'degree',
+        ...(e.institution ? { recognizedBy: { '@type': 'CollegeOrUniversity', name: e.institution } } : {}),
+      })),
+      ...credentials.map((c) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: c.name,
+        alternateName: c.short,
+        description: c.text,
+        credentialCategory: 'professional registration or fellowship',
+        ...(c.year ? { dateCreated: c.year } : {}),
+      })),
+    ],
+    memberOf: memberships.map((m) => ({ '@type': 'Organization', name: m.name, alternateName: m.short })),
     ...(publications.length
       ? {
           // Confirmed publications only (site.ts → publications)
@@ -49,50 +112,124 @@ export function personSchema(site: Site) {
           })),
         }
       : {}),
-    knowsAbout: [
-      'Forensic toxicology',
-      'Expert witness evidence',
-      'Hair drug and alcohol testing',
-      'LC-MS/MS',
-      'GC-MS',
-      'ISO 15189',
-      'ISO 22870',
-      'Laboratory quality management',
-    ],
+    knowsAbout: seo.knowsAbout,
+  };
+}
+
+/** About page: Google’s ProfilePage type, with the Person as main entity. */
+export function profilePageSchema(site: Site) {
+  const id = ids(site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    url: absoluteUrl('/about/', site),
+    name: seo.pages.about.title,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': id.website },
+    mainEntity: personSchema(site),
   };
 }
 
 export function professionalServiceSchema(site: Site) {
+  const id = ids(site);
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
-    '@id': `${absoluteUrl('/', site)}#service`,
-    name: `${person.name} – Forensic Toxicology`,
+    '@id': id.service,
+    name: `${person.name}, Forensic Toxicology`,
     description: person.promise,
     url: absoluteUrl('/', site),
-    image: absoluteUrl('images/og-image.png', site),
+    image: personImage(site),
+    logo: absoluteUrl('images/logo.svg', site),
     ...(contact.emailIsDemo ? {} : { email: contact.email }),
-    founder: { '@id': `${absoluteUrl('/', site)}#person` },
-    areaServed: [{ '@type': 'Country', name: 'United Kingdom' }, 'International'],
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Bath',
-      addressRegion: 'Somerset',
-      addressCountry: 'GB',
-    },
+    ...(contact.phone ? { telephone: contact.phone } : {}),
+    founder: { '@id': id.person },
+    employee: { '@id': id.person },
+    sameAs: sameAs(),
+    areaServed: [
+      { '@type': 'Country', name: 'United Kingdom' },
+      { '@type': 'Place', name: 'International' },
+    ],
+    address: ukAddress,
+    knowsAbout: seo.knowsAbout,
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: s.title,
-          description: s.text,
-          url: absoluteUrl(s.href, site),
-        },
+        itemOffered: { '@id': `${absoluteUrl(s.href, site)}#service` },
       })),
     },
+  };
+}
+
+/** One service page (Expert Witness, Consultancy, Training). */
+export function serviceSchema(
+  s: { name: string; description: string; path: string; serviceType: string; audience?: string[]; offers?: string[] },
+  site: Site,
+) {
+  const id = ids(site);
+  const pageUrl = absoluteUrl(s.path, site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${pageUrl}#service`,
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: pageUrl,
+    provider: { '@id': id.person },
+    brand: { '@id': id.service },
+    areaServed: [
+      { '@type': 'Country', name: 'United Kingdom' },
+      { '@type': 'Place', name: 'International' },
+    ],
+    ...(s.audience?.length
+      ? { audience: s.audience.map((a) => ({ '@type': 'Audience', audienceType: a })) }
+      : {}),
+    ...(s.offers?.length
+      ? {
+          hasOfferCatalog: {
+            '@type': 'OfferCatalog',
+            name: s.name,
+            itemListElement: s.offers.map((o) => ({
+              '@type': 'Offer',
+              itemOffered: { '@type': 'Service', name: o },
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+/** Generic page types: ContactPage, CollectionPage and others. */
+export function webPageSchema(
+  p: { type: 'WebPage' | 'ContactPage' | 'CollectionPage'; name: string; description: string; path: string; items?: { name: string; path: string }[] },
+  site: Site,
+) {
+  const id = ids(site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': p.type,
+    name: p.name,
+    description: p.description,
+    url: absoluteUrl(p.path, site),
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': id.website },
+    about: { '@id': id.person },
+    ...(p.items?.length
+      ? {
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: p.items.map((it, i) => ({
+              '@type': 'ListItem',
+              position: i + 1,
+              name: it.name,
+              url: absoluteUrl(it.path, site),
+            })),
+          },
+        }
+      : {}),
   };
 }
 
@@ -127,25 +264,40 @@ export function faqSchema(items: { q: string; a: string }[]) {
 }
 
 export function articleSchema(
-  post: { title: string; description: string; date: Date; updated?: Date; path: string },
+  post: {
+    title: string;
+    description: string;
+    date: Date;
+    updated?: Date;
+    path: string;
+    tags?: string[];
+    image?: string;
+    wordCount?: number;
+  },
   site: Site,
 ) {
+  const id = ids(site);
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
+    '@id': `${absoluteUrl(post.path, site)}#article`,
     headline: post.title,
     description: post.description,
     datePublished: post.date.toISOString(),
     dateModified: (post.updated ?? post.date).toISOString(),
     mainEntityOfPage: absoluteUrl(post.path, site),
-    image: absoluteUrl('images/og-image.png', site),
+    image: post.image ?? ogImage(site),
     inLanguage: 'en-GB',
+    ...(post.tags?.length ? { keywords: post.tags.join(', '), articleSection: post.tags[0] } : {}),
+    ...(post.wordCount ? { wordCount: post.wordCount } : {}),
+    isPartOf: { '@id': id.website },
     author: {
       '@type': 'Person',
-      '@id': `${absoluteUrl('/', site)}#person`,
+      '@id': id.person,
       name: person.name,
       url: absoluteUrl('/about/', site),
+      jobTitle: person.jobTitle,
     },
-    publisher: { '@id': `${absoluteUrl('/', site)}#person` },
+    publisher: { '@id': id.person },
   };
 }

@@ -2,6 +2,7 @@
 /** INSIGHTS INDEX – lists Markdown articles from src/content/insights/. */
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { webPageSchema } from '../../lib/schema';
 import PageHeader from '../../components/PageHeader.astro';
 import InsightCard from '../../components/InsightCard.astro';
 import CTA from '../../components/CTA.astro';
@@ -15,7 +16,23 @@ const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort
 const crumbs = [{ label: 'Insights', href: '/insights/' }];
 ---
 
-<BaseLayout title={seo.pages.insights.title} description={seo.pages.insights.description} crumbs={crumbs}>
+<BaseLayout
+  title={seo.pages.insights.title}
+  description={seo.pages.insights.description}
+  crumbs={crumbs}
+  jsonLd={[
+    webPageSchema(
+      {
+        type: 'CollectionPage',
+        name: seo.pages.insights.title,
+        description: seo.pages.insights.description,
+        path: '/insights/',
+        items: posts.map((p) => ({ name: p.data.title, path: `/insights/${p.id}/` })),
+      },
+      Astro.site,
+    ),
+  ]}
+>
   <PageHeader crumbs={crumbs} {...page.hero} />
 
   <section class="section" aria-label="Articles">

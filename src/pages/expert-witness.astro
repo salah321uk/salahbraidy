@@ -10,7 +10,7 @@ import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
 import DemoTag from '../components/DemoTag.astro';
 import { expertWitness as page, faqs, seo } from '../content/site';
-import { faqSchema } from '../lib/schema';
+import { faqSchema, serviceSchema } from '../lib/schema';
 import { url } from '../lib/utils';
 
 const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
@@ -20,7 +20,20 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   title={seo.pages.expertWitness.title}
   description={seo.pages.expertWitness.description}
   crumbs={crumbs}
-  jsonLd={[faqSchema(faqs)]}
+  jsonLd={[
+    serviceSchema(
+      {
+        name: page.hero.title,
+        serviceType: 'Forensic toxicology expert witness',
+        description: seo.pages.expertWitness.description,
+        path: '/expert-witness/',
+        audience: page.audience.items.map((i) => i.title),
+        offers: page.services.items.map((i) => i.title),
+      },
+      Astro.site,
+    ),
+    faqSchema(faqs),
+  ]}
 >
   <PageHeader crumbs={crumbs} {...page.hero} />
 

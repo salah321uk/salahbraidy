@@ -3,8 +3,8 @@
  * SEO – title, description, canonical, Open Graph, Twitter and JSON-LD.
  * Page titles and descriptions are set in site.ts → seo.pages.
  */
-import { seo } from '../content/site';
-import { absoluteUrl } from '../lib/utils';
+import { person, seo } from '../content/site';
+import { absoluteUrl, url } from '../lib/utils';
 
 interface Props {
   title: string;
@@ -17,6 +17,8 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   noindex?: boolean;
+  /** Article tags (article:tag meta). */
+  tags?: string[];
   jsonLd?: Record<string, unknown>[];
 }
 
@@ -30,18 +32,30 @@ const {
   publishedTime,
   modifiedTime,
   noindex = false,
+  tags = [],
   jsonLd = [],
 } = Astro.props;
 
 const fullTitle = rawTitle ? title : `${title}${seo.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const imageUrl = absoluteUrl(image, Astro.site);
+// Demo builds are never indexed (see site.ts → seo.allowIndexing)
+const robots =
+  noindex || !seo.allowIndexing
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+<meta name="robots" content={robots} />
+<meta name="author" content={person.name} />
+<link rel="alternate" hreflang="en-GB" href={canonical} />
+<link rel="alternate" hreflang="x-default" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title={`Insights, ${seo.siteName}`} href={url('/insights/rss.xml')} />
+{seo.verification.google && <meta name="google-site-verification" content={seo.verification.google} />}
+{seo.verification.bing && <meta name="msvalidate.01" content={seo.verification.bing} />}
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
@@ -53,9 +67,12 @@ const imageUrl = absoluteUrl(image, Astro.site);
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
+{image.endsWith('.png') && <meta property="og:image:type" content="image/png" />}
 <meta property="og:image:alt" content={imageAlt} />
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime.toISOString()} />}
+{type === 'article' && <meta property="article:author" content={absoluteUrl('/about/', Astro.site)} />}
+{tags.map((t) => <meta property="article:tag" content={t} />)}
 
 <!-- Twitter / X -->
 <meta name="twitter:card" content="summary_large_image" />

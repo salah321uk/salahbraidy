@@ -212,6 +212,29 @@ export const seo = {
   locale: 'en_GB',
   twitterHandle: '', // optional, e.g. '@handle'
   defaultImage: 'images/og-image.png',
+  /**
+   * Let Google, Bing and AI search tools index the site. It stays off while
+   * demo labels are on, so placeholder content (demo email, demo quotes) is
+   * never indexed under Dr Breidi’s name. It turns on automatically at launch.
+   */
+  allowIndexing: !SHOW_DEMO_LABELS,
+  /** Search Console and Bing Webmaster Tools verification codes (content="..." value only). */
+  verification: { google: '', bing: '' },
+  /** Topics he is known for (structured data and AI search summaries). */
+  knowsAbout: [
+    'Forensic toxicology',
+    'Expert witness evidence',
+    'Hair drug and alcohol testing',
+    'Drug, alcohol and DNA testing for the legal sector',
+    'Analytical chemistry',
+    'LC-MS/MS',
+    'GC-MS',
+    'Method validation',
+    'Chain of custody',
+    'ISO 15189',
+    'ISO 22870',
+    'Laboratory quality management',
+  ],
   pages: {
     home: {
       title: 'Forensic Toxicology Expert Witness UK | Dr Salah Breidi',
