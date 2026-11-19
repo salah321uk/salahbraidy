@@ -5,7 +5,19 @@
  * connected graph: WebSite → Person (the expert) → ProfessionalService →
  * Services, Articles, FAQs and pages.
  */
-import { career, contact, credentials, education, memberships, person, profiles, publications, seo, services } from '../content/site';
+import {
+  career,
+  contact,
+  credentials,
+  education,
+  glossary,
+  memberships,
+  person,
+  profiles,
+  publications,
+  seo,
+  services,
+} from '../content/site';
 import { photoUrl } from './photos';
 import { absoluteUrl } from './utils';
 
@@ -251,6 +263,35 @@ export function breadcrumbSchema(crumbs: Crumb[], site: Site) {
   };
 }
 
+const termId = (termIdValue: string, site: Site) => `${absoluteUrl('/glossary/', site)}#${termIdValue}`;
+
+/** Glossary page: one DefinedTermSet with a DefinedTerm per entry. */
+export function glossarySchema(site: Site) {
+  const id = ids(site);
+  const setId = `${absoluteUrl('/glossary/', site)}#glossary`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'DefinedTermSet',
+    '@id': setId,
+    name: seo.pages.glossary.title,
+    description: seo.pages.glossary.description,
+    url: absoluteUrl('/glossary/', site),
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': id.website },
+    author: { '@id': id.person },
+    hasDefinedTerm: glossary.map((g) => ({
+      '@type': 'DefinedTerm',
+      '@id': termId(g.id, site),
+      name: g.term,
+      ...(g.expansion ? { alternateName: g.expansion } : {}),
+      description: g.definition,
+      termCode: g.id,
+      url: termId(g.id, site),
+      inDefinedTermSet: { '@id': setId },
+    })),
+  };
+}
+
 export function faqSchema(items: { q: string; a: string }[]) {
   return {
     '@context': 'https://schema.org',
@@ -273,6 +314,9 @@ export function articleSchema(
     tags?: string[];
     image?: string;
     wordCount?: number;
+    keyPoints?: string[];
+    /** Glossary term ids used in the article (linked as `mentions`). */
+    terms?: string[];
   },
   site: Site,
 ) {
@@ -283,6 +327,12 @@ export function articleSchema(
     '@id': `${absoluteUrl(post.path, site)}#article`,
     headline: post.title,
     description: post.description,
+    ...(post.keyPoints?.length ? { abstract: post.keyPoints.join(' ') } : {}),
+    ...(post.terms?.length ? { mentions: post.terms.map((t) => ({ '@id': termId(t, site) })) } : {}),
+    about: post.tags?.map((t) => ({ '@type': 'Thing', name: t })),
+    audience: { '@type': 'Audience', audienceType: 'Legal professionals' },
+    copyrightHolder: { '@id': id.person },
+    copyrightYear: post.date.getFullYear(),
     datePublished: post.date.toISOString(),
     dateModified: (post.updated ?? post.date).toISOString(),
     mainEntityOfPage: absoluteUrl(post.path, site),

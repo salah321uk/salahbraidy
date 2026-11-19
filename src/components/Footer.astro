@@ -39,7 +39,7 @@ const year = new Date().getFullYear();
           ))
         }
         {
-          nav.main.map((s) => (
+          [...nav.main, ...nav.resources].map((s) => (
             <li>
               <a href={url(s.href)} class="transition-colors hover:text-white">
                 {s.label}

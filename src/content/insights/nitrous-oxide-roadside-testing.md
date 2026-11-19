@@ -3,6 +3,11 @@ title: "Nitrous oxide roadside testing: what the UK trials mean"
 description: "Roadside devices to detect nitrous oxide use are being trialled. The science behind them, the evidential challenges and what lawyers should look for."
 date: 2026-09-15
 tags: ["Drug driving", "Roadside testing"]
+keyPoints:
+  - "Nitrous oxide has been a Class C drug in the UK since November 2023, but there is no legal driving limit for it."
+  - "Drug driving cases involving nitrous oxide generally rely on proving impairment, not just presence."
+  - "It is cleared from the body within minutes, so the timing of any test is critical."
+  - "Roadside device results will need clear evidence of validation, specificity and correct procedure before courts rely on them."
 photo: insightNitrousOxide
 demo: true # DEMO – draft for client approval
 ---

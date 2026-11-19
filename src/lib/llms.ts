@@ -15,6 +15,7 @@ import {
   education,
   expertWitness,
   faqs,
+  glossary,
   memberships,
   nav,
   person,
@@ -128,6 +129,7 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
         `Author: ${person.name}, ${person.jobTitle}`,
         `Published: ${p.data.date.toISOString().slice(0, 10)}${p.data.updated ? `, updated ${p.data.updated.toISOString().slice(0, 10)}` : ''}`,
         '',
+        ...(p.data.keyPoints.length ? ['Key points:', ...p.data.keyPoints.map((k) => `- ${k}`), ''] : []),
         // Demote headings by one level so each article nests under its title
         (p.body ?? '').trim().replace(/^(#{1,5}) /gm, '#$1 '),
       );
@@ -136,8 +138,19 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
 
   lines.push(
     '',
+    '## Glossary',
+    `Plain English definitions of forensic toxicology terms: ${abs('/glossary/')}`,
+    ...glossary.map((g) =>
+      full
+        ? `- **${g.term}**${g.expansion ? ` (${g.expansion})` : ''}: ${g.definition}`
+        : `- [${g.term}](${abs(`/glossary/#${g.id}`)})`,
+    ),
+  );
+
+  lines.push(
+    '',
     '## Pages',
-    ...[...nav.services, ...nav.main].map((n) => `- [${n.label}](${abs(n.href)})`),
+    ...[...nav.services, ...nav.main, ...nav.resources].map((n) => `- [${n.label}](${abs(n.href)})`),
     ...(full ? [] : [`- [Full text for AI tools](${abs('/llms-full.txt')})`]),
     '',
     '## Contact',

@@ -199,6 +199,8 @@ export const nav = {
     { label: 'Insights', href: '/insights/' },
     { label: 'Contact', href: '/contact/' },
   ],
+  /** Extra links shown in the footer. */
+  resources: [{ label: 'Glossary', href: '/glossary/' }],
   cta: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
 };
 
@@ -265,6 +267,11 @@ export const seo = {
       title: 'Insights on Forensic Toxicology',
       description:
         'Commentary on emerging drugs, roadside testing and toxicology evidence for legal professionals, written by forensic toxicologist Dr Salah Breidi.',
+    },
+    glossary: {
+      title: 'Forensic Toxicology Glossary: Terms Explained',
+      description:
+        'Plain English definitions of forensic toxicology terms used in expert reports, from EtG and PEth to LC-MS/MS, cut-offs and chain of custody.',
     },
     contact: {
       title: 'Contact & Instruct Dr Salah Breidi',
@@ -989,6 +996,239 @@ export const insightsPage = {
     secondary: { label: 'More insights', href: '/insights/' },
   },
 };
+
+/* ---------------------------------------------------------------------------
+ * GLOSSARY (/glossary/)
+ * Plain English definitions of terms found in toxicology reports. Each term
+ * gets its own anchor (/glossary/#etg) and DefinedTerm structured data, so
+ * Google and AI tools can quote a single definition. `aliases` are the exact
+ * spellings looked for in articles, to link each article to the terms it uses.
+ * General science and procedure only: no claims about any case or laboratory.
+ * ------------------------------------------------------------------------- */
+
+export const glossaryPage = {
+  hero: {
+    eyebrow: 'Glossary',
+    title: 'Forensic toxicology terms, explained',
+    text: 'Short, plain English definitions of the terms that appear in toxicology reports and laboratory documents, written for legal professionals.',
+  },
+  disclaimer:
+    'Definitions are general guidance for professional readers. Practice, guidelines and the law change over time, so check current sources for any individual case.',
+  cta: {
+    title: 'Need more than a definition?',
+    text: 'If a term in a report raises questions about your case, send a brief outline and your deadlines.',
+    primary: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
+    secondary: { label: 'Read the insights', href: '/insights/' },
+  },
+};
+
+export interface GlossaryTerm {
+  /** Anchor on the glossary page, e.g. 'etg' → /glossary/#etg */
+  id: string;
+  term: string;
+  /** Full name when the term is an abbreviation, or the abbreviation when the term is spelled out. */
+  expansion?: string;
+  definition: string;
+  /** Exact spellings looked for in articles (case sensitive). */
+  aliases: string[];
+  /** Optional link to a page or article that covers the topic in more depth. */
+  related?: { label: string; href: string };
+}
+
+export const glossary: GlossaryTerm[] = [
+  {
+    id: 'chain-of-custody',
+    term: 'Chain of custody',
+    definition:
+      'The documented record of who collected a sample, when and how it was identified, sealed, stored, transported and handled, up to analysis. Gaps or errors in the record can affect the weight a court gives to a result.',
+    aliases: ['chain of custody'],
+    related: { label: 'How to read a toxicology expert report', href: '/insights/how-to-read-a-toxicology-expert-report/' },
+  },
+  {
+    id: 'confirmatory-test',
+    term: 'Confirmatory test',
+    definition:
+      'A second, more specific analysis used to confirm a positive screening result, usually by mass spectrometry. A screening result on its own is generally treated as presumptive.',
+    aliases: ['confirmatory', '**confirmed**'],
+  },
+  {
+    id: 'cut-off',
+    term: 'Cut-off',
+    definition:
+      'The concentration at or above which a laboratory reports a result as positive. Cut-offs differ between sample types, tests and guidelines, so a result should always be read against the cut-off actually applied.',
+    aliases: ['cut-off'],
+  },
+  {
+    id: 'drug-driving-limits',
+    term: 'Drug driving limits',
+    definition:
+      'In England and Wales, section 5A of the Road Traffic Act 1988 sets blood limits for a list of specified drugs, such as cannabis and cocaine. Drugs without a limit are dealt with under the separate offence of driving while unfit through drink or drugs, which requires evidence of impairment.',
+    aliases: ['drug driving'],
+    related: { label: 'Nitrous oxide roadside testing', href: '/insights/nitrous-oxide-roadside-testing/' },
+  },
+  {
+    id: 'etg',
+    term: 'EtG',
+    expansion: 'Ethyl glucuronide',
+    definition:
+      'A minor breakdown product of alcohol (ethanol) that is incorporated into hair and also found in urine. Hair EtG is used as a marker of alcohol consumption over a period of months, and is interpreted against consensus cut-offs published by the Society of Hair Testing.',
+    aliases: ['EtG'],
+  },
+  {
+    id: 'experts-duty',
+    term: 'Expert’s duty to the court',
+    definition:
+      'An expert’s overriding duty is to help the court on matters within their expertise, and this overrides any obligation to the party instructing or paying them. The duty is set out in Part 35 of the Civil Procedure Rules, Part 25 of the Family Procedure Rules and Part 19 of the Criminal Procedure Rules.',
+    aliases: ['duty to the court'],
+    related: { label: 'Expert witness services', href: '/expert-witness/' },
+  },
+  {
+    id: 'external-contamination',
+    term: 'External contamination',
+    definition:
+      'Drug that reaches the hair from the environment, for example smoke or contact with contaminated hands or surfaces, rather than through the body after use. Laboratories use washing steps and markers such as metabolites to help tell contamination from use.',
+    aliases: ['external contamination'],
+  },
+  {
+    id: 'faee',
+    term: 'FAEE',
+    expansion: 'Fatty acid ethyl esters',
+    definition:
+      'Compounds formed when alcohol combines with fatty acids, which are deposited into hair mainly through sebum. Hair FAEE results are often considered alongside EtG, and can be affected by hair products and cosmetic treatments.',
+    aliases: ['FAEE'],
+  },
+  {
+    id: 'gc-ms',
+    term: 'GC-MS',
+    expansion: 'Gas chromatography with mass spectrometry',
+    definition:
+      'An analytical technique that separates the compounds in a sample by gas chromatography and identifies them by mass spectrometry. It is widely used to confirm and measure drugs and alcohol markers.',
+    aliases: ['GC-MS'],
+  },
+  {
+    id: 'immunoassay',
+    term: 'Immunoassay',
+    definition:
+      'A fast screening test that uses antibodies to detect a drug or drug class. Immunoassays can cross-react with related substances and often miss newer drugs, so positive results are normally confirmed by mass spectrometry.',
+    aliases: ['immunoassay'],
+    related: { label: 'Brorphine and the ‘orphine’ class', href: '/insights/brorphine-and-the-orphine-class/' },
+  },
+  {
+    id: 'iso-15189',
+    term: 'ISO 15189',
+    definition:
+      'The international standard for quality and competence in medical laboratories. In the UK, laboratories are accredited against it by UKAS.',
+    aliases: ['ISO 15189'],
+    related: { label: 'Laboratory consultancy', href: '/consultancy/' },
+  },
+  {
+    id: 'iso-iec-17025',
+    term: 'ISO/IEC 17025',
+    definition:
+      'The international standard for the competence of testing and calibration laboratories. Many forensic and hair testing laboratories are accredited against it. Accreditation applies to a defined scope of tests, not to everything a laboratory does.',
+    aliases: ['ISO/IEC 17025', 'ISO 17025'],
+  },
+  {
+    id: 'iso-22870',
+    term: 'ISO 22870',
+    definition:
+      'The international standard for point of care testing, meaning tests carried out near the patient rather than in the main laboratory. It is used together with ISO 15189.',
+    aliases: ['ISO 22870'],
+    related: { label: 'Laboratory consultancy', href: '/consultancy/' },
+  },
+  {
+    id: 'lc-ms-ms',
+    term: 'LC-MS/MS',
+    expansion: 'Liquid chromatography with tandem mass spectrometry',
+    definition:
+      'An analytical technique that separates compounds by liquid chromatography and identifies them with two stages of mass spectrometry. It is highly specific and sensitive, and is the usual method for confirming many drugs, including newer synthetic substances.',
+    aliases: ['LC-MS/MS'],
+  },
+  {
+    id: 'lod',
+    term: 'Limit of detection',
+    expansion: 'LOD',
+    definition:
+      'The lowest concentration at which a method can reliably show that a substance is present. Below this level, a negative result means the substance was not detected, not that it was absent.',
+    aliases: ['limit of detection', 'limits of detection'],
+  },
+  {
+    id: 'loq',
+    term: 'Limit of quantification',
+    expansion: 'LOQ',
+    definition:
+      'The lowest concentration a method can measure with acceptable accuracy and precision. Results below the LOQ may show presence but should not be relied on as an exact amount.',
+    aliases: ['limit of quantification'],
+  },
+  {
+    id: 'method-validation',
+    term: 'Method validation',
+    definition:
+      'The documented testing that shows an analytical method is fit for its purpose, covering points such as accuracy, precision, selectivity, limits of detection and quantification, and stability.',
+    aliases: ['**Validation.**', 'method validation'],
+  },
+  {
+    id: 'nitazenes',
+    term: 'Nitazenes',
+    definition:
+      'A group of synthetic opioids, chemically different from fentanyl, some of which are reported to be far more potent than heroin. They may not be detected by routine screening and usually need targeted mass spectrometry.',
+    aliases: ['nitazenes'],
+  },
+  {
+    id: 'nps',
+    term: 'New psychoactive substances',
+    expansion: 'NPS',
+    definition:
+      'Drugs designed or adopted to mimic the effects of established drugs, such as synthetic opioids, cannabinoids and stimulants. New compounds appear frequently, so a laboratory’s test menu may not include the latest ones.',
+    aliases: ['novel synthetic opioids', 'New substances appear'],
+  },
+  {
+    id: 'peth',
+    term: 'PEth',
+    expansion: 'Phosphatidylethanol',
+    definition:
+      'A compound that forms in red blood cell membranes only when alcohol is present. Measured in blood, it reflects alcohol consumption over roughly the previous few weeks, and can add to hair results.',
+    aliases: ['PEth'],
+  },
+  {
+    id: 'post-mortem-redistribution',
+    term: 'Post-mortem redistribution',
+    definition:
+      'Changes in drug concentrations in blood after death, as drugs move between organs, tissues and blood. It can make post-mortem blood results hard to interpret, especially from sites near the heart, which is why blood from a peripheral site such as the femoral vein is preferred.',
+    aliases: ['post-mortem redistribution'],
+  },
+  {
+    id: 'segmental-hair-analysis',
+    term: 'Segmental hair analysis',
+    definition:
+      'Cutting a hair sample into sections, often about one centimetre long, and analysing each one separately. Because head hair grows on average about one centimetre a month, it can give an approximate picture of use over time, with some uncertainty about exact timing.',
+    aliases: ['segmental analysis'],
+  },
+  {
+    id: 'single-joint-expert',
+    term: 'Single joint expert',
+    definition:
+      'An expert instructed jointly by all parties to a case, rather than by one side. The expert’s report is shared with every party and the court.',
+    aliases: ['single joint expert', 'Single joint expert'],
+    related: { label: 'Expert witness services', href: '/expert-witness/' },
+  },
+  {
+    id: 'soht',
+    term: 'Society of Hair Testing',
+    expansion: 'SoHT',
+    definition:
+      'An international scientific society that publishes consensus guidance on hair testing for drugs and alcohol, including recommended cut-offs and interpretation. Its guidance is widely referred to in UK expert reports.',
+    aliases: ['Society of Hair Testing'],
+  },
+  {
+    id: 'ukas',
+    term: 'UKAS',
+    expansion: 'United Kingdom Accreditation Service',
+    definition:
+      'The UK’s national accreditation body. It assesses laboratories against standards such as ISO 15189 and ISO/IEC 17025, and publishes the scope of tests each laboratory is accredited for.',
+    aliases: ['UKAS', 'laboratory accredited', 'laboratory was accredited'],
+  },
+];
 
 export const footer = {
   bio: 'Independent forensic toxicology expert witness and laboratory consultant. Based in Bath, working across the UK and internationally.',

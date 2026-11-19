@@ -1,5 +1,11 @@
 ---
-/** INSIGHTS ARTICLE – one page per Markdown file in src/content/insights/. */
+/**
+ * INSIGHTS ARTICLE – one page per Markdown file in src/content/insights/.
+ *
+ * Layout: header, key points, article body with a sticky "On this page"
+ * sidebar (contents + glossary terms used), citation, author and related
+ * articles. A thin reading progress bar sits under the site header.
+ */
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -8,23 +14,41 @@ import DemoTag from '../../components/DemoTag.astro';
 import Icon from '../../components/Icon.astro';
 import CTA from '../../components/CTA.astro';
 import ImageSlot from '../../components/ImageSlot.astro';
+import InsightCard from '../../components/InsightCard.astro';
 import { photoUrl, showPhoto } from '../../lib/photos';
 import type { PhotoName } from '../../content/site';
-import { insightsPage, person } from '../../content/site';
+import { insightsPage, person, seo } from '../../content/site';
 import { articleSchema } from '../../lib/schema';
-import { formatDate, readingTime, url } from '../../lib/utils';
+import { termsIn } from '../../lib/glossary';
+import { absoluteUrl, formatDate, readingTime, url } from '../../lib/utils';
 
 export async function getStaticPaths() {
   const posts = await getCollection('insights', ({ data }) => !data.hidden);
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post) => ({ params: { id: post.id }, props: { post, all: posts } }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, all } = Astro.props;
+const { Content, headings } = await render(post);
 const path = `/insights/${post.id}/`;
-const minutes = readingTime(post.body);
+const body = post.body ?? '';
+const minutes = readingTime(body);
 const photo = post.data.photo as PhotoName | undefined;
-const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const words = body.trim().split(/\s+/).filter(Boolean).length;
+const toc = headings.filter((h) => h.depth === 2);
+const terms = termsIn(body);
+const keyPoints = post.data.keyPoints;
+
+// Related: shared tags first, then most recent
+const related = all
+  .filter((p) => p.id !== post.id)
+  .map((p) => ({ p, score: p.data.tags.filter((t) => post.data.tags.includes(t)).length }))
+  .sort((a, b) => b.score - a.score || b.p.data.date.valueOf() - a.p.data.date.valueOf())
+  .slice(0, 2)
+  .map((r) => r.p);
+
+const pageUrl = absoluteUrl(path, Astro.site);
+const citation = `Breidi, S. (${post.data.date.getFullYear()}) ${post.data.title}. ${seo.siteName}. Available at: ${pageUrl} (Accessed: `;
+
 const crumbs = [
   { label: 'Insights', href: '/insights/' },
   { label: post.data.title, href: path },
@@ -41,11 +65,19 @@ const crumbs = [
   crumbs={crumbs}
   jsonLd={[
     articleSchema(
-      { ...post.data, path, wordCount: words, image: photo ? photoUrl(photo, Astro.site) : undefined },
+      {
+        ...post.data,
+        path,
+        wordCount: words,
+        image: photo ? photoUrl(photo, Astro.site) : undefined,
+        terms: terms.map((t) => t.id),
+      },
       Astro.site,
     ),
   ]}
 >
+  <div class="reading-progress" aria-hidden="true"></div>
+
   <article>
     <header class="relative overflow-hidden border-b border-line bg-ivory-200/60">
       <div
@@ -64,7 +96,9 @@ const crumbs = [
             }
             <DemoTag show={post.data.demo} label="Draft for client approval" />
           </div>
-          <h1 class="reveal mt-6 text-4xl leading-tight sm:text-5xl" style="--reveal-delay:80ms">{post.data.title}</h1>
+          <h1 class="reveal mt-6 text-4xl leading-tight text-balance sm:text-5xl" style="--reveal-delay:80ms">
+            {post.data.title}
+          </h1>
           <p class="lead reveal mt-6" style="--reveal-delay:140ms">{post.data.description}</p>
           <p class="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate" style="--reveal-delay:200ms">
             <a href={url('/about/')} rel="author" class="link font-semibold text-navy-900">{person.name}</a>
@@ -89,25 +123,236 @@ const crumbs = [
     </header>
 
     <div class="container-site section">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+        <!-- Main column -->
+        <div class="min-w-0 lg:col-span-8">
+          {
+            photo && showPhoto(photo) && (
+              <div class="mb-12">
+                <ImageSlot name={photo} sizes="(min-width: 1024px) 48rem, 100vw" class="photo" />
+              </div>
+            )
+          }
+
+          {
+            keyPoints.length > 0 && (
+              <section aria-labelledby="key-points" class="key-points mb-12">
+                <h2 id="key-points" class="flex items-center gap-2.5 font-sans text-sm font-semibold tracking-[0.12em] text-gold-ink uppercase">
+                  <Icon name="lightbulb" size={18} />
+                  Key points
+                </h2>
+                <ul class="mt-5 space-y-3.5">
+                  {keyPoints.map((k) => (
+                    <li class="flex gap-3.5 text-[1.0625rem] leading-relaxed text-navy-900">
+                      <Icon name="check" size={18} class="mt-1 shrink-0 text-gold" />
+                      <span>{k}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          }
+
+          <!-- Contents on small screens -->
+          {
+            toc.length > 2 && (
+              <details class="card mb-12 lg:hidden">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
+                  <span class="flex items-center gap-2.5">
+                    <Icon name="list" size={18} class="text-gold-ink" />
+                    On this page
+                  </span>
+                  <Icon name="chevron-down" size={18} class="text-slate transition-transform [details[open]_&]:rotate-180" />
+                </summary>
+                <ol class="space-y-2.5 border-t border-line px-5 py-4 text-[0.9375rem]">
+                  {toc.map((h) => (
+                    <li>
+                      <a href={`#${h.slug}`} class="text-slate hover:text-navy-900">
+                        {h.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )
+          }
+
+          <div class="prose-site">
+            <Content />
+          </div>
+
+          <!-- Cite this article -->
+          <section aria-labelledby="cite-title" class="mt-14 rounded-[var(--radius-card)] border border-line bg-ivory-200/60 p-6 sm:p-7">
+            <div class="flex items-center justify-between gap-4">
+              <h2 id="cite-title" class="font-sans text-sm font-semibold tracking-[0.12em] text-gold-ink uppercase">
+                Cite this article
+              </h2>
+              <button
+                type="button"
+                class="cite-copy inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-semibold text-navy-800 transition-colors hover:bg-navy-100"
+                hidden
+              >
+                <Icon name="copy" size={15} />
+                <span>Copy</span>
+              </button>
+            </div>
+            <p class="cite-text mt-3 font-serif text-[1.0625rem] leading-relaxed break-words text-navy-900">
+              {citation}<span class="cite-date">{formatDate(new Date())}</span>).
+            </p>
+          </section>
+
+          <div class="mt-10 space-y-8">
+            <AuthorBox />
+            <a href={url('/insights/')} class="link inline-flex items-center gap-2 font-semibold">
+              <Icon name="arrow-right" size={17} class="rotate-180" />
+              All insights
+            </a>
+          </div>
+        </div>
+
+        <!-- Sidebar (large screens) -->
+        <aside class="hidden lg:col-span-4 lg:block" aria-label="On this page">
+          <div class="sticky top-28 space-y-10">
+            {
+              toc.length > 0 && (
+                <nav aria-labelledby="toc-title">
+                  <p id="toc-title" class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">
+                    On this page
+                  </p>
+                  <ol class="toc mt-4 border-l border-line">
+                    {toc.map((h) => (
+                      <li>
+                        <a
+                          href={`#${h.slug}`}
+                          data-toc={h.slug}
+                          class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-[0.9375rem] leading-snug text-slate transition-colors hover:text-navy-900"
+                        >
+                          {h.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )
+            }
+            {
+              terms.length > 0 && (
+                <div>
+                  <p class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Terms explained</p>
+                  <ul class="mt-4 flex flex-wrap gap-2">
+                    {terms.map((t) => (
+                      <li>
+                        <a
+                          href={url(`/glossary/#${t.id}`)}
+                          title={t.expansion ?? t.term}
+                          class="inline-block rounded-full border border-line-strong bg-paper px-3 py-1 text-sm text-navy-800 transition-colors hover:border-navy-800"
+                        >
+                          {t.term}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                  <a href={url('/glossary/')} class="link mt-4 inline-flex items-center gap-1.5 text-sm font-semibold">
+                    Full glossary <Icon name="arrow-right" size={15} />
+                  </a>
+                </div>
+              )
+            }
+          </div>
+        </aside>
+      </div>
+
+      <!-- Terms on small screens -->
       {
-        photo && showPhoto(photo) && (
-          <div class="mx-auto mb-12 max-w-3xl">
-            <ImageSlot name={photo} sizes="(min-width: 768px) 48rem, 100vw" class="photo" />
+        terms.length > 0 && (
+          <div class="mt-12 lg:hidden">
+            <p class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Terms explained</p>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {terms.map((t) => (
+                <li>
+                  <a
+                    href={url(`/glossary/#${t.id}`)}
+                    class="inline-block rounded-full border border-line-strong bg-paper px-3 py-1.5 text-sm text-navy-800"
+                  >
+                    {t.term}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         )
       }
-      <div class="prose-site mx-auto">
-        <Content />
-      </div>
-      <div class="mx-auto mt-14 max-w-[var(--container-prose)] space-y-8">
-        <AuthorBox />
-        <a href={url('/insights/')} class="link inline-flex items-center gap-2 font-semibold">
-          <Icon name="arrow-right" size={17} class="rotate-180" />
-          All insights
-        </a>
-      </div>
     </div>
   </article>
 
+  {
+    related.length > 0 && (
+      <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="related-title">
+        <div class="container-site">
+          <h2 id="related-title" class="reveal text-3xl">
+            Further reading
+          </h2>
+          <div class="mt-10 grid gap-6 md:grid-cols-2 lg:max-w-[66rem]">
+            {related.map((p, i) => (
+              <InsightCard
+                title={p.data.title}
+                description={p.data.description}
+                href={`/insights/${p.id}/`}
+                date={p.data.date}
+                tags={p.data.tags}
+                minutes={readingTime(p.body)}
+                demo={p.data.demo}
+                photo={p.data.photo as PhotoName | undefined}
+                delay={i * 90}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
   <CTA {...insightsPage.postCta} />
 </BaseLayout>
+
+<script>
+  // Highlight the current section in the "On this page" list.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc]');
+  if (links.length && 'IntersectionObserver' in window) {
+    const byId = new Map([...links].map((a) => [a.dataset.toc!, a]));
+    const setActive = (id: string) =>
+      links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.toc === id));
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((e) => e.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: '-20% 0px -70% 0px' },
+    );
+    byId.forEach((_, id) => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+  }
+
+  // "Cite this article": today's date and a copy button.
+  const copyBtn = document.querySelector<HTMLButtonElement>('.cite-copy');
+  const citeText = document.querySelector<HTMLElement>('.cite-text');
+  const citeDate = document.querySelector<HTMLElement>('.cite-date');
+  if (citeDate) {
+    citeDate.textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  }
+  if (copyBtn && citeText && navigator.clipboard) {
+    copyBtn.hidden = false;
+    const label = copyBtn.querySelector('span')!;
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citeText.textContent!.replace(/\s+/g, ' ').trim());
+        label.textContent = 'Copied';
+      } catch {
+        label.textContent = 'Copy failed';
+      }
+      setTimeout(() => (label.textContent = 'Copy'), 2000);
+    });
+  }
+</script>

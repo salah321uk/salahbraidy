@@ -6,8 +6,9 @@ import { webPageSchema } from '../../lib/schema';
 import PageHeader from '../../components/PageHeader.astro';
 import InsightCard from '../../components/InsightCard.astro';
 import CTA from '../../components/CTA.astro';
-import { insightsPage as page, seo } from '../../content/site';
-import { readingTime } from '../../lib/utils';
+import Icon from '../../components/Icon.astro';
+import { glossaryPage, insightsPage as page, seo } from '../../content/site';
+import { readingTime, url } from '../../lib/utils';
 import type { PhotoName } from '../../content/site';
 
 const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort(
@@ -55,7 +56,19 @@ const crumbs = [{ label: 'Insights', href: '/insights/' }];
           ))
         }
       </div>
-      <p class="reveal mt-12 max-w-2xl text-sm text-slate">{page.disclaimer}</p>
+      <a
+        href={url('/glossary/')}
+        class="reveal group mt-12 flex flex-col gap-4 rounded-[var(--radius-card)] border border-line bg-paper p-6 transition-colors hover:border-gold/60 sm:flex-row sm:items-center sm:justify-between sm:p-8"
+      >
+        <span>
+          <span class="block font-serif text-2xl text-navy-900">{glossaryPage.hero.title}</span>
+          <span class="mt-1.5 block text-[0.9375rem] text-slate">{glossaryPage.hero.text}</span>
+        </span>
+        <span class="inline-flex shrink-0 items-center gap-2 font-semibold text-navy-800">
+          Open the glossary <Icon name="arrow-right" size={17} class="transition-transform group-hover:translate-x-1" />
+        </span>
+      </a>
+      <p class="reveal mt-10 max-w-2xl text-sm text-slate">{page.disclaimer}</p>
     </div>
   </section>
 

@@ -1,0 +1,102 @@
+---
+/**
+ * GLOSSARY – plain English definitions from site.ts → glossary.
+ * Each term has its own anchor (/glossary/#etg) and DefinedTerm JSON-LD,
+ * so search engines and AI tools can cite one definition directly.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import CTA from '../components/CTA.astro';
+import { glossaryPage as page, seo } from '../content/site';
+import { glossaryByLetter } from '../lib/glossary';
+import { glossarySchema, webPageSchema } from '../lib/schema';
+import { url } from '../lib/utils';
+
+const groups = glossaryByLetter();
+const crumbs = [{ label: 'Glossary', href: '/glossary/' }];
+---
+
+<BaseLayout
+  title={seo.pages.glossary.title}
+  description={seo.pages.glossary.description}
+  rawTitle
+  crumbs={crumbs}
+  jsonLd={[
+    webPageSchema(
+      { type: 'WebPage', name: seo.pages.glossary.title, description: seo.pages.glossary.description, path: '/glossary/' },
+      Astro.site,
+    ),
+    glossarySchema(Astro.site),
+  ]}
+>
+  <PageHeader crumbs={crumbs} {...page.hero} />
+
+  <!-- A to Z jump bar -->
+  <nav
+    aria-label="Glossary letters"
+    class="sticky top-[4.5rem] z-30 border-b border-line bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80"
+  >
+    <ul class="container-site flex gap-1 overflow-x-auto py-2.5 [scrollbar-width:none]">
+      {
+        groups.map((g) => (
+          <li>
+            <a
+              href={`#letter-${g.letter.toLowerCase()}`}
+              class="flex h-9 min-w-9 items-center justify-center rounded-md px-2 font-serif text-lg text-navy-800 transition-colors hover:bg-navy-100"
+            >
+              {g.letter}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="container-site section">
+    {
+      groups.map((g) => (
+        <section
+          id={`letter-${g.letter.toLowerCase()}`}
+          aria-labelledby={`letter-${g.letter.toLowerCase()}-title`}
+          class="grid scroll-mt-16 gap-4 border-t border-line py-10 first:border-t-0 first:pt-0 md:grid-cols-12 md:gap-10"
+        >
+          <h2
+            id={`letter-${g.letter.toLowerCase()}-title`}
+            class="font-serif text-5xl leading-none text-gold-ink md:col-span-2 md:sticky md:top-40 md:self-start"
+          >
+            {g.letter}
+          </h2>
+          <dl class="space-y-10 md:col-span-10 lg:col-span-8">
+            {g.terms.map((t) => (
+              <div id={t.id} class="reveal group scroll-mt-16 target:[&_dt]:text-gold-ink">
+                <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <dfn class="font-serif text-2xl text-navy-900 not-italic">{t.term}</dfn>
+                  {t.expansion && <span class="text-sm font-semibold tracking-wide text-slate">{t.expansion}</span>}
+                  <a
+                    href={`#${t.id}`}
+                    class="text-slate-light opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100"
+                    aria-label={`Link to ${t.term}`}
+                  >
+                    <Icon name="link" size={15} />
+                  </a>
+                </dt>
+                <dd class="mt-2.5 max-w-[var(--container-prose)] text-[1.0625rem] leading-relaxed text-ink">
+                  {t.definition}
+                  {t.related && (
+                    <a href={url(t.related.href)} class="link mt-3 flex w-fit items-center gap-1.5 text-[0.9375rem] font-semibold">
+                      {t.related.label} <Icon name="arrow-right" size={15} />
+                    </a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))
+    }
+    <p class="mt-6 max-w-2xl text-sm text-slate">{page.disclaimer}</p>
+  </div>
+
+  <CTA {...page.cta} />
+</BaseLayout>

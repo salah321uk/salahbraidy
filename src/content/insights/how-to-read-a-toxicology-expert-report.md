@@ -3,6 +3,12 @@ title: "How to read a toxicology expert report: 5 things to check"
 description: "A practical checklist for solicitors and local authority teams reviewing a toxicology expert report in family, criminal or civil proceedings."
 date: 2026-11-05
 tags: ["Expert evidence", "Hair testing"]
+keyPoints:
+  - "Check that the report answers each question in the letter of instruction and stays within the expert's field."
+  - "The sample type (hair, blood, urine or nails) decides what time period a result can describe."
+  - "Screening results should be confirmed by a specific method such as LC-MS/MS or GC-MS, by an accredited laboratory."
+  - "Results and interpretation should be clearly separated, with limitations such as contamination or cosmetic treatment discussed."
+  - "The expert's duty is to the court, and the report should comply with the relevant procedural rules."
 photo: insightExpertReport
 demo: true # DEMO – draft for client approval
 ---

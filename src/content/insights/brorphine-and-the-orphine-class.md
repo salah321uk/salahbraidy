@@ -3,6 +3,11 @@ title: "Brorphine and the ‘orphine’ class: what legal professionals should k
 description: "Brorphine is a potent synthetic opioid that falls outside routine drug screens. What it is, why it matters in casework and what to ask about testing."
 date: 2026-10-20
 tags: ["Emerging drugs", "Synthetic opioids"]
+keyPoints:
+  - "Brorphine is a potent synthetic opioid, chemically unrelated to fentanyl and the nitazenes, first seen on the illicit market around 2019 and 2020."
+  - "Routine immunoassay screens for opiates are not designed to detect it, so a negative screen does not rule it out."
+  - "Confirmation needs targeted mass spectrometry, such as LC-MS/MS, with a method that actually includes the compound."
+  - "Published data on typical concentrations and effects are limited, and any expert opinion should say so."
 photo: insightBrorphine
 demo: true # DEMO – draft for client approval
 ---

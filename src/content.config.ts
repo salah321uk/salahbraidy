@@ -16,6 +16,11 @@ const insights = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     tags: z.array(z.string()).default([]),
+    /**
+     * Three to five one-sentence takeaways shown in a "Key points" box at the
+     * top of the article. AI search tools and Google often quote these.
+     */
+    keyPoints: z.array(z.string()).default([]),
     /** Photo space name from site.ts → photos, e.g. 'insightBrorphine'. */
     photo: z.string().optional(),
     /** Shows a "Draft" tag while SHOW_DEMO_LABELS is on. Set false once approved. */
