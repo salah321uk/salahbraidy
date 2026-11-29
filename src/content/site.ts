@@ -236,12 +236,20 @@ export const seo = {
     'ISO 15189',
     'ISO 22870',
     'Laboratory quality management',
+    'Segmental hair strand testing',
+    'Nail drug testing',
+    'Alcohol biomarkers (EtG, FAEE, PEth, CDT)',
+    'Drink and drug driving toxicology',
+    'Back calculation of blood alcohol',
+    'Post-mortem toxicology',
+    'New psychoactive substances',
+    'Family Court expert evidence',
   ],
   pages: {
     home: {
-      title: 'Forensic Toxicology Expert Witness UK | Dr Salah Breidi',
+      title: 'Toxicology Expert Witness, Bath UK | Dr Salah Breidi',
       description:
-        'Dr Salah Breidi is a UK forensic toxicology expert witness and laboratory consultant, providing independent toxicology expert reports and ISO 15189 consultancy.',
+        'Dr Salah Breidi is a forensic toxicology expert witness based in Bath, providing independent toxicology reports for UK courts and ISO 15189 laboratory consultancy.',
     },
     expertWitness: {
       title: 'Toxicology Expert Witness & Expert Reports',
@@ -428,10 +436,10 @@ export const expertWitness = {
   caseAreas: {
     title: 'Case areas',
     items: [
-      { icon: 'baby', label: 'Family law and child custody' },
-      { icon: 'gavel', label: 'Criminal forensic toxicology' },
-      { icon: 'car', label: 'Drink and drug driving' },
-      { icon: 'microscope', label: 'Post-mortem toxicology and cause of death' },
+      { icon: 'baby', label: 'Family law and child custody', href: '/expert-witness/family-law-hair-strand-testing/' },
+      { icon: 'gavel', label: 'Criminal forensic toxicology', href: '/expert-witness/criminal-toxicology/' },
+      { icon: 'car', label: 'Drink and drug driving', href: '/expert-witness/drink-and-drug-driving/' },
+      { icon: 'microscope', label: 'Post-mortem toxicology and cause of death', href: '/expert-witness/post-mortem-toxicology/' },
     ],
   },
   process: {
@@ -495,6 +503,274 @@ export const faqs = [
     q: 'How is confidentiality handled?',
     a: 'Case papers are kept strictly confidential and used only for the instruction. Please do not send case details through the website form. Secure transfer is arranged once you instruct.',
     demo: true, // DEMO – CONFIRM WITH CLIENT
+  },
+];
+
+
+/* ---------------------------------------------------------------------------
+ * 7b. CASE AREA PAGES (/expert-witness/<slug>/)
+ *
+ *  One page per case area Dr Breidi confirmed. Each targets the searches
+ *  solicitors make ("hair strand testing expert witness" and so on) and has
+ *  its own FAQ structured data. General science and procedure only: no case
+ *  outcomes, clients or statistics.
+ * ------------------------------------------------------------------------- */
+
+export interface CaseAreaPage {
+  slug: string;
+  icon: string;
+  /** Short name used in lists and breadcrumbs. */
+  label: string;
+  seoTitle: string;
+  seoDescription: string;
+  serviceType: string;
+  eyebrow: string;
+  title: string;
+  intro: string;
+  /** Who usually instructs in this area. */
+  audience: string[];
+  sections: { title: string; paragraphs: string[]; points?: string[] }[];
+  /** What Dr Breidi can help with in this area. */
+  help: string[];
+  faqs: { q: string; a: string }[];
+}
+
+export const caseAreaPages: CaseAreaPage[] = [
+  {
+    slug: 'family-law-hair-strand-testing',
+    icon: 'baby',
+    label: 'Family law and child custody',
+    seoTitle: 'Hair Strand Testing Expert Witness, Family Court',
+    seoDescription:
+      'Independent toxicology expert reports for care and private law proceedings: hair strand, nail, blood and alcohol test results explained for the Family Court.',
+    serviceType: 'Toxicology expert witness for family proceedings',
+    eyebrow: 'Family law and child custody',
+    title: 'Toxicology expert witness for family proceedings',
+    intro:
+      'In care and private law proceedings, drug and alcohol test results can carry real weight in decisions about children. Dr Breidi provides independent reports that explain what hair, nail, blood and urine results can show, what they cannot, and how confident the court can be in them.',
+    audience: ['Local authority legal teams', 'Solicitors for parents', 'Children’s guardians and their solicitors', 'Single joint expert instructions'],
+    sections: [
+      {
+        title: 'What testing can show',
+        paragraphs: [
+          'Different samples answer different questions. Choosing the right test, and reading it correctly, matters as much as the result itself.',
+        ],
+        points: [
+          'Hair can give a picture of drug or alcohol use over months. Segmental analysis can give an approximate timeline.',
+          'Nails can reflect use over a longer period, with less precise timing.',
+          'Blood markers such as PEth reflect alcohol use over roughly the previous few weeks.',
+          'Urine and oral fluid reflect recent use, over hours to days.',
+        ],
+      },
+      {
+        title: 'The questions that often matter',
+        paragraphs: [
+          'Most disputes are not about whether a laboratory found something, but about what the finding means. A careful report addresses each of these openly.',
+        ],
+        points: [
+          'Does the result show use, or could it reflect external contamination?',
+          'Could hair dye, bleaching or other treatment have lowered the results?',
+          'Which cut-offs were applied, and are low-level results reliable?',
+          'Are the results consistent with the account of abstinence or reduced use?',
+          'Do the alcohol markers in hair and blood point the same way?',
+        ],
+      },
+      {
+        title: 'Experience in the Family Court',
+        paragraphs: [
+          'Dr Breidi has given evidence in the Family Court on hair strand testing, including in Re H (Hair Strand Testing) [2017] EWFC 64, a reported judgment on the interpretation of hair test results. His published research includes work on hair digestion methods, false positive screening results and drug testing in nails.',
+        ],
+      },
+    ],
+    help: [
+      'Interpretation of hair, nail, blood, urine and oral fluid results',
+      'Review of a report by another expert or testing laboratory',
+      'Advice on which test to order and over what period',
+      'Answers to written questions and attendance at hearings',
+    ],
+    faqs: [
+      {
+        q: 'Can a hair test show when drugs were used?',
+        a: 'Only approximately. Head hair grows on average about one centimetre a month, so analysing the hair in sections can give a rough timeline. Growth rates vary between people and hair does not all grow at once, so timing conclusions always carry some uncertainty.',
+      },
+      {
+        q: 'Can hair testing tell drug use apart from exposure?',
+        a: 'Often, but not always. Laboratories wash samples and look for substances the body produces when it breaks a drug down, such as benzoylecgonine and hydroxycocaine for cocaine. The pattern and level of these results, read with the rest of the evidence, help an expert assess whether use or contamination is more likely.',
+      },
+      {
+        q: 'Does hair dye or bleach affect the results?',
+        a: 'Yes. Cosmetic treatments such as bleaching and dyeing can reduce drug and alcohol marker concentrations in hair. A report should record any treatment and explain how it may affect the interpretation.',
+      },
+      {
+        q: 'Can you review a hair test report produced by someone else?',
+        a: 'Yes. A review looks at the sample, the chain of custody, the methods and cut-offs used, and whether the conclusions are supported by the data.',
+      },
+    ],
+  },
+  {
+    slug: 'drink-and-drug-driving',
+    icon: 'car',
+    label: 'Drink and drug driving',
+    seoTitle: 'Drink and Drug Driving Toxicology Expert Witness',
+    seoDescription:
+      'Toxicology expert reports in drink and drug driving cases: back calculation, post-driving drinking, specified drug limits, prescribed medicines and impairment.',
+    serviceType: 'Toxicology expert witness for drink and drug driving cases',
+    eyebrow: 'Drink and drug driving',
+    title: 'Toxicology expert witness for drink and drug driving',
+    intro:
+      'Driving cases often turn on a single number and the time it was taken. Dr Breidi provides independent reports on breath, blood and urine results, the science behind the legal limits, and what a result can say about the time of driving.',
+    audience: ['Criminal defence and prosecution solicitors', 'Barristers', 'Road traffic specialists'],
+    sections: [
+      {
+        title: 'How the law uses toxicology',
+        paragraphs: [
+          'In England and Wales, there are three main routes. Driving with alcohol above the prescribed limit is an offence under section 5 of the Road Traffic Act 1988. Section 5A sets blood limits for a list of specified drugs, with low limits for illegal drugs and higher limits for certain medicines. Section 4 covers driving while unfit through drink or drugs, which needs evidence of impairment.',
+          'The prescribed alcohol limits in England and Wales are 35 micrograms per 100 millilitres of breath, 80 milligrams per 100 millilitres of blood and 107 milligrams per 100 millilitres of urine. Scotland has lower limits.',
+        ],
+      },
+      {
+        title: 'Common scientific issues',
+        paragraphs: ['A toxicology report can help the court with questions such as these.'],
+        points: [
+          'Back calculation: estimating the alcohol level at the time of driving from a later sample.',
+          'Drinking after driving: whether the claimed drinks are consistent with the result.',
+          'Prescribed medicines: whether a result is consistent with taking medicine as directed.',
+          'Sample collection, storage and analysis, including measurement uncertainty.',
+          'Whether a drug result says anything about impairment at the time.',
+        ],
+      },
+    ],
+    help: [
+      'Back calculation and post-driving drinking calculations',
+      'Interpretation of blood results for specified drugs',
+      'Review of laboratory results and procedures',
+      'Reports on impairment, and oral evidence',
+    ],
+    faqs: [
+      {
+        q: 'What is back calculation?',
+        a: 'A scientific estimate of a person’s alcohol level at an earlier time, usually the time of driving, from a sample taken later. It relies on assumptions about how quickly alcohol is absorbed and eliminated, so the result is normally given as a range, and the assumptions should be stated.',
+      },
+      {
+        q: 'Can drinking after driving explain a high reading?',
+        a: 'It can, and in England and Wales the law allows a driver to argue that drinks taken after driving took them over the limit. The court usually needs expert evidence showing whether the claimed drinks are consistent with the measured result.',
+      },
+      {
+        q: 'What if the driver takes prescribed medicine?',
+        a: 'For specified medicines such as some benzodiazepines and opioids, the law provides a medical defence where the drug was prescribed or supplied for medical purposes and taken in line with the advice given. An expert can comment on whether the result is consistent with that use. The defence does not apply if the driver was impaired.',
+      },
+      {
+        q: 'Does a positive drug result prove impairment?',
+        a: 'No. For the specified drugs offence, the question is whether the concentration was over the limit. For the impairment offence, the prosecution must show that driving ability was impaired, and a drug result alone does not prove that.',
+      },
+    ],
+  },
+  {
+    slug: 'criminal-toxicology',
+    icon: 'gavel',
+    label: 'Criminal forensic toxicology',
+    seoTitle: 'Criminal Forensic Toxicology Expert Witness UK',
+    seoDescription:
+      'Independent forensic toxicology reports for criminal proceedings: intoxication, drug-facilitated offences, new psychoactive substances and review of laboratory evidence.',
+    serviceType: 'Forensic toxicology expert witness for criminal proceedings',
+    eyebrow: 'Criminal forensic toxicology',
+    title: 'Forensic toxicology expert witness for criminal cases',
+    intro:
+      'In criminal proceedings, toxicology can bear on intoxication, memory, behaviour and the reliability of an account. Dr Breidi provides independent reports that set out what the results show, how they were produced and the limits of what can be concluded.',
+    audience: ['Defence solicitors', 'Barristers', 'Prosecuting authorities'],
+    sections: [
+      {
+        title: 'Where toxicology evidence arises',
+        paragraphs: ['Typical questions in criminal cases include:'],
+        points: [
+          'The likely level of intoxication at the time of an incident.',
+          'Whether a substance could explain a person’s behaviour or memory loss.',
+          'Possible drug-facilitated offences, where timing of samples is critical.',
+          'New psychoactive substances that routine tests may not detect.',
+          'Whether laboratory results were produced and reported correctly.',
+        ],
+      },
+      {
+        title: 'Reading results with care',
+        paragraphs: [
+          'A drug concentration rarely answers a criminal question on its own. Tolerance, timing, other substances and the limits of published data all affect what a result can support. A good report states those limits plainly, so the court can give the evidence the right weight.',
+          'An expert’s duty is to the court, whichever party gives the instruction. Reports comply with Part 19 of the Criminal Procedure Rules.',
+        ],
+      },
+    ],
+    help: [
+      'Interpretation of blood, urine, hair and oral fluid results',
+      'Opinion on intoxication and the likely effects of drugs and alcohol',
+      'Review of prosecution or defence toxicology evidence',
+      'Oral evidence, in person or by video link',
+    ],
+    faqs: [
+      {
+        q: 'Can toxicology show how intoxicated someone was?',
+        a: 'It can help, but rarely gives a precise answer. A concentration can be compared with published data on effects, but tolerance, timing and other substances all matter. An expert can usually say whether a result is consistent with an account rather than prove a particular level of impairment.',
+      },
+      {
+        q: 'How soon should samples be taken in a suspected drug-facilitated offence?',
+        a: 'As soon as possible. Many relevant drugs leave blood and urine within hours to a few days. Where samples were not taken in time, hair testing some weeks later can sometimes show exposure, although it cannot pinpoint a single day.',
+      },
+      {
+        q: 'Can routine tests miss newer drugs?',
+        a: 'Yes. New psychoactive substances such as nitazenes and other synthetic opioids may not be detected by routine screening. Targeted analysis by mass spectrometry is usually needed, and the method must actually include the substance.',
+      },
+    ],
+  },
+  {
+    slug: 'post-mortem-toxicology',
+    icon: 'microscope',
+    label: 'Post-mortem toxicology',
+    seoTitle: 'Post-Mortem Toxicology Expert Witness UK',
+    seoDescription:
+      'Independent interpretation of post-mortem toxicology for inquests and civil and criminal cases: drug concentrations, redistribution, tolerance and cause of death.',
+    serviceType: 'Post-mortem toxicology expert witness',
+    eyebrow: 'Post-mortem toxicology',
+    title: 'Post-mortem toxicology and cause of death',
+    intro:
+      'After a death, toxicology results are often central to understanding what happened, and they are among the hardest results to interpret. Dr Breidi provides independent reports explaining what post-mortem findings can and cannot show about the role of drugs or alcohol.',
+    audience: ['Solicitors representing families at inquests', 'Solicitors in civil and criminal cases', 'Barristers'],
+    sections: [
+      {
+        title: 'Why post-mortem results are complex',
+        paragraphs: ['Concentrations measured after death can differ from those during life. Interpretation needs to consider:'],
+        points: [
+          'Post-mortem redistribution, where drugs move between tissues and blood after death.',
+          'The sampling site, with peripheral blood usually preferred to blood from near the heart.',
+          'Tolerance in regular users, which means the same level can affect people very differently.',
+          'Combinations of drugs and alcohol, which can be dangerous at individually modest levels.',
+          'Decomposition and storage, which can change results.',
+        ],
+      },
+      {
+        title: 'The role of the toxicologist',
+        paragraphs: [
+          'The cause of death is decided by the pathologist and the coroner or court, taking all the evidence into account. A toxicologist’s role is to explain what the results mean, how reliable they are, and whether they are consistent with the circumstances described.',
+        ],
+      },
+    ],
+    help: [
+      'Interpretation of post-mortem toxicology reports',
+      'Opinion on the possible contribution of drugs or alcohol to a death',
+      'Review of sampling, analysis and reporting',
+      'Reports for inquests, civil claims and criminal proceedings',
+    ],
+    faqs: [
+      {
+        q: 'Can a toxicologist say what caused a death?',
+        a: 'Not alone. The cause of death is determined by the pathologist and the coroner or court, considering all the evidence. A toxicologist explains what the drug and alcohol findings mean and whether they could have caused or contributed to the death.',
+      },
+      {
+        q: 'Why can post-mortem drug levels be misleading?',
+        a: 'After death, drugs can move from organs and tissues into the blood, so concentrations can rise, particularly in blood taken near the heart. This is called post-mortem redistribution, and it is one reason the sampling site matters.',
+      },
+      {
+        q: 'Can tolerance explain a high drug level?',
+        a: 'It can. People who use a drug regularly may survive concentrations that would be dangerous to others, so there is often an overlap between levels seen in living users and in deaths. This is why results must be read with the person’s history.',
+      },
+    ],
   },
 ];
 

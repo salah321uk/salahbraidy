@@ -9,6 +9,7 @@ import { getCollection } from 'astro:content';
 import {
   about,
   career,
+  caseAreaPages,
   consultancy,
   contact,
   credentials,
@@ -56,6 +57,9 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
     '',
     '## Services',
     ...services.map((s) => `- [${s.title}](${abs(s.href)}): ${s.text}`),
+    '',
+    '## Expert witness case areas',
+    ...caseAreaPages.map((a) => `- [${a.title}](${abs(`/expert-witness/${a.slug}/`)}): ${a.seoDescription}`),
   ];
 
   if (full) {
@@ -70,6 +74,17 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
       '',
       `How to instruct: ${confirmed(expertWitness.process.steps).map((s, n) => `${n + 1}. ${s.title}: ${s.text}`).join(' ')}`,
       '',
+      ...caseAreaPages.flatMap((a) => [
+        `### ${a.title}`,
+        `Source: ${abs(`/expert-witness/${a.slug}/`)}`,
+        a.intro,
+        '',
+        ...a.sections.flatMap((s) => [`**${s.title}.** ${s.paragraphs.join(' ')}`, ...(s.points ?? []).map((p) => `- ${p}`), '']),
+        ...a.faqs.map((f) => `Q: ${f.q}
+A: ${f.a}
+`),
+        '',
+      ]),
       `### ${consultancy.hero.title}`,
       consultancy.hero.text,
       '',

@@ -79,12 +79,21 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   <section class="section" aria-labelledby="areas-title">
     <div class="container-site">
       <SectionHeading id="areas-title" title={page.caseAreas.title} />
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {
           page.caseAreas.items.map((a, i) => (
-            <li class="card reveal flex items-center gap-4 p-5 lg:flex-col lg:items-start" style={`--reveal-delay:${i * 60}ms`}>
-              <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-gold-ink" />
-              <span class="font-serif text-lg leading-snug text-navy-900">{a.label}</span>
+            <li class="reveal" style={`--reveal-delay:${i * 60}ms`}>
+              <a
+                href={url(a.href)}
+                class="card group flex h-full items-center gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-gold/60 lg:flex-col lg:items-start lg:p-6"
+              >
+                <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-gold-ink" />
+                <span class="font-serif text-lg leading-snug text-navy-900">{a.label}</span>
+                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 lg:mt-auto lg:ml-0">
+                  <span class="hidden lg:inline">Read more</span>
+                  <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
+                </span>
+              </a>
             </li>
           ))
         }

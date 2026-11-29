@@ -156,15 +156,33 @@ export function professionalServiceSchema(site: Site) {
     logo: absoluteUrl('images/logo.svg', site),
     ...(contact.emailIsDemo ? {} : { email: contact.email }),
     ...(contact.phone ? { telephone: contact.phone } : {}),
+    // Bath city centre (service-area business: no street address is published)
+    geo: { '@type': 'GeoCoordinates', latitude: 51.3811, longitude: -2.359 },
+    ...(contact.emailIsDemo
+      ? {}
+      : {
+          contactPoint: {
+            '@type': 'ContactPoint',
+            contactType: 'Expert witness instructions and enquiries',
+            email: contact.email,
+            ...(contact.phone ? { telephone: contact.phone.replace(/\s/g, '') } : {}),
+            areaServed: 'GB',
+            availableLanguage: 'English',
+            url: absoluteUrl('/contact/', site),
+          },
+        }),
     founder: { '@id': id.person },
     employee: { '@id': id.person },
     sameAs: sameAs(),
     areaServed: [
+      { '@type': 'City', name: 'Bath' },
+      { '@type': 'AdministrativeArea', name: 'Somerset' },
       { '@type': 'Country', name: 'United Kingdom' },
       { '@type': 'Place', name: 'International' },
     ],
     address: ukAddress,
     knowsAbout: seo.knowsAbout,
+    knowsLanguage: 'en-GB',
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',
