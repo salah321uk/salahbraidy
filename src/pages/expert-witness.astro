@@ -8,7 +8,6 @@ import Steps from '../components/Steps.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
 import Icon from '../components/Icon.astro';
-import DemoTag from '../components/DemoTag.astro';
 import { expertWitness as page, faqs, seo } from '../content/site';
 import { faqSchema, serviceSchema } from '../lib/schema';
 import { url } from '../lib/utils';
@@ -65,7 +64,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
               <div>
                 <h3 class="text-xl sm:text-2xl">
                   {s.title}
-                  {s.demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}
+                  
                 </h3>
                 <p class="mt-2 text-slate">{s.text}</p>
               </div>
@@ -79,7 +78,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   <!-- Case areas -->
   <section class="section" aria-labelledby="areas-title">
     <div class="container-site">
-      <SectionHeading id="areas-title" title={page.caseAreas.title} demo={page.caseAreas.demo} />
+      <SectionHeading id="areas-title" title={page.caseAreas.title} />
       <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {
           page.caseAreas.items.map((a, i) => (
@@ -105,7 +104,6 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
         <div class="max-w-2xl">
           <h3 class="text-2xl">
             {page.fees.title}
-            {page.fees.demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}
           </h3>
           <p class="mt-2 text-slate">{page.fees.text}</p>
         </div>

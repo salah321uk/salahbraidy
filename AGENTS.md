@@ -49,23 +49,23 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 
 ## Outstanding DEMO items (update as they are confirmed)
 **Must confirm before launch:**
-- Email and phone number
-- Formspree ID
+- Formspree ID (email and phone are confirmed)
 - Photos: the 10 photo spaces in `PHOTOS.md`, starting with `headshot.jpg`
-- Publications, research summary and profile links (ORCID, Google Scholar, ResearchGate, Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `research`, `publications` and `profiles`. Empty sections stay hidden. Never add an unconfirmed publication.
+- Profile links (ORCID, Google Scholar, ResearchGate, Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `profiles`. Publications, research summary and his external articles (`writing`) are confirmed; add direct article URLs to `writing` when available. The tyre rubber paper "in press" at Forensic Science International was left out until its publication status is confirmed. Never add an unconfirmed publication.
+- Re H judgment quote (testimonials, `demo: true`): check the exact wording at paragraph 53 of [2017] EWFC 64, then remove `demo`.
+- "General Manager LTS" in his signature: confirm what LTS is and add it to `career`.
 - Real CV PDF (then set `cvIsDemo: false`)
-- Report turnaround and response time
-- Sample types and case areas
-- FAQ answers on timescales, legal aid, remote attendance and confidentiality; fees and legal aid wording
+- Response time to enquiries (report time, sample types, case areas, legal aid and remote attendance are confirmed)
+- FAQ answer on confidentiality and secure transfer of case papers
 - Interim leadership service
 - Privacy policy review
 - Approval of the 3 articles (then set `demo: false`)
-- Real testimonials, or remove the section
+- Final domain choice (he is choosing between brand names, both .com and .co.uk)
 - Final domain (set `SITE_URL`), then `SHOW_DEMO_LABELS = false` (this also makes the site indexable)
 - After launch: verify the domain in Google Search Console and Bing Webmaster Tools (codes in `seo.verification`), submit `sitemap-index.xml`, and link the site from LinkedIn and the Google Business Profile
 
 **Nice to have:**
 - MSc institution
 - ERT registration year
-- In-house training topics
+- In-house training topics (his recent webinars are listed on the Training page)
 - Plausible analytics

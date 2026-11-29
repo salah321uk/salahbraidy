@@ -111,5 +111,24 @@ const crumbs = [{ label: 'Training & CPD', href: '/training/' }];
     </div>
   </section>
 
+  <!-- Recent webinars -->
+  <section class="section border-t border-line bg-paper" aria-labelledby="past-title">
+    <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-4">
+        <SectionHeading id="past-title" title={page.past.title} text={page.past.text} />
+      </div>
+      <ul class="divide-y divide-line border-y border-line lg:col-span-8">
+        {
+          page.past.items.map((t, i) => (
+            <li class="reveal flex items-start gap-4 py-5" style={`--reveal-delay:${Math.min(i, 5) * 50}ms`}>
+              <Icon name="presentation" size={20} class="mt-1 shrink-0 text-gold-ink" />
+              <span class="font-serif text-lg leading-snug text-navy-900">{t}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
   <CTA {...page.cta} />
 </BaseLayout>

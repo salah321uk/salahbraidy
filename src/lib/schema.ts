@@ -116,7 +116,8 @@ export function personSchema(site: Site) {
       ? {
           // Confirmed publications only (site.ts → publications)
           subjectOf: publications.map((p) => ({
-            '@type': p.type === 'PhD thesis' ? 'Thesis' : 'ScholarlyArticle',
+            '@type': p.type === 'PhD thesis' ? 'Thesis' : p.type === 'Book chapter' ? 'Chapter' : 'ScholarlyArticle',
+            ...(p.authors ? { author: p.authors } : {}),
             name: p.title,
             datePublished: p.year,
             ...(p.url ? { url: p.url } : {}),

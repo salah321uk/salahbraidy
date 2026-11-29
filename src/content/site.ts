@@ -57,9 +57,9 @@ export const person = {
 };
 
 export const contact = {
-  email: 'contact@example.com', // DEMO – CONFIRM WITH CLIENT
-  emailIsDemo: true,
-  phone: '', // DEMO – CONFIRM WITH CLIENT (leave '' to hide)
+  email: 'salahbraidy@hotmail.co.uk',
+  emailIsDemo: false,
+  phone: '+44 7590 036466', // leave '' to hide
   linkedin: 'https://www.linkedin.com/in/salah-eddine-breidi-expert-frsc-fibms-hcpc/',
   location: 'Bath, England. Instructed across the UK and internationally.',
   responseTime: 'Reply within one to two working days', // DEMO – CONFIRM WITH CLIENT
@@ -337,7 +337,7 @@ export const home = {
   },
   credentialsTitle: 'Qualifications and professional bodies',
   testimonialsIntro: {
-    title: 'What instructing professionals say',
+    title: 'Comments on Dr Breidi’s evidence',
   },
   insightsIntro: {
     title: 'Latest insights',
@@ -406,8 +406,7 @@ export const expertWitness = {
       {
         icon: 'test-tubes',
         title: 'Drug and alcohol test interpretation',
-        text: 'What results from hair, blood, urine and nail tests can show, and what they cannot.',
-        demo: true, // DEMO – CONFIRM WITH CLIENT (sample types)
+        text: 'What results from hair, blood, urine, nail and oral fluid tests can show, and what they cannot.',
       },
       {
         icon: 'file-search',
@@ -428,13 +427,11 @@ export const expertWitness = {
   },
   caseAreas: {
     title: 'Case areas',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
     items: [
-      { icon: 'baby', label: 'Family and child proceedings' },
+      { icon: 'baby', label: 'Family law and child custody' },
+      { icon: 'gavel', label: 'Criminal forensic toxicology' },
       { icon: 'car', label: 'Drink and drug driving' },
-      { icon: 'briefcase', label: 'Workplace testing disputes' },
-      { icon: 'gavel', label: 'Criminal matters' },
-      { icon: 'microscope', label: 'Post-mortem toxicology' },
+      { icon: 'microscope', label: 'Post-mortem toxicology and cause of death' },
     ],
   },
   process: {
@@ -455,15 +452,13 @@ export const expertWitness = {
       },
       {
         title: 'Report delivered',
-        text: 'The report is delivered by the agreed date, usually within two to four weeks of receiving the full bundle.',
-        demo: true, // DEMO – CONFIRM WITH CLIENT (turnaround)
+        text: 'The report is delivered by the date agreed at instruction. Depending on complexity, a report takes from around two hours to more than 20 hours of expert work.',
       },
     ],
   },
   fees: {
     title: 'Fees and availability on request',
-    text: 'Fees depend on the amount of material and the questions asked. You receive a written estimate before any work begins. Legal aid rates can be discussed.',
-    demo: true, // DEMO – CONFIRM WITH CLIENT (legal aid wording)
+    text: 'Fees depend on the amount of material and the questions asked. You receive a written estimate before any work begins. Legal aid funded and privately funded instructions are both accepted.',
   },
   faqTitle: 'Common questions',
   cta: {
@@ -486,18 +481,15 @@ export const faqs = [
   },
   {
     q: 'How long does a report take?',
-    a: 'It depends on the size of the bundle and the questions asked. Standard reports are usually delivered within two to four weeks of receiving the full bundle. Urgent timetables can often be met.',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
+    a: 'It depends on the size of the bundle and the questions asked. A straightforward report may need around two hours of expert work, and a complex case 20 hours or more. A delivery date is agreed with you before you instruct.',
   },
   {
     q: 'Do you accept legal aid instructions?',
-    a: 'Yes. Legal aid instructions are welcome, and a fee estimate for prior authority applications can be provided on request.',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
+    a: 'Yes. Both legal aid funded and privately funded instructions are accepted. A written fee estimate is provided before any work starts.',
   },
   {
     q: 'Can you attend court remotely?',
-    a: 'Yes. Dr Breidi attends hearings in person or by video link, as the court directs, and can join experts’ meetings remotely.',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
+    a: 'Yes. Dr Breidi gives evidence in court in person or by video link, as the court directs.',
   },
   {
     q: 'How is confidentiality handled?',
@@ -646,8 +638,21 @@ export const training = {
     text: 'Dr Breidi lectured in analytical and physical chemistry at Kingston University for nine years and holds a teaching qualification in UK Higher Education. He explains complex science clearly, without jargon.',
     stats: [
       { value: '9 years', label: 'lecturing at Kingston University' },
-      { value: 'CPD', label: 'accredited webinar for legal teams' },
+      { value: '20+', label: 'training courses and webinars delivered' },
       { value: 'UK HE', label: 'teaching qualification' },
+    ],
+  },
+  past: {
+    title: 'Recent webinars',
+    text: 'A selection of webinars Dr Breidi has presented for legal professionals.',
+    items: [
+      'Contamination of Forensic Toxicology Samples in Child Custody Cases',
+      'Navigating the Limitations of Hair Testing for Drug and Alcohol Use in Child Law Proceedings',
+      'Alcohol Testing for Family Law Proceedings: Know Your Tests',
+      'Understanding Alcohol Testing in Care Proceedings: A Case Study',
+      'Definitive Cocaine Consumption Marker: Hydroxycocaine',
+      'SCRAM Continuous Alcohol Monitoring: How It Works',
+      'DNA Testing for Immigration and Family Law Cases',
     ],
   },
   cta: {
@@ -843,13 +848,130 @@ export interface Publication {
 export const research = {
   title: 'Research and publications',
   /** A short summary of research interests (leave '' to hide). */
-  summary: '', // DEMO – CONFIRM WITH CLIENT
+  summary:
+    'Peer reviewed research on hair and nail testing for drugs and alcohol, alcohol biomarkers and analytical methods such as GC-MS and LC-MS/MS. Dr Breidi has also written more than 30 articles for legal professionals.',
 };
 
 /** Newest first. Example entry (copy, then fill in):
  *  { title: '...', authors: '...', venue: 'Journal name', year: '2019', type: 'Journal article', url: 'https://doi.org/...' },
  */
-export const publications: Publication[] = []; // DEMO – CONFIRM WITH CLIENT
+export const publications: Publication[] = [
+  {
+    title: 'Expert Advice: 101 Questions Answered about Separating with Children (2nd edition), contributing expert',
+    venue: 'Bath Publishing',
+    year: '2020',
+    type: 'Book chapter',
+  },
+  {
+    title: 'Phosphatidylethanol (PEth): the superior direct alcohol biomarker against MCV, AST, ALT, GGT and CDT',
+    authors: 'Breidi SE',
+    venue: 'American Journal of Biomedical Science & Research',
+    year: '2019',
+    type: 'Journal article',
+  },
+  {
+    title: 'Microdosing: the impact of quantifying LSD tabs after being seized at a UK festival',
+    authors: 'Breidi SE, Meacham C, Nicholson D, Morden H, Danks M',
+    venue: 'EC Pharmacology and Toxicology 7.5',
+    year: '2019',
+    type: 'Journal article',
+  },
+  {
+    title: 'Expert Advice: 101 Questions Answered about Separating with Children (1st edition), contributing expert',
+    venue: 'Bath Publishing',
+    year: '2019',
+    type: 'Book chapter',
+  },
+  {
+    title:
+      'The quantitation of cocaine, benzoylecgonine, norcocaine and anhydroecgonine methyl ester in human finger and toenail samples by LC-MS/MS',
+    authors: 'Breidi SE, Meacham C, Cirimele V, Nicholson D',
+    venue: 'Society of Hair Testing',
+    year: '2018',
+    type: 'Conference',
+  },
+  {
+    title: 'False positive drug results by ELISA associated with enzymatic hair digestion',
+    authors: 'Breidi SE, Barker J, Petróczi A, Naughton DP',
+    venue: 'Open Access Journal of Toxicology',
+    year: '2017',
+    type: 'Journal article',
+  },
+  {
+    title:
+      'Discrimination of car tyre rubber samples using ICP-MS, ATR-IR and pyrolysis GC-MS and the subsequent matching to skid marks',
+    authors: 'Breidi SE, Barker J, Barton S, Ghatora B',
+    venue: 'World Forensic Festival, Seoul',
+    year: '2014',
+    type: 'Conference',
+  },
+  {
+    title: 'Chemical tyre rubber analysis with analytical techniques for the discrimination of car tyre samples',
+    authors: 'Breidi SE, Barker J, Barton S, Ghatora B',
+    venue: 'World Forensic Festival, Seoul',
+    year: '2014',
+    type: 'Conference',
+  },
+  {
+    title: 'Development and application of hyphenated mass spectrometry techniques for drug analysis in human hair',
+    authors: 'Barker J, Deshmukh NIK, Shah SAB, Archer R, Breidi SE, Petróczi A, Cross P, Naughton D',
+    venue: 'BIT 2013',
+    year: '2013',
+    type: 'Conference',
+  },
+  {
+    title: 'Tyre rubber analysis from car skid marks using multiple analytical techniques',
+    authors: 'Breidi SE, Barker J, Barton S, Ghatora B',
+    venue: 'FORREST 2013, Cambridge',
+    year: '2013',
+    type: 'Conference',
+  },
+  {
+    title:
+      'Enzymatic digestion and selective quantification of underivatised delta-9-tetrahydrocannabinol and cocaine in human hair using gas chromatography-mass spectrometry',
+    authors: 'Breidi SE',
+    venue: 'Journal of Analytical Methods in Chemistry, vol. 2012, Article ID 907893',
+    year: '2012',
+    type: 'Journal article',
+    url: 'https://doi.org/10.1155/2012/907893',
+  },
+];
+
+/**
+ * Articles written for other websites (About page). Newest first.
+ * Leave url '' when there is no direct link to the article.
+ */
+export const writing = {
+  title: 'Articles for legal professionals',
+  text: 'Dr Breidi has written or contributed to more than 30 articles on testing and evidence. A selection:',
+  items: [
+    { title: 'Reflections from the Jersey International Child Law Conference 2025', publisher: 'AttoLife', date: '2025-04-03', url: '' },
+    { title: 'Cocaine: external contamination, inconclusive results and legal implications', publisher: 'AttoLife', date: '2025-02-27', url: '' },
+    { title: 'The role of alcohol biomarkers', publisher: 'AttoLife', date: '2025-02-05', url: '' },
+    { title: 'What is a forensic report and what it shows', publisher: 'AttoLife', date: '2025-01-24', url: '' },
+    { title: 'No excuses: why hydroxycocaine rules out passive cocaine exposure', publisher: 'AttoLife', date: '2025-01-07', url: '' },
+    { title: 'What is the CDT blood test?', publisher: 'AttoLife', date: '2024-12-20', url: '' },
+    { title: 'Understanding cut-off levels in hair drug testing', publisher: 'AttoLife', date: '2024-12-19', url: '' },
+    { title: 'Understanding the detection window for hair strand testing', publisher: 'AttoLife', date: '2024-10-23', url: '' },
+    { title: 'How reliable are EtG and EtPa as markers of alcohol in legal cases?', publisher: 'AttoLife', date: '2024-09-27', url: '' },
+    { title: 'Comparing drug testing methods: blood, nail and hair', publisher: 'AttoLife', date: '2024-06-07', url: '' },
+    { title: 'What is a forensic report and how to get one', publisher: 'DNA Legal', date: '2021-02-04', url: '' },
+    { title: 'How does cosmetic treatment impact hair alcohol and drugs tests', publisher: 'DNA Legal', date: '2021-01-08', url: '' },
+    { title: 'CBD and drug testing: your questions answered', publisher: 'DNA Legal', date: '2020-08-18', url: '' },
+    {
+      title: 'What does a non-negative drug result mean?',
+      publisher: 'DNA Legal',
+      date: '2020-01-15',
+      url: 'https://www.dnalegal.com/blog/what-does-non-negative-drug-result-mean',
+    },
+    {
+      title: 'SoHT alcohol consensus: the use of alcohol markers in hair',
+      publisher: 'DNA Legal',
+      date: '2019-08-08',
+      url: 'https://www.dnalegal.com/blog/soht-alcohol-consensus-use-alcohol-markers-hair',
+    },
+  ],
+};
 
 /**
  * Online profiles. Filled-in links appear on the About page and are added to
@@ -870,24 +992,19 @@ export const profiles: { label: string; url: string }[] = [
  *     Replace with real, approved quotes. Never use names without consent.
  * ------------------------------------------------------------------------- */
 
-export const testimonials = [
+export const testimonials: { quote: string; role: string; source?: { label: string; url: string }; demo?: boolean }[] = [
   {
     quote:
-      'The report was clear, balanced and arrived ahead of the hearing. Complex hair test results were explained in a way the whole court could follow.',
-    role: 'Family Law Solicitor, London',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
+      'I have just seen Dr Breidi give evidence. In my opinion he was excellent, very understandable and clearly knowledgeable.',
+    role: 'Barrister',
   },
   {
-    quote:
-      'Measured and thorough under cross-examination. Dr Breidi stayed within his expertise and explained the limits of the evidence plainly.',
-    role: 'Barrister, Criminal Chambers',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
-  },
-  {
-    quote:
-      'His review of our quality system gave us a practical plan. Our team understood exactly what needed to change before assessment.',
-    role: 'Quality Manager, Testing Laboratory',
-    demo: true, // DEMO – CONFIRM WITH CLIENT
+    // Remark about the three testing experts in the case, quoted in full so it is not taken out of context.
+    // DEMO – CHECK the exact wording against paragraph 53 of the judgment, then remove demo: true.
+    quote: 'Ms John, Mr Poulton and Dr Breidi have enormous experience of giving opinions on hair strand tests.',
+    role: 'Mr Justice Peter Jackson, Re H (Hair Strand Testing) [2017] EWFC 64',
+    source: { label: 'Read the judgment', url: 'https://caselaw.nationalarchives.gov.uk/ewfc/2017/64' },
+    demo: true,
   },
 ];
 
@@ -1037,6 +1154,14 @@ export interface GlossaryTerm {
 
 export const glossary: GlossaryTerm[] = [
   {
+    id: 'cdt',
+    term: 'CDT',
+    expansion: 'Carbohydrate-deficient transferrin',
+    definition:
+      'A blood marker that rises with sustained heavy drinking over roughly the previous two weeks. It is an indirect marker, so it is usually interpreted alongside direct alcohol markers such as PEth.',
+    aliases: ['CDT'],
+  },
+  {
     id: 'chain-of-custody',
     term: 'Chain of custody',
     definition:
@@ -1104,6 +1229,13 @@ export const glossary: GlossaryTerm[] = [
     definition:
       'An analytical technique that separates the compounds in a sample by gas chromatography and identifies them by mass spectrometry. It is widely used to confirm and measure drugs and alcohol markers.',
     aliases: ['GC-MS'],
+  },
+  {
+    id: 'hydroxycocaine',
+    term: 'Hydroxycocaine',
+    definition:
+      'Compounds formed when the body breaks down cocaine. Finding them in hair alongside cocaine supports use of the drug rather than external contamination alone.',
+    aliases: ['hydroxycocaine'],
   },
   {
     id: 'immunoassay',
@@ -1181,6 +1313,13 @@ export const glossary: GlossaryTerm[] = [
     definition:
       'Drugs designed or adopted to mimic the effects of established drugs, such as synthetic opioids, cannabinoids and stimulants. New compounds appear frequently, so a laboratory’s test menu may not include the latest ones.',
     aliases: ['novel synthetic opioids', 'New substances appear'],
+  },
+  {
+    id: 'oral-fluid',
+    term: 'Oral fluid',
+    definition:
+      'Saliva collected from the mouth, often with a swab. Oral fluid tests generally reflect recent drug use, over hours to a day or two, and are used in roadside and workplace testing.',
+    aliases: ['oral fluid'],
   },
   {
     id: 'peth',

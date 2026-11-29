@@ -105,7 +105,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
   <section class="section" aria-labelledby="testimonials-title">
     <div class="container-site">
       <SectionHeading id="testimonials-title" {...home.testimonialsIntro} />
-      <div class="mt-10 grid gap-6 md:mt-12 md:grid-cols-3">
+      <div class:list={['mt-10 grid gap-6 md:mt-12', quotes.length >= 3 ? 'md:grid-cols-3' : 'md:grid-cols-2 lg:max-w-[66rem]']}>
         {quotes.map((t, i) => <Testimonial {...t} delay={i * 90} />)}
       </div>
     </div>

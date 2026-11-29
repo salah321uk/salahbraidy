@@ -20,11 +20,12 @@ import {
   publications,
   research,
   seo,
+  writing,
 } from '../content/site';
 import ImageSlot from '../components/ImageSlot.astro';
 import { profilePageSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
-import { url } from '../lib/utils';
+import { formatDate, url } from '../lib/utils';
 
 const crumbs = [{ label: 'About', href: '/about/' }];
 const links = profiles.filter((p) => p.url);
@@ -156,6 +157,38 @@ const showResearch = publications.length > 0 || Boolean(research.summary);
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- Articles written for other websites -->
+  {
+    writing.items.length > 0 && (
+      <section class="section border-b border-line" aria-labelledby="writing-title">
+        <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div class="lg:col-span-4">
+            <SectionHeading id="writing-title" title={writing.title} text={writing.text} />
+          </div>
+          <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+            {writing.items.map((w) => (
+              <li class="reveal border-t border-line py-4">
+                <p class="text-xs font-semibold tracking-[0.06em] text-gold-ink uppercase">
+                  {w.publisher} · <time datetime={w.date}>{formatDate(new Date(w.date))}</time>
+                </p>
+                <p class="mt-1.5 leading-snug text-navy-900">
+                  {w.url ? (
+                    <a href={w.url} target="_blank" rel="noopener" class="link !text-navy-900">
+                      {w.title}
+                      <span class="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    w.title
+                  )}
+                </p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     )

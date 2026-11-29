@@ -25,6 +25,7 @@ import {
   seo,
   services,
   training,
+  writing,
 } from '../content/site';
 import { absoluteUrl } from './utils';
 
@@ -107,6 +108,15 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
       '',
       '## Publications',
       ...publications.map((p) => `- ${p.url ? `[${p.title}](${p.url})` : p.title}. ${p.venue}, ${p.year}. ${p.type}.`),
+    );
+  }
+
+  if (writing.items.length) {
+    lines.push(
+      '',
+      `## ${writing.title}`,
+      writing.text,
+      ...writing.items.map((w) => `- ${w.url ? `[${w.title}](${w.url})` : w.title}. ${w.publisher}, ${w.date}.`),
     );
   }
 
