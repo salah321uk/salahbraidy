@@ -51,12 +51,12 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 ## Outstanding DEMO items (update as they are confirmed)
 **Must confirm before launch:**
 - Formspree ID (email and phone are confirmed)
-- Photos: the 10 photo spaces in `PHOTOS.md`, starting with `headshot.jpg`
-- Profile links (ORCID, Google Scholar, ResearchGate, Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `profiles`. Publications, research summary and his external articles (`writing`) are confirmed; add direct article URLs to `writing` when available. The tyre rubber paper "in press" at Forensic Science International was left out until its publication status is confirmed. Never add an unconfirmed publication.
+- Photos: headshot added (`headshot.png`); the other 9 photo spaces in `PHOTOS.md` are optional
+- Profile links (ResearchGate added; no public ORCID or Google Scholar found, so ask him. Also Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `profiles`. Publications, research summary and his external articles (`writing`) are confirmed; add direct article URLs to `writing` when available. The tyre rubber paper "in press" at Forensic Science International was left out until its publication status is confirmed. Never add an unconfirmed publication.
 - Re H judgment quote (testimonials, `demo: true`): check the exact wording at paragraph 53 of [2017] EWFC 64, then remove `demo`.
 - "General Manager LTS" in his signature: confirm what LTS is and add it to `career`.
 - Real CV PDF (then set `cvIsDemo: false`)
-- Response time to enquiries (report time, sample types, case areas, legal aid and remote attendance are confirmed)
+- Response time confirmed as same working day (report time, sample types, case areas, legal aid and remote attendance are confirmed)
 - FAQ answer on confidentiality and secure transfer of case papers
 - Interim leadership service
 - Privacy policy review

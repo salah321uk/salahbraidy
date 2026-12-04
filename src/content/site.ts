@@ -62,8 +62,8 @@ export const contact = {
   phone: '+44 7590 036466', // leave '' to hide
   linkedin: 'https://www.linkedin.com/in/salah-eddine-breidi-expert-frsc-fibms-hcpc/',
   location: 'Bath, England. Instructed across the UK and internationally.',
-  responseTime: 'Reply within one to two working days', // DEMO – CONFIRM WITH CLIENT
-  responseTimeIsDemo: true,
+  responseTime: 'Usually a reply the same working day',
+  responseTimeIsDemo: false,
   /**
    * Formspree form ID: the part after /f/ in your Formspree endpoint,
    * e.g. 'xyzabcd'. While this is 'YOUR_FORM_ID' the form runs in demo mode
@@ -482,6 +482,10 @@ export const faqs = [
   {
     q: 'How do I instruct Dr Breidi?',
     a: 'Use the contact form or send an email with a short summary of the case, the type of proceedings, the questions you need answered and any hearing dates. You will receive a conflict check, a fee estimate and a timetable before any work starts.',
+  },
+  {
+    q: 'How quickly will I hear back?',
+    a: 'Dr Breidi usually replies to new enquiries the same working day. If a hearing date is close, please say so in your first message.',
   },
   {
     q: 'What documents are needed?',
@@ -1257,7 +1261,7 @@ export const profiles: { label: string; url: string }[] = [
   { label: 'LinkedIn', url: 'https://www.linkedin.com/in/salah-eddine-breidi-expert-frsc-fibms-hcpc/' },
   { label: 'ORCID', url: '' }, // DEMO – CONFIRM WITH CLIENT
   { label: 'Google Scholar', url: '' }, // DEMO – CONFIRM WITH CLIENT
-  { label: 'ResearchGate', url: '' }, // DEMO – CONFIRM WITH CLIENT
+  { label: 'ResearchGate', url: 'https://www.researchgate.net/profile/Salah-Breidi-2' },
   { label: 'Experts Reports profile', url: '' }, // DEMO – CONFIRM WITH CLIENT
   { label: 'AttoLife', url: '' }, // DEMO – CONFIRM WITH CLIENT
   { label: 'Google Business Profile', url: '' }, // DEMO – CONFIRM WITH CLIENT
@@ -1305,7 +1309,7 @@ export const contactPage = {
     consentLabel: 'I agree to my details being used to reply to this enquiry, as set out in the',
     submitLabel: 'Send enquiry',
     successTitle: 'Thank you. Your enquiry has been sent.',
-    successText: 'Dr Breidi will reply as soon as possible, usually within one to two working days.',
+    successText: 'Dr Breidi will reply as soon as possible, usually the same working day.',
     errorText: 'Sorry, something went wrong and your message was not sent. Please try again or email directly:',
     demoText: 'Demo mode: the form is not connected yet, so this message was not sent.',
   },
