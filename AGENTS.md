@@ -41,7 +41,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - Test the base path with `SITE_URL=https://hasfahani.github.io BASE_PATH=/salahbraidy npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
 
 ## Deployment
-- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repository: `Hasfahani/salahbraidy` (always use the Hasfahani account). Pages source: GitHub Actions.
+- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repository: `salah321uk/salahbraidy` (owned by Dr Breidi; Habib is a collaborator). Transferred from `Hasfahani/salahbraidy`. Pages source: GitHub Actions.
 - **Cloudflare Pages (live, www.toxwitness.co.uk):** deploys on every push to `main`. Build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
 
 ## Git
