@@ -51,7 +51,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 ## Outstanding DEMO items (update as they are confirmed)
 **Must confirm before launch:**
 - Formspree ID (email and phone are confirmed)
-- Photos: headshot added (`headshot.png`); the other 9 photo spaces in `PHOTOS.md` are optional
+- Photos: headshot added (`headshot.webp`); the other 9 photo spaces in `PHOTOS.md` are optional
 - Profile links (ResearchGate added; no public ORCID or Google Scholar found, so ask him. Also Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `profiles`. Publications, research summary and his external articles (`writing`) are confirmed; add direct article URLs to `writing` when available. The tyre rubber paper "in press" at Forensic Science International was left out until its publication status is confirmed. Never add an unconfirmed publication.
 - Re H judgment quote (testimonials, `demo: true`): check the exact wording at paragraph 53 of [2017] EWFC 64, then remove `demo`.
 - "General Manager LTS" in his signature: confirm what LTS is and add it to `career`.
