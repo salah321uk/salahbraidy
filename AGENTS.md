@@ -42,7 +42,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 
 ## Deployment
 - **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repository: `Hasfahani/salahbraidy` (always use the Hasfahani account). Pages source: GitHub Actions.
-- **Cloudflare Pages (later):** build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
+- **Cloudflare Pages (live, www.toxwitness.co.uk):** deploys on every push to `main`. Build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
 
 ## Git
 - Commit after each logical change with a clear message. Do not commit `dist/`, `node_modules/` or `qa/`.
@@ -61,8 +61,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - Interim leadership service
 - Privacy policy review
 - Approval of the 3 articles (then set `demo: false`)
-- Final domain choice (he is choosing between brand names, both .com and .co.uk)
-- Final domain (set `SITE_URL`), then `SHOW_DEMO_LABELS = false` (this also makes the site indexable)
+- Domain: **https://www.toxwitness.co.uk** is live on Cloudflare Pages (bare domain 301s to www; Cloudflare `SITE_URL` is the www address). Still to do: `SHOW_DEMO_LABELS = false` at launch (this also makes the site indexable)
 - After launch: verify the domain in Google Search Console and Bing Webmaster Tools (codes in `seo.verification`), submit `sitemap-index.xml`, and link the site from LinkedIn and the Google Business Profile
 
 **Nice to have:**
