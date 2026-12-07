@@ -22,3 +22,5 @@ Thumbs.db
 
 # local QA output
 qa/
+.dev.vars
+.wrangler/

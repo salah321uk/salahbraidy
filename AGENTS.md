@@ -4,7 +4,7 @@ Website for **Dr Salah Breidi, PhD, FRSC, FIBMS, HCPC, ERT**, UK forensic toxico
 Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. After he confirms the content, it becomes his live site.
 
 ## Stack
-- Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and TypeScript. Fully static output, no server code.
+- Astro 7, Tailwind CSS 4 (`@tailwindcss/vite`) and TypeScript. Fully static output. The only server code is the contact form's Cloudflare Pages Function in `functions/api/contact.ts`.
 - Fonts are self-hosted via `@fontsource-variable` (Source Serif 4 for headings, Inter for body).
 - Icons come from `@lucide/astro`, mapped by short name in `src/components/Icon.astro`. Lucide has no brand icons, so LinkedIn is `LinkedInIcon.astro`.
 - Node 22+.
@@ -28,7 +28,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 ## Rules
 - **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salahbraidy/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
 - **Demo content:** placeholders are marked `// DEMO – CONFIRM WITH CLIENT` and/or `demo: true`. Setting `SHOW_DEMO_LABELS` in `site.ts` toggles the visible "Demo" tags. When the client confirms an item, update the value and remove its demo flag and comment.
-- **Contact form:** posts to Formspree using `contact.formspreeId`. The value `'YOUR_FORM_ID'` means demo mode (nothing is sent).
+- **Contact form:** posts to `/api/contact` (`functions/api/contact.ts`, Cloudflare Pages Function) which emails the enquiry via Resend, with optional Cloudflare Turnstile. `contact.formEnabled: false` means demo mode (nothing is sent). Secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`) live only in Cloudflare Pages settings, never in the repo. Setup steps: README section 4. If you add a third-party script or endpoint, update the CSP in `public/_headers`.
 - **Copy:** UK English. Avoid en and em dashes in visible text; use commas, full stops or "to". Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
 - **Never invent:** real clients, case outcomes, statistics, prices, accreditation of his own practice or legal compliance claims.
 - **Accessibility and performance:** keep Lighthouse at 95+ performance and 100 for accessibility, best practices and SEO. Respect `prefers-reduced-motion`. Keep the skip link, focus states and ARIA on the menus.
@@ -50,7 +50,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 
 ## Outstanding DEMO items (update as they are confirmed)
 **Must confirm before launch:**
-- Formspree ID (email and phone are confirmed)
+- Contact form: set up Resend and Turnstile in Cloudflare (README section 4), then `formEnabled: true` and `turnstileSiteKey` (email and phone are confirmed)
 - Photos: headshot added (`headshot.webp`); the other 9 photo spaces in `PHOTOS.md` are optional
 - Profile links (ResearchGate added; no public ORCID or Google Scholar found, so ask him. Also Experts Reports, AttoLife, Google Business Profile): fill in `site.ts` → `profiles`. Publications, research summary and his external articles (`writing`) are confirmed; add direct article URLs to `writing` when available. The tyre rubber paper "in press" at Forensic Science International was left out until its publication status is confirmed. Never add an unconfirmed publication.
 - Re H judgment quote (testimonials, `demo: true`): check the exact wording at paragraph 53 of [2017] EWFC 64, then remove `demo`.

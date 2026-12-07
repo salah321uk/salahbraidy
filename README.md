@@ -90,17 +90,21 @@ node scripts/generate-assets.mjs
 
 ---
 
-## 4. Connect the contact form (Formspree)
+## 4. Connect the contact form (Resend + Cloudflare Turnstile)
 
-Until this is done, the form runs in **demo mode**: it validates and shows a success message, but sends nothing.
+The form posts to `/api/contact`, a Cloudflare Pages Function (`functions/api/contact.ts`). It checks the submission and emails it through [Resend](https://resend.com), with the sender's address as reply-to. Nothing is stored. Until `contact.formEnabled` is `true` in `site.ts`, the form runs in **demo mode** (validates, sends nothing). The function only runs on Cloudflare Pages, not on GitHub Pages.
 
-1. Create a free account at [formspree.io](https://formspree.io) using the email address that should receive enquiries.
-2. Click **New form** and copy the form ID. In the endpoint `https://formspree.io/f/abcdwxyz`, the ID is `abcdwxyz`.
-3. In `site.ts`, set `formspreeId: 'abcdwxyz'`.
-4. In the Formspree form settings, add the live domain under **Restrict to domain** (optional, recommended).
-5. Rebuild and deploy, then send a test enquiry.
+1. **Resend:** create an account, then **Domains → Add domain** → `toxwitness.co.uk` (Region: Ireland, eu-west-1). Use the Cloudflare auto-setup or copy the DNS records into Cloudflare DNS. Wait until the domain shows **Verified**.
+2. **Resend → API Keys → Create**: permission **Sending access**, domain `toxwitness.co.uk`. Copy the key (starts with `re_`).
+3. **Turnstile (spam check):** Cloudflare dashboard → **Turnstile → Add widget**: name "Contact form", hostnames `toxwitness.co.uk` and `www.toxwitness.co.uk`, mode **Managed**. Copy the **site key** (public) and **secret key**.
+4. **Cloudflare Pages → the project → Settings → Variables and secrets** (Production), add:
+   - `RESEND_API_KEY` = the Resend key (type **Secret**)
+   - `TURNSTILE_SECRET_KEY` = the Turnstile secret key (type **Secret**)
+   - optional `CONTACT_TO` (default `salahbraidy@hotmail.co.uk`) and `CONTACT_FROM` (default `Website enquiries <enquiries@toxwitness.co.uk>`)
+5. In `site.ts` → `contact`: set `formEnabled: true` and `turnstileSiteKey: '<site key>'`. Commit and push.
+6. Send a test enquiry from the live site and check it arrives (also check Junk the first time).
 
-The form includes a hidden honeypot field (`_gotcha`) that Formspree uses to filter spam.
+Local test: create `.dev.vars` with `RESEND_API_KEY=...`, run `npm run build` then `npx wrangler pages dev dist`. Never commit `.dev.vars`.
 
 ---
 

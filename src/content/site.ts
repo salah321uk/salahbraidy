@@ -65,11 +65,16 @@ export const contact = {
   responseTime: 'Usually a reply the same working day',
   responseTimeIsDemo: false,
   /**
-   * Formspree form ID: the part after /f/ in your Formspree endpoint,
-   * e.g. 'xyzabcd'. While this is 'YOUR_FORM_ID' the form runs in demo mode
-   * and nothing is sent.
+   * Contact form. Enquiries go to the Cloudflare Pages Function in
+   * functions/api/contact.ts, which emails them through Resend.
+   * Secrets (RESEND_API_KEY, TURNSTILE_SECRET_KEY) live in Cloudflare, never here.
+   *  - formEnabled: false = demo mode (the form validates but sends nothing).
+   *    Set to true once Resend is set up in Cloudflare (see README).
+   *  - turnstileSiteKey: the public Cloudflare Turnstile site key (spam check).
+   *    Leave '' to run without Turnstile.
    */
-  formspreeId: 'YOUR_FORM_ID', // DEMO – CONFIRM WITH CLIENT
+  formEnabled: false, // DEMO – switch on once Resend is set up
+  turnstileSiteKey: '',
 };
 
 /** Optional credit in the footer. Leave label '' to hide it. */
@@ -1353,7 +1358,7 @@ export const privacy = {
     {
       title: 'Who your data is shared with',
       body: [
-        'Form submissions are processed by Formspree, a form handling service, and delivered by email. Formspree may process data outside the UK, subject to appropriate safeguards.',
+        'This website is hosted by Cloudflare. When you send the contact form, Cloudflare checks the submission for spam using its Turnstile service, and the message is delivered by email using Resend, an email delivery service. The form content is not stored on the website. These providers may process data outside the UK, subject to appropriate safeguards.',
         'Your data is not sold or used for marketing, and is not shared with anyone else unless the law requires it.',
       ],
     },

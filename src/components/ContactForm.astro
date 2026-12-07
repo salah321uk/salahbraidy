@@ -1,9 +1,11 @@
 ---
 /**
- * ContactForm – posts to Formspree (ID set in site.ts → contact.formspreeId).
+ * ContactForm – posts to /api/contact (Cloudflare Pages Function in
+ * functions/api/contact.ts), which emails the enquiry through Resend.
  * Features: client-side validation, accessible error messages, honeypot spam
- * field, loading / success / error states, and a demo mode that sends nothing
- * while the Formspree ID is still the placeholder.
+ * field, optional Cloudflare Turnstile (loaded only when the visitor starts
+ * using the form), loading / success / error states, and a demo mode that
+ * sends nothing while site.ts → contact.formEnabled is false.
  * The ?service= query string (e.g. /contact/?service=training) pre-selects
  * the service.
  */
@@ -12,8 +14,9 @@ import { contact, contactPage } from '../content/site';
 import { url } from '../lib/utils';
 
 const { form } = contactPage;
-const isConfigured = Boolean(contact.formspreeId) && contact.formspreeId !== 'YOUR_FORM_ID';
-const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : '#';
+const isConfigured = contact.formEnabled;
+const action = url('/api/contact');
+const turnstileKey = contact.turnstileSiteKey;
 ---
 
 <form
@@ -77,12 +80,11 @@ const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : 
       <p id="message-error" class="field-error" hidden>Please enter a short message (at least 10 characters).</p>
     </div>
 
-    <!-- Honeypot: hidden from people, tempting for bots. Formspree ignores submissions with it filled. -->
+    <!-- Honeypot: hidden from people, tempting for bots. Submissions with it filled are dropped. -->
     <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
       <label for="_gotcha">Leave this field empty</label>
       <input id="_gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
     </div>
-    <input type="hidden" name="_subject" value="New website enquiry" />
 
     <div class="space-y-4 sm:col-span-2">
       <div>
@@ -122,6 +124,19 @@ const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : 
       </div>
     </div>
   </div>
+
+  {
+    isConfigured && turnstileKey && (
+      <div
+        class="cf-turnstile mt-6"
+        data-sitekey={turnstileKey}
+        data-appearance="interaction-only"
+        data-size="flexible"
+        data-theme="light"
+        data-language="en-GB"
+      ></div>
+    )
+  }
 
   <div class="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
     <button type="submit" class="btn btn-primary sm:min-w-52" data-submit>
@@ -166,6 +181,35 @@ const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : 
     const submitLabel = form.querySelector<HTMLElement>('[data-submit-label]')!;
     const defaultLabel = submitLabel.textContent;
     const configured = form.dataset.configured === 'true';
+    const turnstileBox = form.querySelector<HTMLElement>('.cf-turnstile');
+    const w = window as typeof window & { turnstile?: { reset: () => void } };
+
+    // Load Cloudflare Turnstile only once the visitor starts using the form,
+    // so it never slows down the page.
+    let turnstileLoading = false;
+    const loadTurnstile = () => {
+      if (!turnstileBox || turnstileLoading) return;
+      turnstileLoading = true;
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+      s.async = true;
+      s.defer = true;
+      document.head.append(s);
+    };
+    form.addEventListener('focusin', loadTurnstile, { once: true });
+    form.addEventListener('pointerenter', loadTurnstile, { once: true });
+
+    /** Wait (up to ~10 s) for Turnstile to produce its token. */
+    const turnstileToken = async () => {
+      if (!turnstileBox) return true;
+      loadTurnstile();
+      for (let i = 0; i < 50; i++) {
+        const t = form.querySelector<HTMLInputElement>('[name="cf-turnstile-response"]')?.value;
+        if (t) return true;
+        await new Promise((r) => setTimeout(r, 200));
+      }
+      return false;
+    };
 
     // Pre-select the service from ?service=…
     const service = new URLSearchParams(window.location.search).get('service');
@@ -228,15 +272,18 @@ const action = isConfigured ? `https://formspree.io/f/${contact.formspreeId}` : 
           showStatus('status-success', true);
           return;
         }
+        if (!(await turnstileToken())) throw new Error('Spam check not completed');
         const res = await fetch(form.action, {
           method: 'POST',
           body: new FormData(form),
           headers: { Accept: 'application/json' },
         });
-        if (!res.ok) throw new Error(`Formspree responded ${res.status}`);
+        if (!res.ok) throw new Error(`Form endpoint responded ${res.status}`);
         form.reset();
+        w.turnstile?.reset();
         showStatus('status-success');
       } catch {
+        w.turnstile?.reset();
         showStatus('status-error');
       } finally {
         submit.disabled = false;
