@@ -72,8 +72,8 @@ export const contact = {
   formspreeId: 'YOUR_FORM_ID', // DEMO – CONFIRM WITH CLIENT
 };
 
-/** Credit shown in the footer. */
-export const credit = { label: 'Website by Habib Asfahani', url: '' };
+/** Optional credit in the footer. Leave label '' to hide it. */
+export const credit = { label: '', url: '' };
 
 /* ---------------------------------------------------------------------------
  * 2b. PHOTOS
