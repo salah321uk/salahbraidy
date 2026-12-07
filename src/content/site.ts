@@ -99,7 +99,7 @@ export const photos = {
   laboratory: {
     file: 'home-laboratory',
     ratio: 'portrait',
-    alt: 'Dr Breidi working in a toxicology laboratory',
+    alt: 'A modern toxicology laboratory',
     brief:
       'Dr Breidi in a real laboratory, in a white lab coat, next to an instrument such as a mass spectrometer. Bright, clean and natural. Not posed with coloured liquids.',
     where: 'Home page, “Why instruct Dr Breidi” section',
@@ -107,7 +107,7 @@ export const photos = {
   expertWitness: {
     file: 'service-expert-witness',
     ratio: 'landscape', // wide, 3:2
-    alt: 'Reviewing a toxicology expert report at a desk',
+    alt: 'Reading glasses and a pen beside a printed report',
     brief:
       'A desk with a printed report, a pen and reading glasses, seen from above or the side. Calm, tidy and well lit. Dr Breidi’s hands can be in the picture. No real case names visible.',
     where: 'Home service card and Expert Witness page top',
@@ -123,7 +123,7 @@ export const photos = {
   training: {
     file: 'service-training',
     ratio: 'landscape',
-    alt: 'Dr Breidi delivering a training session',
+    alt: 'A room set up for a professional training session',
     brief:
       'Dr Breidi presenting to a small group, or speaking to camera at a desk for a webinar. Professional room, slides blurred in the background.',
     where: 'Home service card and Training page top',
@@ -131,7 +131,7 @@ export const photos = {
   aboutWorking: {
     file: 'about-working',
     ratio: 'wide', // very wide, 21:9
-    alt: 'Dr Breidi at work',
+    alt: 'Laboratory equipment on a bench',
     brief:
       'A wide photo of Dr Breidi at work: reading documents at a desk, or walking through a laboratory. Relaxed and natural, not looking at the camera.',
     where: 'About page, between the biography and the career history',
