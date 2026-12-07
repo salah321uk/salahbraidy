@@ -107,7 +107,7 @@ export const photos = {
   expertWitness: {
     file: 'service-expert-witness',
     ratio: 'landscape', // wide, 3:2
-    alt: 'Reading glasses and a pen beside a printed report',
+    alt: 'Reading glasses and a black and gold pen resting on paperwork',
     brief:
       'A desk with a printed report, a pen and reading glasses, seen from above or the side. Calm, tidy and well lit. Dr Breidi’s hands can be in the picture. No real case names visible.',
     where: 'Home service card and Expert Witness page top',
