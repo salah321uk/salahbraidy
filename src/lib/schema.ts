@@ -11,6 +11,8 @@ import {
   credentials,
   education,
   glossary,
+  guideSources,
+  type Guide,
   memberships,
   person,
   profiles,
@@ -18,6 +20,7 @@ import {
   seo,
   services,
 } from '../content/site';
+import { guidePath } from './guides';
 import { photoUrl } from './photos';
 import { absoluteUrl } from './utils';
 
@@ -368,5 +371,23 @@ export function articleSchema(
       jobTitle: person.jobTitle,
     },
     publisher: { '@id': id.person },
+  };
+}
+
+// Reference material has no implied author byline or review date.
+export function guideSchema(guide: Guide, servicePath: string, site: Site) {
+  const page = absoluteUrl(guidePath(guide), site);
+  return {
+    ...webPageSchema({ type: 'WebPage', name: guide.question, description: guide.description, path: guidePath(guide) }, site),
+    '@id': page + '#webpage',
+    abstract: guide.answer,
+    about: { '@id': absoluteUrl(servicePath, site) + '#service' },
+    mentions: guide.terms.map((id) => ({ '@id': termId(id, site) })),
+    citation: guide.sources.map((key) => ({
+      '@type': 'CreativeWork',
+      name: guideSources[key].label,
+      url: absoluteUrl(guideSources[key].href, site),
+    })),
+    isPartOf: { '@type': 'CollectionPage', url: absoluteUrl('/guides/', site), isPartOf: { '@id': ids(site).website } },
   };
 }

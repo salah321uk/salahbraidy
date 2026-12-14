@@ -1,5 +1,6 @@
 ---
 /** LABORATORY & QUALITY CONSULTANCY – text from site.ts → consultancy. */
+import GuideLinks from '../components/GuideLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { serviceSchema } from '../lib/schema';
 import PageHeader from '../components/PageHeader.astro';
@@ -7,7 +8,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import Steps from '../components/Steps.astro';
 import CTA from '../components/CTA.astro';
-import { consultancy as page, seo } from '../content/site';
+import { guides, consultancy as page, seo } from '../content/site';
 
 const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
 ---
@@ -85,5 +86,6 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
     </div>
   </section>
 
+  <GuideLinks items={guides.filter((g) => g.group === 'quality').slice(0, 3)} />
   <CTA {...page.cta} />
 </BaseLayout>

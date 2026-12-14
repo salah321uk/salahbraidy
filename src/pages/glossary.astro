@@ -8,7 +8,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
 import CTA from '../components/CTA.astro';
-import { glossaryPage as page, seo } from '../content/site';
+import { guidePath } from '../lib/guides';
+import { guides, glossaryPage as page, seo } from '../content/site';
 import { glossaryByLetter } from '../lib/glossary';
 import { glossarySchema, webPageSchema } from '../lib/schema';
 import { url } from '../lib/utils';
@@ -88,6 +89,11 @@ const crumbs = [{ label: 'Glossary', href: '/glossary/' }];
                       {t.related.label} <Icon name="arrow-right" size={15} />
                     </a>
                   )}
+                  {guides.filter((g) => g.terms.includes(t.id)).slice(0, 2).map((g) => (
+                    <a href={url(guidePath(g))} class="link mt-3 flex w-fit items-center gap-1.5 text-[0.9375rem] font-semibold">
+                      {g.title} <Icon name="arrow-right" size={15} class="shrink-0" />
+                    </a>
+                  ))}
                 </dd>
               </div>
             ))}

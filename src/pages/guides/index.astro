@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import { glossary, guideLibrary as copy, guides } from '../../content/site';
+import { guidePath, topics } from '../../lib/guides';
+import { webPageSchema } from '../../lib/schema';
+import { url } from '../../lib/utils';
+
+const path = '/guides/';
+const crumbs = [{ label: copy.label, href: path }];
+const items = guides.map((g) => ({ name: g.question, path: guidePath(g) }));
+---
+
+<BaseLayout title={copy.title} description={copy.description} crumbs={crumbs}
+  jsonLd={[webPageSchema({ type: 'CollectionPage', name: copy.title, description: copy.description, path, items }, Astro.site)]}>
+  <header class="border-b border-line bg-linear-to-r from-mist-200 to-accent-100/60">
+    <div class="container-site pt-8 pb-12">
+      <Breadcrumbs crumbs={crumbs} />
+      <h1 class="mt-7 text-4xl sm:text-5xl lg:text-6xl">{copy.title}</h1>
+      <p class="lead mt-4">{copy.intro}</p>
+      <div id="guide-filter" class="mt-7 hidden max-w-2xl [.js_&]:block">
+        <label for="guide-search" class="field-label">{copy.search}</label>
+        <input type="search" class="field placeholder:text-slate-light" placeholder={copy.placeholder} id="guide-search" />
+      </div>
+    </div>
+  </header>
+  <div class="container-site grid gap-10 py-12 md:grid-cols-[15rem_1fr] md:gap-14 md:py-16">
+    <nav id="guide-topics" aria-label={copy.browse} class="self-start md:sticky md:top-28">
+      <h2 class="eyebrow">{copy.browse}</h2>
+      <ul class="mt-4 divide-y divide-line border-y border-line">
+        {topics.map((topic) => (
+          <li>
+            <a href={url('#' + topic.id)} data-topic={topic.id}
+              class="flex items-center justify-between gap-4 py-3 text-[0.9375rem] font-medium text-navy-800 hover:text-accent-ink hover:underline">
+              {topic.name}
+              <span class="text-sm text-slate">{topic.items.length}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="min-w-0">
+      <div class="mb-6 flex items-center justify-between gap-4 text-sm" id="results" hidden>
+        <p role="status">{copy.count} <span id="result-count"></span></p>
+        <button type="button" class="link cursor-pointer py-2">{copy.clear}</button>
+      </div>
+      <p id="empty" hidden>{copy.empty}</p>
+      <div class="space-y-12">
+        {topics.map((topic) => (
+          <section id={topic.id} data-group aria-labelledby={topic.id + '-title'}>
+            <div class="mb-5 flex items-center gap-3">
+              <Icon name={topic.icon} size={27} class="shrink-0 text-accent-ink" />
+              <h2 id={topic.id + '-title'} class="text-2xl sm:text-3xl">{topic.name}</h2>
+            </div>
+            <ul class="card divide-y divide-line">
+              {topic.items.map((g) => (
+                <li data-guide={[
+                  g.title, topic.name,
+                  ...glossary.filter((t) => g.terms.includes(t.id)).flatMap((t) => [t.term, t.expansion]),
+                ].join(' ')}>
+                  <a href={url(guidePath(g))} class="group flex items-start justify-between gap-4 p-5 hover:bg-accent-100/30 sm:p-6">
+                    <div>
+                      <h3 class="text-xl group-hover:text-accent-ink sm:text-[1.4rem]">{g.question}</h3>
+                      <p class="mt-2 text-[0.9375rem] leading-relaxed text-slate">{g.description}</p>
+                    </div>
+                    <Icon name="arrow-right" size={19} class="mt-1 shrink-0 text-accent-ink" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  const search = document.querySelector<HTMLInputElement>('#guide-search')!;
+  const results = document.querySelector<HTMLElement>('#results')!;
+  const normalise = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-group]')].map((section) => ({
+    section,
+    shortcut: document.querySelector<HTMLAnchorElement>(`[data-topic="${section.id}"]`)!,
+    rows: [...section.querySelectorAll<HTMLElement>('[data-guide]')].map((row) => ({
+      row, text: normalise(row.dataset.guide + ' ' + row.textContent),
+    })),
+  }));
+  const shortcuts = document.querySelector<HTMLElement>('#guide-topics')!;
+  function filterGuides() {
+    const words = normalise(search.value).split(' ');
+    let total = 0;
+    for (const { section, shortcut, rows } of groups) {
+      let count = 0;
+      for (const { row, text } of rows) {
+        row.hidden = !words.every((word) => text.includes(word));
+        if (!row.hidden) count++;
+      }
+      section.hidden = count === 0;
+      shortcut.closest('li')!.hidden = count === 0;
+      shortcut.querySelector('span')!.textContent = String(count);
+      total += count;
+    }
+    results.hidden = !search.value;
+    shortcuts.classList.toggle('max-md:hidden', !!search.value);
+    shortcuts.classList.toggle('invisible', total === 0);
+    document.querySelector('#result-count')!.textContent = String(total);
+    document.querySelector<HTMLElement>('#empty')!.hidden = total !== 0;
+  }
+  search.addEventListener('input', filterGuides);
+  results.querySelector('button')!.addEventListener('click', () => {
+    search.value = '';
+    filterGuides();
+    search.focus();
+  });
+  window.addEventListener('pageshow', filterGuides);
+</script>

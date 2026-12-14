@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { guideLibrary as copy, type Guide } from '../content/site';
+import { guidePath } from '../lib/guides';
+import { url } from '../lib/utils';
+
+interface Props {
+  items: Guide[];
+  title?: string;
+}
+const { items, title = copy.related } = Astro.props;
+---
+
+<section class="section border-t border-line bg-paper" aria-labelledby="guides-title">
+  <div class="container-site">
+    <div class="reveal flex flex-wrap items-center justify-between gap-5">
+      <h2 class="text-3xl sm:text-4xl" id="guides-title">{title}</h2>
+      <a href={url('/guides/')} class="link inline-flex items-center gap-2 font-semibold">
+        {copy.all} <Icon name="arrow-right" size={18} />
+      </a>
+    </div>
+    <ul class="mt-8 grid gap-5 md:grid-cols-3">
+      {items.map((g) => (
+        <li class="reveal">
+          <a class="flex h-full flex-col items-start gap-4 border-t border-accent pt-5 text-navy-900 hover:text-accent-ink hover:underline" href={url(guidePath(g))}>
+            <span class="font-serif text-[1.375rem] leading-snug">{g.question}</span>
+            <Icon name="arrow-right" size={20} class="mt-auto text-accent-ink" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

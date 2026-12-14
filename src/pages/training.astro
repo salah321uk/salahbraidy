@@ -1,5 +1,6 @@
 ---
 /** TRAINING & CPD – text from site.ts → training. */
+import GuideLinks from '../components/GuideLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { serviceSchema } from '../lib/schema';
 import PageHeader from '../components/PageHeader.astro';
@@ -7,7 +8,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Icon from '../components/Icon.astro';
 import DemoTag from '../components/DemoTag.astro';
 import CTA from '../components/CTA.astro';
-import { seo, training as page } from '../content/site';
+import { guides, seo, training as page } from '../content/site';
 import { url } from '../lib/utils';
 
 const crumbs = [{ label: 'Training & CPD', href: '/training/' }];
@@ -130,5 +131,6 @@ const crumbs = [{ label: 'Training & CPD', href: '/training/' }];
     </div>
   </section>
 
+  <GuideLinks items={guides.filter((g) => g.group === 'learning' || g.trainingResource)} />
   <CTA {...page.cta} />
 </BaseLayout>

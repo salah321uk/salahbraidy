@@ -4,13 +4,14 @@
  * e.g. /expert-witness/family-law-hair-strand-testing/
  * Each has Service and FAQPage structured data and links to the others.
  */
+import GuideLinks from '../../components/GuideLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import FAQ from '../../components/FAQ.astro';
 import CTA from '../../components/CTA.astro';
 import Icon from '../../components/Icon.astro';
-import { caseAreaPages, contact, expertWitness, type CaseAreaPage } from '../../content/site';
+import { guides, caseAreaPages, contact, expertWitness, type CaseAreaPage } from '../../content/site';
 import { faqSchema, serviceSchema } from '../../lib/schema';
 import { url } from '../../lib/utils';
 
@@ -24,6 +25,10 @@ const crumbs = [
   { label: 'Expert Witness', href: '/expert-witness/' },
   { label: area.label, href: path },
 ];
+const reading = [
+  ...guides.filter((g) => g.caseArea === area.slug),
+  ...guides.filter((g) => g.group === 'reports'),
+].slice(0, 3);
 const others = caseAreaPages.filter((a) => a.slug !== area.slug);
 const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' };
 ---
@@ -156,5 +161,6 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
     </div>
   </section>
 
+  <GuideLinks items={reading} />
   <CTA {...expertWitness.cta} secondary={{ label: 'All expert witness services', href: '/expert-witness/' }} />
 </BaseLayout>

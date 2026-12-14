@@ -1,6 +1,7 @@
 ---
 /** HOME PAGE – all text comes from site.ts (home, services, credentials, testimonials, finalCta). */
 import { getCollection } from 'astro:content';
+import GuideLinks from '../components/GuideLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Icon from '../components/Icon.astro';
@@ -11,7 +12,7 @@ import BadgeGrid from '../components/BadgeGrid.astro';
 import Testimonial from '../components/Testimonial.astro';
 import InsightCard from '../components/InsightCard.astro';
 import CTA from '../components/CTA.astro';
-import { caseAreaPages, credentials, finalCta, home, seo, services, SHOW_DEMO_LABELS, testimonials, type PhotoName } from '../content/site';
+import { guides, guideLibrary, caseAreaPages, credentials, finalCta, home, seo, services, SHOW_DEMO_LABELS, testimonials, type PhotoName } from '../content/site';
 import { personSchema, professionalServiceSchema, websiteSchema } from '../lib/schema';
 import { showPhoto } from '../lib/photos';
 import { readingTime, url } from '../lib/utils';
@@ -156,6 +157,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
     </div>
   </section>
 
+  <GuideLinks title={guideLibrary.title} items={guides.filter((g) => guideLibrary.featured.includes(g.slug))} />
   <CTA {...finalCta} />
 </BaseLayout>
 

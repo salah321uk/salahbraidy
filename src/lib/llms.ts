@@ -17,6 +17,8 @@ import {
   expertWitness,
   faqs,
   glossary,
+  guideLibrary,
+  guideSources,
   memberships,
   nav,
   person,
@@ -28,6 +30,7 @@ import {
   training,
   writing,
 } from '../content/site';
+import { guidePath, topics } from './guides';
 import { absoluteUrl } from './utils';
 
 const confirmed = <T extends object>(items: readonly T[]) => items.filter((i) => !('demo' in i && i.demo));
@@ -62,9 +65,28 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
     ...caseAreaPages.map((a) => `- [${a.title}](${abs(`/expert-witness/${a.slug}/`)}): ${a.seoDescription}`),
   ];
 
+  lines.push('', `## [${guideLibrary.title}](${abs('/guides/')})`, guideLibrary.note);
+  for (const topic of topics) {
+    lines.push('', '### ' + topic.name);
+    for (const guide of topic.items) {
+      const link = `[${guide.question}](${abs(guidePath(guide))})`;
+      if (!full) {
+        lines.push('- ' + link);
+        continue;
+      }
+      lines.push(
+        '', '#### ' + link, guide.answer, '', guide.heading, guide.detail,
+        '', guide.checklist, ...guide.points.map((point) => '- ' + point),
+        '', guideLibrary.example, guide.example, '', guideLibrary.sources,
+        ...guide.sources.map((key) => `- [${guideSources[key].label}](${abs(guideSources[key].href)})`),
+      );
+    }
+  }
+
   if (full) {
     lines.push(
       '',
+      '## Services in detail',
       `### ${expertWitness.hero.title}`,
       expertWitness.hero.text,
       '',

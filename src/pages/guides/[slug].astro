@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import GuideLinks from '../../components/GuideLinks.astro';
+import { guideLibrary as copy, guideSources, guides, person, type Guide } from '../../content/site';
+import { guideContext, guidePath } from '../../lib/guides';
+import { guideSchema } from '../../lib/schema';
+import { url } from '../../lib/utils';
+
+export function getStaticPaths() {
+  return guides.map((guide) => ({ params: { slug: guide.slug }, props: { guide } }));
+}
+interface Props { guide: Guide }
+const { guide: g } = Astro.props;
+const { group, service, area, terms, enquiry, related } = guideContext(g);
+const crumbs = [
+  { label: copy.label, href: '/guides/' },
+  { label: g.title, href: guidePath(g) },
+];
+---
+
+<BaseLayout title={g.title} description={g.description} crumbs={crumbs}
+  jsonLd={[guideSchema(g, service.href, Astro.site)]}>
+  <header class="border-b border-line bg-linear-to-r from-mist-200 to-accent-100/60">
+    <div class="container-site pt-8 pb-10 md:pb-14">
+      <Breadcrumbs crumbs={crumbs} />
+      <a class="eyebrow mt-9 w-fit hover:underline" href={url('/guides/#' + g.group)}>{group.name}</a>
+      <h1 class="mt-4 max-w-[25ch] text-4xl sm:text-5xl lg:text-[3.5rem]">{g.question}</h1>
+      <p class="lead mt-6 max-w-[72ch] text-navy-800">{g.answer}</p>
+    </div>
+  </header>
+  <div class="container-site grid gap-12 py-12 md:py-16 lg:grid-cols-[minmax(0,1.9fr)_minmax(18rem,1fr)] lg:gap-20">
+    <div class="min-w-0">
+      <section>
+        <h2 class="text-3xl">{g.heading}</h2>
+        <p class="mt-4 leading-relaxed">{g.detail}</p>
+      </section>
+      <section class="reveal mt-10">
+        <h2 class="text-3xl">{g.checklist}</h2>
+        <ul class="mt-5 divide-y divide-line border-y border-line">
+          {g.points.map((point) => (
+            <li class="flex gap-4 py-4">
+              <Icon name="check" size={20} class="mt-1 shrink-0 text-accent-ink" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class="reveal my-10 border-l-2 border-accent bg-paper p-6 sm:p-8">
+        <h2 class="mb-3 text-2xl">{copy.example}</h2>
+        <p>{g.example}</p>
+      </section>
+      <section>
+        <h2 class="text-2xl">{copy.sources}</h2>
+        <ul class="mt-4 space-y-3">
+          {g.sources.map((key) => (
+            <li>
+              <a class="link inline-flex items-center gap-2 text-base" href={url(guideSources[key].href)}>
+                {guideSources[key].label}
+                <Icon name={guideSources[key].href.startsWith('http') ? 'arrow-up-right' : 'arrow-right'} size={16} class="shrink-0" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="mt-7 text-sm text-slate">{copy.note}</p>
+      </section>
+    </div>
+    <aside class="space-y-7">
+      <div class="on-dark rounded-[var(--radius-card)] bg-navy-900 p-7 text-white">
+        <h2 class="text-2xl text-white">{person.name}</h2>
+        <p class="mt-1 text-sm tracking-wide text-accent-light">{person.postNominals}</p>
+        <p class="mt-5 text-base text-white/85">{copy.location}</p>
+        <a class="mt-4 block text-sm underline underline-offset-4" href={url('/about/')}>{copy.profile}</a>
+        <a class="btn btn-accent mt-6 w-full" href={url(enquiry.href)}>
+          {enquiry.label} <Icon name="arrow-right" size={18} />
+        </a>
+      </div>
+      <div class="card p-7">
+        <h2 class="text-2xl">{copy.terms}</h2>
+        <ul class="mt-4 space-y-3 text-base">
+          {terms.map((t) => (
+            <li><a class="link" href={url('/glossary/#' + t.id)}>{t.term}{t.expansion && ` (${t.expansion})`}</a></li>
+          ))}
+        </ul>
+        <div class="mt-6 space-y-3 border-t border-line pt-5 text-base font-semibold">
+          {area && <a class="link block" href={url('/expert-witness/' + area.slug + '/')}>{area.label}</a>}
+          <a class="link block" href={url(service.href)}>{service.title}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <GuideLinks items={related} />
+</BaseLayout>
