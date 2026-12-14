@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+import { bath, caseAreaPages, contact, person, publications, services } from '../content/site';
+import { bathSchema } from '../lib/schema';
+import { url } from '../lib/utils';
+
+const crumbs = [{ label: bath.link, href: bath.path }];
+---
+
+<BaseLayout title={bath.title} description={bath.description} crumbs={crumbs} jsonLd={[bathSchema(Astro.site)]}>
+  <PageHeader crumbs={crumbs} title={bath.title} eyebrow={person.name} text={bath.intro} photo="bath">
+    <div class="mt-7 flex flex-wrap items-center gap-5">
+      <a class="btn btn-primary" href={url('/contact/')}>
+        {bath.enquiry} <Icon name="arrow-right" size={18} />
+      </a>
+      {contact.phone && (
+        <a class="link inline-flex items-center gap-2 text-base font-semibold" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
+          <Icon name="phone" size={18} /> {contact.phone}
+        </a>
+      )}
+    </div>
+  </PageHeader>
+
+  <div class="container-site grid gap-12 py-14 lg:grid-cols-[minmax(0,2fr)_minmax(19rem,1fr)] lg:gap-16 lg:py-20">
+    <div class="min-w-0 space-y-14">
+      <section id="enquiries">
+        <h2 class="text-3xl sm:text-4xl">{bath.instructions}</h2>
+        <div class="mt-7 divide-y divide-line border-y border-line">
+          {services.map((service) => (
+            <div class="flex gap-4 py-6 sm:gap-6">
+              <Icon name={service.icon} size={26} class="mt-1 shrink-0 text-accent-ink" />
+              <div>
+                <h3 class="text-2xl">
+                  <a class="link inline-flex items-center gap-2" href={url(service.href)}>
+                    {service.title} <Icon name="arrow-right" size={17} class="shrink-0" />
+                  </a>
+                </h3>
+                <p class="mt-3 text-slate">{bath.briefs[service.id]}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section id="hearings" class="reveal">
+        <h2 class="text-3xl sm:text-4xl">{bath.hearing.heading}</h2>
+        <p class="mt-5">{bath.hearing.text}</p>
+        <ul class="my-6 space-y-4">
+          {bath.hearing.points.map((point) => (
+            <li class="flex gap-4">
+              <Icon name="check" size={19} class="mt-1 shrink-0 text-accent-ink" />
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+        <a class="link inline-flex items-center gap-2 text-base font-semibold" href={bath.hearing.source.href}>
+          {bath.hearing.source.label} <Icon name="arrow-up-right" size={17} />
+        </a>
+      </section>
+      <section id="questions">
+        <h2 class="text-3xl sm:text-4xl">{bath.questions}</h2>
+        <dl class="mt-7 divide-y divide-line border-t border-line">
+          {bath.faqs.map((item) => (
+            <div id={item.id} class="py-6">
+              <dt class="font-serif text-[1.375rem] leading-snug font-medium text-navy-900">{item.q}</dt>
+              <dd class="mt-2 text-slate">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
+    <aside class="min-w-0 space-y-6">
+      <section class="on-dark rounded-[var(--radius-card)] bg-navy-900 p-6 text-white sm:p-8">
+        <h2 class="text-2xl text-white">{bath.contactTitle}</h2>
+        <p class="mt-2 text-sm text-accent-light">{person.postNominals}</p>
+        {!contact.emailIsDemo && (
+          <a class="mt-5 block text-base wrap-anywhere underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a>
+        )}
+        {!contact.responseTimeIsDemo && <p class="mt-2 text-sm">{contact.responseTime}</p>}
+        <p class="mt-5 border-t border-white/20 pt-5 text-sm text-white/85">{bath.privacy}</p>
+      </section>
+      <section class="card p-6 sm:p-8">
+        <h2 class="text-2xl">{bath.caseTitle}</h2>
+        <ul class="mt-5 space-y-4 text-base">
+          {caseAreaPages.map((area) => (
+            <li><a class="link" href={url(`/expert-witness/${area.slug}/`)}>{area.label}</a></li>
+          ))}
+        </ul>
+      </section>
+      <section class="card p-6 sm:p-8" id="research">
+        <h2 class="text-2xl">{bath.research}</h2>
+        <ul class="my-5 space-y-4 text-base">
+          {publications.map((p) => p.doi && p.url && bath.topics[p.doi] && (
+            <li>
+              <a class="link" href={p.url}>{bath.topics[p.doi]}</a>
+              <p class="mt-1 text-sm text-slate">{p.venue}, {p.year}</p>
+            </li>
+          ))}
+        </ul>
+        <a class="link block border-t border-line pt-5 text-base font-semibold" href={url('/about/#research-title')}>{bath.profile}</a>
+      </section>
+    </aside>
+  </div>
+</BaseLayout>

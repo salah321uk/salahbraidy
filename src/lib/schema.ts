@@ -2,10 +2,11 @@
  * JSON-LD structured data builders. All data comes from site.ts.
  *
  * Entities are linked by `@id`, so Google and AI search tools see one
- * connected graph: WebSite → Person (the expert) → ProfessionalService →
+ * connected graph: WebSite → Person (the expert) → Service →
  * Services, Articles, FAQs and pages.
  */
 import {
+  bath,
   career,
   contact,
   credentials,
@@ -44,10 +45,52 @@ const sameAs = () => [...new Set([contact.linkedin, ...profiles.map((p) => p.url
 
 const ukAddress = {
   '@type': 'PostalAddress',
-  addressLocality: 'Bath',
-  addressRegion: 'Somerset',
-  addressCountry: 'GB',
+  addressLocality: bath.city,
+  addressRegion: bath.region,
+  addressCountry: bath.country,
 };
+
+function bathCity(site: Site) {
+  return {
+    '@type': 'City',
+    '@id': absoluteUrl(bath.path, site) + '#city',
+    name: bath.city,
+    address: ukAddress,
+    geo: { '@type': 'GeoCoordinates', ...bath.centre },
+  };
+}
+
+function coverage(site: Site) {
+  return [
+    bathCity(site),
+    { '@type': 'AdministrativeArea', name: bath.region },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Place', name: 'International' },
+  ];
+}
+
+function provider(site: Site) {
+  return {
+    '@type': 'Person',
+    '@id': ids(site).person,
+    name: person.name,
+    url: absoluteUrl('/about/', site),
+    jobTitle: person.jobTitle,
+    workLocation: bathCity(site),
+  };
+}
+
+function enquiryPoint(site: Site) {
+  return {
+    '@type': 'ContactPoint',
+    '@id': absoluteUrl('/contact/', site) + '#enquiries',
+    contactType: 'Expert witness instructions and enquiries',
+    ...(contact.emailIsDemo ? {} : { email: contact.email }),
+    ...(contact.phone ? { telephone: contact.phone.replace(/\s/g, '') } : {}),
+    availableLanguage: 'English',
+    url: absoluteUrl('/contact/', site),
+  };
+}
 
 export function websiteSchema(site: Site) {
   const id = ids(site);
@@ -88,7 +131,8 @@ export function personSchema(site: Site) {
     // All filled-in profile links (LinkedIn, ORCID, Google Scholar, …)
     sameAs: sameAs(),
     address: ukAddress,
-    workLocation: { '@type': 'Place', name: person.location, address: ukAddress },
+    workLocation: bathCity(site),
+    contactPoint: enquiryPoint(site),
     hasOccupation: {
       '@type': 'Occupation',
       name: 'Forensic Toxicologist',
@@ -155,48 +199,24 @@ export function professionalServiceSchema(site: Site) {
   const id = ids(site);
   return {
     '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
+    '@type': 'Service',
     '@id': id.service,
     name: `${person.name}, Forensic Toxicology`,
     description: person.promise,
     url: absoluteUrl('/', site),
     image: personImage(site),
-    logo: absoluteUrl('images/logo.svg', site),
-    ...(contact.emailIsDemo ? {} : { email: contact.email }),
-    ...(contact.phone ? { telephone: contact.phone } : {}),
-    // Bath city centre (service-area business: no street address is published)
-    geo: { '@type': 'GeoCoordinates', latitude: 51.3811, longitude: -2.359 },
-    ...(contact.emailIsDemo
-      ? {}
-      : {
-          contactPoint: {
-            '@type': 'ContactPoint',
-            contactType: 'Expert witness instructions and enquiries',
-            email: contact.email,
-            ...(contact.phone ? { telephone: contact.phone.replace(/\s/g, '') } : {}),
-            areaServed: 'GB',
-            availableLanguage: 'English',
-            url: absoluteUrl('/contact/', site),
-          },
-        }),
-    founder: { '@id': id.person },
-    employee: { '@id': id.person },
-    sameAs: sameAs(),
-    areaServed: [
-      { '@type': 'City', name: 'Bath' },
-      { '@type': 'AdministrativeArea', name: 'Somerset' },
-      { '@type': 'Country', name: 'United Kingdom' },
-      { '@type': 'Place', name: 'International' },
-    ],
-    address: ukAddress,
-    knowsAbout: seo.knowsAbout,
-    knowsLanguage: 'en-GB',
+    provider: provider(site),
+    areaServed: coverage(site),
+    subjectOf: { '@type': 'WebPage', url: absoluteUrl(bath.path, site), name: bath.title },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Services',
       itemListElement: services.map((s) => ({
         '@type': 'Offer',
-        itemOffered: { '@id': `${absoluteUrl(s.href, site)}#service` },
+        itemOffered: {
+          '@type': 'Service', '@id': `${absoluteUrl(s.href, site)}#service`,
+          name: s.title, description: s.text, url: absoluteUrl(s.href, site),
+        },
       })),
     },
   };
@@ -207,7 +227,6 @@ export function serviceSchema(
   s: { name: string; description: string; path: string; serviceType: string; audience?: string[]; offers?: string[] },
   site: Site,
 ) {
-  const id = ids(site);
   const pageUrl = absoluteUrl(s.path, site);
   return {
     '@context': 'https://schema.org',
@@ -217,12 +236,8 @@ export function serviceSchema(
     serviceType: s.serviceType,
     description: s.description,
     url: pageUrl,
-    provider: { '@type': 'Person', '@id': id.person, name: person.name, url: absoluteUrl('/about/', site) },
-    brand: { '@id': id.service },
-    areaServed: [
-      { '@type': 'Country', name: 'United Kingdom' },
-      { '@type': 'Place', name: 'International' },
-    ],
+    provider: provider(site),
+    areaServed: coverage(site),
     ...(s.audience?.length
       ? { audience: s.audience.map((a) => ({ '@type': 'Audience', audienceType: a })) }
       : {}),
@@ -241,6 +256,34 @@ export function serviceSchema(
   };
 }
 
+export function bathSchema(site: Site) {
+  const page = absoluteUrl(bath.path, site);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': page + '#webpage',
+    name: bath.title,
+    description: bath.description,
+    abstract: bath.intro,
+    url: page,
+    inLanguage: 'en-GB',
+    isPartOf: { '@id': ids(site).website },
+    spatialCoverage: bathCity(site),
+    about: { ...provider(site), sameAs: sameAs(), contactPoint: enquiryPoint(site) },
+    mainEntity: professionalServiceSchema(site),
+    citation: [
+      { '@type': 'WebPage', name: bath.hearing.source.label, url: bath.hearing.source.href },
+      ...publications.filter((p) => p.doi && p.url && bath.topics[p.doi]).map((p) => ({
+        '@type': 'ScholarlyArticle', name: p.title, url: p.url, datePublished: p.year,
+      })),
+    ],
+    hasPart: bath.faqs.map((item) => ({
+      '@type': 'Question', '@id': page + '#' + item.id, name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+}
+
 /** Generic page types: ContactPage, CollectionPage and others. */
 export function webPageSchema(
   p: { type: 'WebPage' | 'ContactPage' | 'CollectionPage'; name: string; description: string; path: string; items?: { name: string; path: string }[] },
@@ -255,7 +298,7 @@ export function webPageSchema(
     url: absoluteUrl(p.path, site),
     inLanguage: 'en-GB',
     isPartOf: { '@id': id.website },
-    about: { '@id': id.person },
+    about: p.type === 'ContactPage' ? { ...provider(site), contactPoint: enquiryPoint(site) } : { '@id': id.person },
     ...(p.items?.length
       ? {
           mainEntity: {
@@ -386,7 +429,11 @@ export function guideSchema(guide: Guide, servicePath: string, site: Site) {
     ...webPageSchema({ type: 'WebPage', name: guide.question, description: guide.description, path: guidePath(guide) }, site),
     '@id': page + '#webpage',
     abstract: guide.answer,
-    about: { '@id': absoluteUrl(servicePath, site) + '#service' },
+    about: {
+      '@type': 'Service', '@id': absoluteUrl(servicePath, site) + '#service',
+      name: services.find((s) => s.href === servicePath)?.title,
+      url: absoluteUrl(servicePath, site), provider: provider(site),
+    },
     mentions: guide.terms.map((id) => ({ '@id': termId(id, site) })),
     citation: guide.sources.map((key) => ({
       '@type': 'CreativeWork',

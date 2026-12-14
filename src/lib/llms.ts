@@ -8,6 +8,7 @@
 import { getCollection } from 'astro:content';
 import {
   about,
+  bath,
   career,
   caseAreaPages,
   consultancy,
@@ -48,7 +49,27 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
     '',
     `> ${person.jobTitle}. ${person.promise} Based in ${person.location}. ${person.coverage}.`,
     '',
-    about.bio.join('\n\n'),
+    `## [${bath.title}](${abs(bath.path)})`,
+    bath.intro,
+    `- [${bath.contactTitle}](${abs('/contact/')})`,
+    ...(contact.responseTimeIsDemo ? [] : [`- ${contact.responseTime}`]),
+    `- [${bath.hearing.heading}](${abs(bath.path + '#hearings')})`,
+    `- [${bath.profile}](${abs('/about/#research-title')})`,
+    ...bath.faqs.map((item) => `- [${item.q}](${abs(bath.path + '#' + item.id)}) ${item.a}`),
+    ...(full ? [
+      '',
+      `### ${bath.instructions}`,
+      bath.privacy,
+      ...services.map((s) => `- [${s.title}](${abs(s.href)}): ${bath.briefs[s.id]}`),
+      '',
+      `### ${bath.hearing.heading}`,
+      bath.hearing.text,
+      ...bath.hearing.points.map((point) => `- ${point}`),
+      `[${bath.hearing.source.label}](${bath.hearing.source.href})`,
+      '',
+      `## [${about.hero.title}](${abs('/about/')})`,
+      about.bio.join('\n\n'),
+    ] : []),
     '',
     '## Key facts',
     `- Name: ${person.name} (${person.fullName})`,
@@ -72,7 +93,7 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
     for (const guide of topic.items) {
       const link = `[${guide.question}](${abs(guidePath(guide))})`;
       if (!full) {
-        lines.push('- ' + link);
+        lines.push(`- ${link} ${guide.answer}`);
         continue;
       }
       lines.push(

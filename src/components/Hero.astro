@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
 import Monogram from './Monogram.astro';
-import { home, person } from '../content/site';
+import { bath, home, person } from '../content/site';
 import { getPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
@@ -41,7 +41,7 @@ const outlined = portrait?.width === 722 && portrait.height === 722;
       </div>
       <p class="mt-6 flex items-start gap-2 text-sm text-slate">
         <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-accent-ink" />
-        {hero.note}
+        <a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent-ink" href={url(bath.path)}>{hero.note}</a>
       </p>
     </div>
     <div class:list={['portrait', { outlined }]}>

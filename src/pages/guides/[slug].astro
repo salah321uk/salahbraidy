@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import Icon from '../../components/Icon.astro';
 import GuideLinks from '../../components/GuideLinks.astro';
-import { guideLibrary as copy, guideSources, guides, person, type Guide } from '../../content/site';
+import { bath, guideLibrary as copy, guideSources, guides, person, type Guide } from '../../content/site';
 import { guideContext, guidePath } from '../../lib/guides';
 import { guideSchema } from '../../lib/schema';
 import { url } from '../../lib/utils';
@@ -71,6 +71,7 @@ const crumbs = [
         <h2 class="text-2xl text-white">{person.name}</h2>
         <p class="mt-1 text-sm tracking-wide text-accent-light">{person.postNominals}</p>
         <p class="mt-5 text-base text-white/85">{copy.location}</p>
+        <a class="mt-4 block text-sm underline underline-offset-4" href={url(bath.path)}>{bath.link}</a>
         <a class="mt-4 block text-sm underline underline-offset-4" href={url('/about/')}>{copy.profile}</a>
         <a class="btn btn-accent mt-6 w-full" href={url(enquiry.href)}>
           {enquiry.label} <Icon name="arrow-right" size={18} />

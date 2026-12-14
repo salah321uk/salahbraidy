@@ -9,7 +9,8 @@ import LinkedInIcon from '../components/LinkedInIcon.astro';
 import DemoTag from '../components/DemoTag.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import { showPhoto } from '../lib/photos';
-import { contact, contactPage as page, seo } from '../content/site';
+import { bath, contact, contactPage as page, seo } from '../content/site';
+import { url } from '../lib/utils';
 
 const crumbs = [{ label: 'Contact', href: '/contact/' }];
 ---
@@ -90,6 +91,7 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
               <div>
                 <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Location</p>
                 <p class="text-white">{contact.location}</p>
+                <a class="text-accent-light underline underline-offset-4" href={url(bath.path)}>{bath.link}</a>
               </div>
             </li>
             <li class="flex gap-3.5">

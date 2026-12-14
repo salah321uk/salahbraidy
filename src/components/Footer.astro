@@ -7,7 +7,7 @@ import Monogram from './Monogram.astro';
 import Icon from './Icon.astro';
 import LinkedInIcon from './LinkedInIcon.astro';
 import DemoTag from './DemoTag.astro';
-import { caseAreaPages, contact, credit, footer, nav, person } from '../content/site';
+import { bath, caseAreaPages, contact, credit, footer, nav, person } from '../content/site';
 import { url } from '../lib/utils';
 
 const year = new Date().getFullYear();
@@ -89,7 +89,7 @@ const year = new Date().getFullYear();
         }
         <li class="flex items-start gap-3">
           <Icon name="map-pin" size={18} class="mt-1 shrink-0 text-accent-light" />
-          <span>{contact.location}</span>
+          <a class="hover:text-white hover:underline" href={url(bath.path)}>{contact.location}</a>
         </li>
         <li class="flex items-start gap-3">
           <LinkedInIcon size={18} class="mt-1 shrink-0 text-accent-light" />

@@ -11,6 +11,7 @@ import DemoTag from '../components/DemoTag.astro';
 import CTA from '../components/CTA.astro';
 import {
   about as page,
+  bath,
   career,
   credentials,
   education,
@@ -41,6 +42,7 @@ const showResearch = publications.length > 0 || Boolean(research.summary);
 >
   <PageHeader crumbs={crumbs} eyebrow={page.hero.eyebrow} title={page.hero.title} text={page.hero.text}>
     <p class="reveal mt-3 text-sm font-semibold tracking-[0.12em] text-accent-ink">{person.postNominals}</p>
+    <a class="link mt-4 inline-block text-base" href={url(bath.path)}>{bath.link}</a>
   </PageHeader>
 
   <!-- Biography -->

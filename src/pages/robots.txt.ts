@@ -8,6 +8,7 @@
  * (site.ts → seo.allowIndexing).
  */
 import type { APIRoute } from 'astro';
+import { absoluteUrl } from '../lib/utils';
 
 const AI_AGENTS = [
   'Googlebot',
@@ -28,8 +29,7 @@ const AI_AGENTS = [
 ];
 
 export const GET: APIRoute = ({ site }) => {
-  const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
-  const abs = (p: string) => new URL(`${base}${p}`, site).toString();
+  const abs = (p: string) => absoluteUrl(p, site);
   const body = [
     '# Search engines and AI assistants are welcome to read and cite this site.',
     `# Summary for AI tools: ${abs('/llms.txt')}`,

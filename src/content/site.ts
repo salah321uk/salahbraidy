@@ -78,6 +78,71 @@ export const contact = {
   turnstileSiteKey: '',
 };
 
+/** Local information for /bath/, the shared location markup and text summaries.
+ * The coordinates identify Bath city centre only, never an office or clinic.
+ */
+export const bath = {
+  path: '/bath/',
+  link: 'Services in Bath',
+  city: 'Bath',
+  region: 'Somerset',
+  country: 'GB',
+  centre: { latitude: 51.3811, longitude: -2.359 },
+  title: 'Forensic toxicology services in Bath',
+  description: 'Contact Dr Salah Breidi in Bath, Somerset, for independent toxicology reports, expert witness evidence, laboratory consultancy and training for legal teams.',
+  intro: 'Dr Salah Breidi is a forensic toxicologist and expert witness based in Bath, Somerset. He interprets drug and alcohol results for courts, advises testing laboratories and trains legal teams. He accepts instructions across the UK and internationally.',
+  enquiry: 'Discuss an instruction',
+  contactTitle: 'Contact Dr Breidi',
+  privacy: 'Please leave names, case papers and confidential information out of your first enquiry.',
+  instructions: 'What to include in a first enquiry',
+  briefs: {
+    expertWitness: 'Give the type of proceedings, the sample tested and the question in dispute. For a second opinion, identify the conclusion you want reviewed. Include the report deadline and any separate hearing date.',
+    consultancy: 'Describe the laboratory, the sites involved and the service you want to review. If you are preparing for assessment, include the standard, proposed scope and target date.',
+    training: 'Tell Dr Breidi who will attend, what kind of reports they read and what you want the team to learn. Include the approximate group size and preferred dates.',
+  },
+  hearing: {
+    heading: 'Preparing for a hearing in Bath',
+    text: 'If your hearing notice names Bath Law Courts, use the official court listing to check the venue and contact details. Send case administration questions to the court. Direct questions about the scientific evidence to the expert through the instructing legal team.',
+    points: [
+      'Check whether the instruction calls for a written report, answers to questions, attendance at the hearing or a combination.',
+      'Give the date the report is needed, allowing for any time the legal team needs to consider it before the hearing.',
+      'If attendance is required, include the hearing date, expected duration and any direction about appearing in person or by video link.',
+    ],
+    source: { label: 'Bath Law Courts on GOV.UK', href: 'https://www.find-court-tribunal.service.gov.uk/courts/bath-law-courts-civil-family-and-magistrates' },
+  },
+  caseTitle: 'Toxicology evidence by case type',
+  questions: 'Questions about working with Dr Breidi',
+  faqs: [
+    {
+      id: 'outside-bath',
+      q: 'Can a solicitor outside Bath instruct Dr Breidi?',
+      a: 'Yes. Dr Breidi is based in Bath and accepts instructions from across the UK and internationally. For a proposed hearing, include the location and any directions about attendance when asking about availability.',
+    },
+    {
+      id: 'review',
+      q: 'Can Dr Breidi review a report from another laboratory?',
+      a: 'Yes. An independent review can address sample identification, testing methods, reporting cut-offs and whether the findings support the original opinion. Start by identifying the particular result or conclusion in dispute.',
+    },
+    {
+      id: 'fees',
+      q: 'What happens before an expert report is commissioned?',
+      a: 'Dr Breidi checks for conflicts and provides a written fee estimate and a proposed timetable. He accepts both legal aid and privately funded instructions. The amount of material and the questions affect the estimate.',
+    },
+    {
+      id: 'credentials',
+      q: 'Where can I check Dr Breidi’s qualifications and research?',
+      a: 'Dr Breidi holds a PhD in Toxicology from Kingston University. His profile lists professional registrations, fellowships and publications. Some research is indexed under the name Salah Eddine Breidi.',
+    },
+  ],
+  profile: 'View qualifications and publications',
+  research: 'Selected research',
+  topics: {
+    '10.34297/AJBSR.2019.03.000623': 'PEth and other alcohol biomarkers',
+    '10.19080/OAJT.2017.01.555560': 'False positive results in hair testing',
+    '10.1155/2012/907893': 'Drug analysis in human hair by GC-MS',
+  } as Record<string, string>,
+};
+
 /** Optional credit in the footer. Leave label '' to hide it. */
 export const credit = { label: '', url: '' };
 
@@ -155,7 +220,7 @@ export const photos = {
     alt: 'The city of Bath',
     brief:
       'A calm view of Bath: the Royal Crescent, the honey coloured stone streets or Pulteney Bridge. Soft daylight. Your own photo or one you have a licence for.',
-    where: 'Contact page, under the contact details',
+    where: 'Bath services page and contact page',
   },
   insightBrorphine: {
     file: 'insight-brorphine',
@@ -980,7 +1045,7 @@ export const about = {
   hero: {
     eyebrow: 'About',
     title: 'Dr Salah Breidi',
-    text: 'Forensic toxicologist, expert witness and laboratory consultant.',
+    text: 'Forensic toxicologist, expert witness and laboratory consultant based in Bath, Somerset.',
   },
   bio: [
     'Dr Salah Breidi is a forensic toxicologist and expert witness. He brings laboratory leadership, academic training and courtroom experience to every instruction. He has investigated and reported on thousands of toxicology cases and gives expert evidence at the UK High Court, Magistrates’ Courts and Family Courts.',
