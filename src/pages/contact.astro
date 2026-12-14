@@ -26,9 +26,23 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
     ),
   ]}
 >
-  <PageHeader crumbs={crumbs} {...page.hero} />
+  <PageHeader crumbs={crumbs} {...page.hero}>
+    <div class="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3 text-base font-semibold">
+      <a class="link inline-flex items-center gap-2 break-all" href={`mailto:${contact.email}`}>
+        <Icon name="mail" size={19} class="shrink-0 text-accent-ink" />
+        {contact.email}
+      </a>
+      <DemoTag show={contact.emailIsDemo} />
+      {contact.phone && (
+        <a class="link inline-flex items-center gap-2" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
+          <Icon name="phone" size={18} class="text-accent-ink" />
+          {contact.phone}
+        </a>
+      )}
+    </div>
+  </PageHeader>
 
-  <section class="section" aria-label="Enquiry form and contact details">
+  <section class="section pt-10 md:pt-12" aria-label="Enquiry form and contact details">
     <div class="container-site grid gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="reveal lg:col-span-8">
         <h2 class="sr-only">Enquiry form</h2>

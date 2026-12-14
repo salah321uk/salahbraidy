@@ -1319,14 +1319,15 @@ export const testimonials: { quote: string; role: string; source?: { label: stri
 export const contactPage = {
   hero: {
     eyebrow: 'Contact',
-    title: 'Instruct an expert or start a conversation',
-    text: 'Send a brief outline and any deadlines. You will receive a reply, a conflict check where needed and clear next steps.',
+    title: 'Contact Dr Breidi',
+    text: 'Outline the help you need and any deadlines. Please leave out confidential case details.',
   },
   form: {
+    messageHint: 'Give a brief outline of your enquiry and any deadlines.',
     serviceOptions: [
-      { value: 'expert-witness', label: 'Expert Witness' },
-      { value: 'consultancy', label: 'Laboratory Consultancy' },
-      { value: 'training', label: 'Training' },
+      { value: 'expert-witness', label: 'Expert Witness', hint: 'Include the type of proceedings, questions for the expert and timescales.' },
+      { value: 'consultancy', label: 'Laboratory Consultancy', hint: 'Describe the laboratory, the support you need and any deadlines.' },
+      { value: 'training', label: 'Training', hint: 'Outline the topic, audience, preferred format and possible dates.' },
       { value: 'other', label: 'Other' },
     ],
     confidentialityLabel: 'I will not include confidential case details in this form.',
@@ -1335,7 +1336,9 @@ export const contactPage = {
     successTitle: 'Thank you. Your enquiry has been sent.',
     successText: 'Dr Breidi will reply as soon as possible, usually the same working day.',
     errorText: 'Sorry, something went wrong and your message was not sent. Please try again or email directly:',
-    demoText: 'Demo mode: the form is not connected yet, so this message was not sent.',
+    demoNotice: 'This form is a demonstration. Please use email or phone for enquiries.',
+    demoSubmitLabel: 'Check form',
+    demoText: 'Form checked. No message was sent.',
   },
   panelTitle: 'Contact details',
   panelNote:
