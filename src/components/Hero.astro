@@ -1,71 +1,152 @@
 ---
-/**
- * Hero – home page introduction: name, post-nominals, title, promise,
- * two calls to action and the headshot (the "SB" monogram until
- * src/assets/photos/headshot.jpg is added).
- */
-import Monogram from './Monogram.astro';
 import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
+import Monogram from './Monogram.astro';
 import { home, person } from '../content/site';
+import { getPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
 const { hero } = home;
+const portrait = getPhoto('headshot');
+// The outline below follows the original square portrait. Keep other crops intact.
+const outlined = portrait?.width === 722 && portrait.height === 722;
 ---
 
-<section class="relative overflow-hidden border-b border-line">
-  <!-- Background accent: subtle molecular pattern fading out to the left -->
-  <div
-    class="pattern-molecule pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)] lg:block"
-    aria-hidden="true"
-  >
-  </div>
-
-  <div class="container-site relative grid items-center gap-10 py-12 md:py-20 lg:grid-cols-12 lg:gap-16 lg:py-24">
-    <div class="lg:col-span-7">
-      <p class="eyebrow reveal">{hero.eyebrow}</p>
-      <h1 class="reveal mt-5 text-[2.75rem] leading-[1.05] sm:text-6xl lg:text-[4.25rem]" style="--reveal-delay:80ms">
-        {person.name}
-      </h1>
-      <p
-        class="reveal mt-4 font-sans text-sm font-semibold tracking-[0.1em] text-accent-ink sm:text-[0.9375rem]"
-        style="--reveal-delay:140ms"
-      >
+<section class="hero relative isolate overflow-hidden bg-mist">
+  {getPhoto('heroLab') && (
+    <div class="backdrop absolute inset-0 -z-20" aria-hidden="true">
+      <ImageSlot name="heroLab" priority sizes="(min-width: 768px) 80vw, 100vw" class="h-full w-full aspect-auto!" />
+    </div>
+  )}
+  <div class="container-site relative">
+    <div class="intro">
+      <p class="eyebrow">{hero.eyebrow}</p>
+      <h1 class="mt-4 leading-[1.05] tracking-[-0.045em]">{person.name}</h1>
+      <p class="mt-3 text-sm font-semibold tracking-[0.085em] text-accent-ink sm:text-base">
         {person.postNominals}
       </p>
-      <p
-        class="reveal mt-6 font-serif text-[1.5rem] leading-snug text-navy-800 sm:text-[1.875rem]"
-        style="--reveal-delay:200ms"
-      >
-        {person.jobTitle}
+      <p class="role mt-6 font-serif leading-tight font-medium tracking-[-0.025em] text-navy-900">
+        {hero.role}
       </p>
-      <p class="lead reveal mt-4" style="--reveal-delay:260ms">{person.promise}</p>
-
-      <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row" style="--reveal-delay:320ms">
+      <p class="mt-4 max-w-[34rem] leading-relaxed text-slate lg:text-[1.125rem]">{hero.description}</p>
+      <div class="actions mt-7 flex flex-wrap gap-3 sm:gap-4">
         <a href={url(hero.primaryCta.href)} class="btn btn-primary">
           {hero.primaryCta.label}
-          <Icon name="arrow-right" size={18} />
+          <Icon name="arrow-right" size={19} />
         </a>
-        <a href={url(hero.secondaryCta.href)} class="btn btn-secondary">{hero.secondaryCta.label}</a>
+        <a href={url(hero.secondaryCta.href)} class="btn btn-secondary">
+          {hero.secondaryCta.label}
+          <Icon name="arrow-down" size={18} />
+        </a>
       </div>
-      <p class="reveal mt-6 flex items-start gap-2 text-sm text-slate" style="--reveal-delay:380ms">
-        <Icon name="map-pin" size={16} class="mt-0.5 shrink-0 text-accent-ink" />
+      <p class="mt-6 flex items-start gap-2 text-sm text-slate">
+        <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-accent-ink" />
         {hero.note}
       </p>
     </div>
-
-    <!-- Portrait (monogram until a headshot is added) -->
-    <div class="reveal lg:col-span-5" style="--reveal-delay:200ms">
-      <div class="relative mx-auto max-w-[20rem] sm:max-w-[22rem] lg:max-w-none">
-        <ImageSlot
-          name="headshot"
-          priority
-          sizes="(min-width: 1024px) 40vw, 22rem"
-          class="photo relative bg-navy-900 shadow-[0_30px_60px_-30px_rgb(12_29_56/0.55)]"
-        >
-          <Monogram size="lg" />
-        </ImageSlot>
-      </div>
+    <div class:list={['portrait', { outlined }]}>
+      {outlined && (
+        <svg width="0" height="0" class="absolute" aria-hidden="true">
+          <defs>
+            <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+              <path transform={`scale(${1 / 722})`} d="
+                M178 723 L182 699 Q160 663 147 630 L121 567 Q111 531 108 469
+                L109 425 L105 408 L114 374 Q124 345 143 342
+                L163 330 Q229 306 262 276 L281 248 Q274 230 270 207
+                Q261 209 261 193 L250 167 Q245 128 262 140 L264 94
+                Q268 46 308 29 Q330 21 345 14 Q357 9 373 15
+                C425 27 451 50 450 144 Q466 129 466 158
+                Q466 170 452 188 Q454 205 447 208 Q441 233 423 269
+                L422 282 L430 289 L441 296 Q502 303 535 313
+                Q557 315 569 358 L580 381 L599 418 L599 432
+                L606 445 L606 456 Q614 450 618 466 L626 486 L625 497
+                L636 528 Q649 542 648 563 Q664 569 660 592
+                Q668 612 658 642 Q660 692 655 723 Z" />
+            </clipPath>
+          </defs>
+        </svg>
+      )}
+      <ImageSlot name="headshot" priority ratio="square" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 52vw, 22rem" class="w-full">
+        <Monogram size="lg" />
+      </ImageSlot>
     </div>
   </div>
 </section>
+
+<style>
+  .backdrop {
+    filter: blur(2px);
+    top: auto;
+    height: min(105vw, 24rem);
+    mask-image: linear-gradient(transparent, black 68%);
+  }
+  .intro {
+    padding-top: 2.5rem;
+  }
+  h1 { font-size: clamp(2.5rem, 12.6vw, 4.25rem); }
+  .role { font-size: 1.625rem; text-wrap: balance; }
+  .portrait {
+    width: min(100%, 22rem);
+    margin: 1rem auto 0;
+  }
+  .portrait:not(.outlined) {
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    margin-block: 2rem;
+  }
+  .outlined {
+    clip-path: url(#portrait-outline);
+  }
+  @media (max-width: 39.99rem) {
+    .eyebrow { font-size: 0.65625rem; letter-spacing: 0.1em; }
+    .eyebrow::before { width: 1.4rem; margin-right: 0.625rem; }
+    .actions .btn {
+      flex: 1 0 auto;
+      font-size: 0.875rem;
+      padding-inline: 0.75rem;
+      gap: 0.5rem;
+    }
+  }
+  @media (min-width: 48rem) {
+    .backdrop {
+      inset: 0 0 0 20%;
+      height: auto;
+      mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.08) 30%, black 70%);
+    }
+    .intro {
+      width: 56%;
+      padding-block: clamp(3.75rem, 5.3vw, 5rem);
+    }
+    h1 { font-size: clamp(3.375rem, 6vw, 5.5rem); }
+    .role { font-size: clamp(1.625rem, 2.3vw, 2.125rem); }
+    .portrait {
+      position: absolute;
+      bottom: 0;
+      left: 75%;
+      translate: -50% 0;
+      width: min(50%, 36rem);
+      margin: 0;
+    }
+    .portrait:not(.outlined) {
+      width: 35%;
+      top: 50%;
+      bottom: auto;
+      translate: -45% -50%;
+      margin: 0;
+    }
+    .outlined {
+      height: 96%;
+      bottom: -4%;
+      display: grid;
+      aspect-ratio: 1;
+      width: auto;
+      max-height: 52vw;
+      z-index: -1;
+    }
+  }
+  @media (min-width: 48rem) and (max-width: 63.99rem) {
+    .intro { padding-block: 2.75rem; }
+    .actions .btn { padding-inline: 1rem; gap: 0.5rem; }
+    .backdrop { mask-image: linear-gradient(90deg, transparent 10%, #0001 40%, black 78%); }
+  }
+</style>

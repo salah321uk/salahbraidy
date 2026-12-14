@@ -93,6 +93,13 @@ export const credit = { label: '', url: '' };
  * ------------------------------------------------------------------------- */
 
 export const photos = {
+  heroLab: {
+    file: 'hero-lab',
+    ratio: 'wide',
+    alt: '',
+    brief: 'A softly focused laboratory, used as an illustrative backdrop.',
+    where: 'Home page, behind the portrait',
+  },
   headshot: {
     file: 'headshot',
     ratio: 'portrait', // tall, 4:5
@@ -314,22 +321,26 @@ export const seo = {
 
 export const home = {
   hero: {
-    eyebrow: 'Forensic Toxicology · Expert Witness · Laboratory Quality',
-    primaryCta: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
-    secondaryCta: { label: 'Book a Consultation', href: '/contact/?service=consultancy' },
-    note: 'Based in Bath. Instructed across the UK and internationally.',
+    eyebrow: 'Independent forensic toxicologist',
+    role: 'Expert Witness & Laboratory Consultant',
+    description: 'Expert reports on drug and alcohol evidence for UK courts, laboratory quality consultancy and training for legal teams.',
+    primaryCta: { label: 'Discuss a case', href: '/contact/?service=expert-witness' },
+    secondaryCta: { label: 'Explore services', href: '#services' },
+    note: 'Based in Bath, working across the UK and internationally',
   },
-  /** Four short facts in the dark band under the hero. */
+  trustLabel: 'Experience at a glance',
   trust: [
-    { title: 'UK courts', text: 'Expert witness at the High Court, Magistrates’ and Family Courts' },
-    { title: 'Thousands', text: 'of toxicology cases investigated and reported' },
-    { title: '15+ years', text: 'in forensic and analytical science' },
-    { title: 'FRSC', text: 'Fellow of the Royal Society of Chemistry' },
+    { icon: 'award', title: '15+ years', text: 'in forensic and analytical science' },
+    { icon: 'file-check', title: 'Thousands', text: 'of toxicology cases investigated and reported' },
+    { icon: 'landmark', title: 'UK courts', text: 'High Court, Magistrates’ Courts and Family Courts' },
+    { icon: 'flask', title: 'FRSC', text: 'Fellow of the Royal Society of Chemistry' },
   ],
   servicesIntro: {
-    title: 'How I can help',
-    text: 'Clear, impartial scientific opinion for the courts, and practical support for laboratories.',
+    title: 'Areas of expertise',
   },
+  caseAreas: 'Expert witness case areas',
+  profileLink: 'Read the full profile',
+  insightsLink: 'All insights',
   why: {
     eyebrow: 'Why instruct Dr Breidi',
     title: 'Experience on both sides of the result',
@@ -369,25 +380,28 @@ export const home = {
 
 export const services = [
   {
+    icon: 'scale',
     photo: 'expertWitness' as const,
     title: 'Expert Witness',
     href: '/expert-witness/',
     text: 'Independent toxicology reports and oral evidence in criminal, civil and family proceedings and tribunals.',
-    cta: 'Expert witness services',
+    cta: 'Reports and case areas',
   },
   {
+    icon: 'microscope',
     photo: 'consultancy' as const,
     title: 'Laboratory Consultancy',
     href: '/consultancy/',
     text: 'Hands-on support for testing laboratories with accreditation, quality systems, methods and growth.',
-    cta: 'Laboratory consultancy',
+    cta: 'Consultancy services',
   },
   {
+    icon: 'graduation',
     photo: 'training' as const,
     title: 'Training & CPD',
     href: '/training/',
     text: 'CPD accredited training that helps legal teams read, question and use toxicology evidence.',
-    cta: 'Training and CPD',
+    cta: 'Courses and webinars',
   },
 ] as const;
 

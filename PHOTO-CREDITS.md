@@ -11,3 +11,5 @@
 | `insight-brorphine.webp` | RDNE Stock project | [Pexels](https://www.pexels.com/photo/close-up-photo-of-laboratory-glass-samples-6129873/) |
 | `insight-nitrous-oxide.webp` | James Ludovic | [Pexels](https://www.pexels.com/photo/an-empty-asphalt-road-and-pavement-in-city-at-sunset-17237717/) |
 | `insight-expert-report.webp` | kaboompics | [Pexels](https://www.pexels.com/photo/close-up-photo-of-a-person-using-a-pink-highlighter-7681064/) |
+
+The decorative backdrop in `hero-lab.png` is AI-generated. It is an illustration, not a photograph of Dr Breidi’s facilities. The portrait uses the supplied `headshot.webp`.

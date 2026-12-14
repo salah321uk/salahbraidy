@@ -7,37 +7,41 @@ import { showPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
 
 interface Props {
+  icon: string;
   photo?: PhotoName;
   title: string;
   text: string;
   href: string;
-  cta?: string;
+  cta: string;
   delay?: number;
 }
-const { photo, title, text, href, cta = 'Learn more', delay = 0 } = Astro.props;
+const { icon, photo, title, text, href, cta, delay = 0 } = Astro.props;
 ---
 
-<article class="reveal group relative flex h-full flex-col" style={`--reveal-delay:${delay}ms`}>
+<article class="card reveal group relative flex h-full flex-col overflow-hidden hover:border-accent focus-within:outline-2 focus-within:outline-offset-4 focus-within:outline-accent-ink sm:max-lg:flex-row" style={`--reveal-delay:${delay}ms`}>
   {
     photo && showPhoto(photo) && (
       <ImageSlot
         name={photo}
-        sizes="(min-width: 768px) 33vw, 100vw"
-        class="photo mb-6 transition-transform duration-500 group-hover:scale-[1.01]"
+        sizes="(min-width: 640px) 40vw, 100vw"
+        class="aspect-[2.15]! saturate-70 sm:max-lg:aspect-auto! sm:max-lg:w-2/5 sm:max-lg:shrink-0"
       />
     )
   }
-  <h3 class="text-2xl">
-    <a
-      href={url(href)}
-      class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent-ink"
-    >
-      {title}
-    </a>
-  </h3>
-  <p class="mt-3 text-slate">{text}</p>
-  <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-semibold text-navy-800" aria-hidden="true">
-    <span class="underline decoration-accent/60 underline-offset-4 group-hover:decoration-navy-800">{cta}</span>
-    <Icon name="arrow-right" size={17} class="transition-transform duration-300 group-hover:translate-x-1" />
-  </span>
+  <div class="flex flex-1 flex-col p-5 lg:p-7">
+    <Icon name={icon} size={32} class="mb-4 text-accent-ink" />
+    <h3 class="text-[1.375rem] lg:text-[1.625rem]">
+      <a
+        href={url(href)}
+        class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none"
+      >
+        {title}
+      </a>
+    </h3>
+    <p class="mt-3 text-base text-slate">{text}</p>
+    <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-semibold text-navy-800" aria-hidden="true">
+      <span class="underline decoration-accent/60 underline-offset-4 group-hover:decoration-navy-800">{cta}</span>
+      <Icon name="arrow-right" size={17} class="transition-transform duration-300 group-hover:translate-x-1" />
+    </span>
+  </div>
 </article>
