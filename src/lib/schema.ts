@@ -73,7 +73,7 @@ export function personSchema(site: Site) {
     '@type': 'Person',
     '@id': id.person,
     name: person.name,
-    alternateName: person.fullName,
+    alternateName: [person.fullName, person.publicationName],
     givenName: 'Salah',
     familyName: 'Breidi',
     honorificPrefix: 'Dr',
@@ -119,12 +119,17 @@ export function personSchema(site: Site) {
       ? {
           // Confirmed publications only (site.ts → publications)
           subjectOf: publications.map((p) => ({
-            '@type': p.type === 'PhD thesis' ? 'Thesis' : p.type === 'Book chapter' ? 'Chapter' : 'ScholarlyArticle',
-            ...(p.authors ? { author: p.authors } : {}),
+            '@type': p.type === 'PhD thesis' ? 'Thesis' : p.type === 'Book chapter' ? 'Chapter' : p.type === 'Conference' ? 'CreativeWork' : 'ScholarlyArticle',
+            ...(p.authors ? {
+              author: p.authors.split(', ').map((name) => name === 'Breidi SE'
+                ? { '@type': 'Person', '@id': id.person, name: person.name }
+                : { '@type': 'Person', name }),
+            } : {}),
+            ...(p.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi } } : {}),
             name: p.title,
             datePublished: p.year,
             ...(p.url ? { url: p.url } : {}),
-            ...(p.venue ? { publisher: { '@type': 'Organization', name: p.venue } } : {}),
+            ...(p.type === 'Journal article' ? { isPartOf: { '@type': 'Periodical', name: p.venue } } : {}),
           })),
         }
       : {}),

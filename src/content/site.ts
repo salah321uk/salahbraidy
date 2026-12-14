@@ -42,6 +42,7 @@ export const analytics = {
 export const person = {
   name: 'Dr Salah Breidi',
   fullName: 'Salah Breidi',
+  publicationName: 'Salah Eddine Breidi',
   firstName: 'Salah',
   surnameRef: 'Dr Breidi',
   postNominals: 'PhD, FRSC, FIBMS, HCPC, ERT',
@@ -1151,6 +1152,7 @@ export interface Publication {
   type: string;
   /** Link to the paper. A DOI link (https://doi.org/...) is best. */
   url?: string;
+  doi?: string;
 }
 
 export const research = {
@@ -1174,6 +1176,8 @@ export const publications: Publication[] = [
     title: 'Phosphatidylethanol (PEth): the superior direct alcohol biomarker against MCV, AST, ALT, GGT and CDT',
     authors: 'Breidi SE',
     venue: 'American Journal of Biomedical Science & Research',
+    doi: '10.34297/AJBSR.2019.03.000623',
+    url: 'https://doi.org/10.34297/AJBSR.2019.03.000623',
     year: '2019',
     type: 'Journal article',
   },
@@ -1200,8 +1204,10 @@ export const publications: Publication[] = [
   },
   {
     title: 'False positive drug results by ELISA associated with enzymatic hair digestion',
-    authors: 'Breidi SE, Barker J, Petróczi A, Naughton DP',
+    authors: 'Barker J, Petróczi A, Naughton DP, Breidi SE',
     venue: 'Open Access Journal of Toxicology',
+    doi: '10.19080/OAJT.2017.01.555560',
+    url: 'https://doi.org/10.19080/OAJT.2017.01.555560',
     year: '2017',
     type: 'Journal article',
   },
@@ -1237,11 +1243,12 @@ export const publications: Publication[] = [
   {
     title:
       'Enzymatic digestion and selective quantification of underivatised delta-9-tetrahydrocannabinol and cocaine in human hair using gas chromatography-mass spectrometry',
-    authors: 'Breidi SE',
+    authors: 'Breidi SE, Barker J, Petróczi A, Naughton DP',
     venue: 'Journal of Analytical Methods in Chemistry, vol. 2012, Article ID 907893',
     year: '2012',
     type: 'Journal article',
-    url: 'https://doi.org/10.1155/2012/907893',
+    doi: '10.1155/2012/907893',
+    url: 'https://pubmed.ncbi.nlm.nih.gov/22567573/',
   },
 ];
 
@@ -1251,21 +1258,21 @@ export const publications: Publication[] = [
  */
 export const writing = {
   title: 'Articles for legal professionals',
-  text: 'Dr Breidi has written or contributed to more than 30 articles on testing and evidence. A selection:',
+  text: 'Dr Breidi has written or contributed to more than 30 articles on testing and evidence. Here is a selection of his contributions.',
   items: [
-    { title: 'Reflections from the Jersey International Child Law Conference 2025', publisher: 'AttoLife', date: '2025-04-03', url: '' },
-    { title: 'Cocaine: external contamination, inconclusive results and legal implications', publisher: 'AttoLife', date: '2025-02-27', url: '' },
-    { title: 'The role of alcohol biomarkers', publisher: 'AttoLife', date: '2025-02-05', url: '' },
-    { title: 'What is a forensic report and what it shows', publisher: 'AttoLife', date: '2025-01-24', url: '' },
-    { title: 'No excuses: why hydroxycocaine rules out passive cocaine exposure', publisher: 'AttoLife', date: '2025-01-07', url: '' },
-    { title: 'What is the CDT blood test?', publisher: 'AttoLife', date: '2024-12-20', url: '' },
-    { title: 'Understanding cut-off levels in hair drug testing', publisher: 'AttoLife', date: '2024-12-19', url: '' },
-    { title: 'Understanding the detection window for hair strand testing', publisher: 'AttoLife', date: '2024-10-23', url: '' },
-    { title: 'How reliable are EtG and EtPa as markers of alcohol in legal cases?', publisher: 'AttoLife', date: '2024-09-27', url: '' },
-    { title: 'Comparing drug testing methods: blood, nail and hair', publisher: 'AttoLife', date: '2024-06-07', url: '' },
-    { title: 'What is a forensic report and how to get one', publisher: 'DNA Legal', date: '2021-02-04', url: '' },
-    { title: 'How does cosmetic treatment impact hair alcohol and drugs tests', publisher: 'DNA Legal', date: '2021-01-08', url: '' },
-    { title: 'CBD and drug testing: your questions answered', publisher: 'DNA Legal', date: '2020-08-18', url: '' },
+    { title: 'Reflections from the Jersey International Child Law Conference 2025', publisher: 'AttoLife', date: '2025-04-03', url: 'https://www.attolife.co.uk/blog/2025/4/reflections-from-the-jersey-international-childlaw-conference-2025/' },
+    { title: 'Cocaine: external contamination, inconclusive results and legal implications', publisher: 'AttoLife', date: '2025-02-27', url: 'https://www.attolife.co.uk/blog/2025/2/cocaine-external-contamination-inconclusive-results-and-legal-implications/' },
+    { title: 'The role of alcohol biomarkers', publisher: 'AttoLife', date: '2025-02-05', url: 'https://www.attolife.co.uk/blog/2025/2/the-role-of-alcohol-biomarkers-in-family-law/' },
+    { title: 'What is a toxicology report and what it shows', publisher: 'AttoLife', date: '2025-01-24', url: 'https://www.attolife.co.uk/blog/2025/1/what-is-toxicology-report/' },
+    { title: 'No excuses: why hydroxycocaine rules out passive cocaine exposure', publisher: 'AttoLife', date: '2025-01-07', url: 'https://www.attolife.co.uk/blog/2025/1/why-hydroxycocaine-rules-out-passive-cocaine-exposure/' },
+    { title: 'What is the CDT blood test?', publisher: 'AttoLife', date: '2024-12-20', url: 'https://www.attolife.co.uk/blog/2024/12/what-is-the-cdt-blood-test-for-alcohol/' },
+    { title: 'Understanding cut-off levels in hair drug testing', publisher: 'AttoLife', date: '2024-12-19', url: 'https://www.attolife.co.uk/blog/2024/12/understanding-cut-off-levels-in-hair-drug-testing/' },
+    { title: 'Understanding the detection window for hair strand testing', publisher: 'AttoLife', date: '2024-10-23', url: 'https://www.attolife.co.uk/blog/2024/10/understanding-the-detection-window-for-hair-strand-testing/' },
+    { title: 'How reliable are EtG and EtPa as markers of alcohol in legal cases?', publisher: 'AttoLife', date: '2024-09-27', url: 'https://www.attolife.co.uk/blog/2024/9/how-reliable-are-etg-and-etpa-as-markers-of-alcohol-in-legal-cases/' },
+    { title: 'Comparing drug testing methods: blood, nail and hair', publisher: 'AttoLife', date: '2024-06-07', url: 'https://www.attolife.co.uk/blog/2024/6/comparing-drug-testing-methods-blood-nail-and-hair/' },
+    { title: 'What is an expert witness report and how to get one', publisher: 'DNA Legal', date: '2021-02-04', url: 'https://www.dnalegal.com/blog/expert-witness-reports' },
+    { title: 'How does cosmetic treatment impact hair alcohol and drugs tests', publisher: 'DNA Legal', date: '2021-01-08', url: 'https://www.dnalegal.com/blog/how-does-cosmetic-treatment-impact-hair-alcohol-and-drugs-tests' },
+    { title: 'CBD and drug testing: your questions answered', publisher: 'DNA Legal', date: '2020-08-18', url: 'https://www.dnalegal.com/blog/cbd-drug-testing' },
     {
       title: 'What does a non-negative drug result mean?',
       publisher: 'DNA Legal',

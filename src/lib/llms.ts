@@ -52,6 +52,7 @@ export async function buildLlms(site: URL | undefined, full: boolean): Promise<s
     '',
     '## Key facts',
     `- Name: ${person.name} (${person.fullName})`,
+    `- Published name: ${person.publicationName}`,
     `- Role: ${person.jobTitle}`,
     `- Post-nominals: ${person.postNominals}`,
     `- Location: ${person.location}. ${person.coverage}.`,
@@ -144,7 +145,7 @@ A: ${f.a}
     lines.push(
       '',
       '## Publications',
-      ...publications.map((p) => `- ${p.url ? `[${p.title}](${p.url})` : p.title}. ${p.venue}, ${p.year}. ${p.type}.`),
+      ...publications.map((p) => `- ${p.url ? `[${p.title}](${p.url})` : p.title}. ${p.venue}, ${p.year}. ${p.type}.${p.doi ? ` DOI: ${p.doi}.` : ''}`),
     );
   }
 
