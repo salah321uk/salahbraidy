@@ -15,16 +15,16 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
 
 <header
   id="site-header"
-  class="sticky top-0 z-50 border-b border-line/80 bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80"
+  class="sticky top-0 z-50 bg-paper shadow-[0_1px_0_var(--color-line)]"
 >
-  <div class="container-site flex h-[4.5rem] items-center justify-between gap-6">
+  <div class="container-site flex h-[var(--site-header-height)] items-center justify-between gap-6">
     <!-- Logo -->
     <a href={url('/')} class="group flex min-w-0 items-center gap-3 rounded-sm">
       <Monogram />
       <span class="flex min-w-0 flex-col leading-tight">
-        <span class="truncate font-serif text-[1.125rem] font-semibold text-navy-900">{person.name}</span>
-        <span class="hidden truncate text-[0.6875rem] font-medium tracking-[0.14em] text-slate uppercase sm:block">
-          Forensic Toxicology
+        <span class="truncate font-serif text-xl font-semibold tracking-[-0.035em] sm:text-[1.45rem] text-navy-900">{person.name}</span>
+        <span class="mt-1 truncate text-[0.58rem] font-semibold tracking-[0.16em] text-accent-ink uppercase sm:text-[0.655rem]">
+          {nav.specialty}
         </span>
         <span class="sr-only">, home page</span>
       </span>
@@ -32,19 +32,21 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
 
     <!-- Desktop navigation -->
     <nav aria-label="Main" class="hidden lg:block">
-      <ul class="flex items-center gap-1">
+      <ul class="flex items-center gap-5 xl:gap-9">
+        <li>
+          <a class="nav-link" href={url(nav.home.href)} aria-current={isActive(path, nav.home.href) ? 'page' : undefined}>
+            {nav.home.label}
+          </a>
+        </li>
         <li class="relative" data-dropdown>
           <button
             type="button"
-            class:list={[
-              'flex items-center gap-1 rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-navy-950',
-              servicesActive ? 'text-navy-950' : 'text-slate',
-            ]}
+            class:list={['nav-link gap-1.5', servicesActive && 'current']}
             aria-expanded="false"
             aria-controls="services-menu"
             data-dropdown-button
           >
-            Services
+            {nav.servicesLabel}
             <Icon name="chevron-down" size={16} class="transition-transform duration-200" />
           </button>
           <div
@@ -58,7 +60,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
                   <li>
                     <a
                       href={url(item.href)}
-                      class="block rounded-md px-4 py-3 transition-colors hover:bg-ivory"
+                      class="block rounded-md px-4 py-3 transition-colors hover:bg-mist"
                       aria-current={isActive(path, item.href) ? 'page' : undefined}
                     >
                       <span class="block font-semibold text-navy-900">{item.label}</span>
@@ -75,10 +77,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
             <li>
               <a
                 href={url(item.href)}
-                class:list={[
-                  'relative rounded-md px-3 py-2 text-[0.9375rem] font-medium transition-colors hover:text-navy-950',
-                  isActive(path, item.href) ? 'text-navy-950' : 'text-slate',
-                ]}
+                class="nav-link"
                 aria-current={isActive(path, item.href) ? 'page' : undefined}
               >
                 {item.label}
@@ -90,15 +89,20 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
     </nav>
 
     <div class="flex items-center gap-2">
-      <a href={url(nav.cta.href)} class="btn btn-primary hidden !min-h-11 !px-5 sm:inline-flex">{nav.cta.label}</a>
+      <a href={url(nav.cta.href)} class="btn btn-primary hidden min-h-11 px-5 sm:inline-flex">
+        {nav.cta.label}
+        <Icon name="arrow-up-right" size={18} />
+      </a>
 
       <!-- Mobile menu toggle -->
       <button
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-ivory-200 lg:hidden"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-md text-navy-900 hover:bg-mist-200 lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-menu"
-        aria-label="Open menu"
+        aria-label={nav.openMenu}
+        data-open-label={nav.openMenu}
+        data-close-label={nav.closeMenu}
         data-menu-button
       >
         <span data-icon-open><Icon name="menu" size={24} /></span>
@@ -108,9 +112,9 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
   </div>
 
   <!-- Mobile menu panel -->
-  <div id="mobile-menu" class="border-t border-line bg-ivory lg:hidden" hidden data-menu>
-    <nav aria-label="Mobile" class="container-site max-h-[calc(100dvh-4.5rem)] overflow-y-auto py-6">
-      <p class="mb-2 text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Services</p>
+  <div id="mobile-menu" class="absolute inset-x-0 top-full border-t border-line bg-paper shadow-xl lg:hidden" hidden data-menu>
+    <nav aria-label="Mobile" class="container-site max-h-[calc(100dvh-var(--site-header-height))] overflow-y-auto py-6">
+      <p class="mb-2 text-xs font-semibold tracking-[0.16em] text-accent-ink uppercase">{nav.servicesLabel}</p>
       <ul class="mb-6 divide-y divide-line border-y border-line">
         {
           nav.services.map((item) => (
@@ -121,7 +125,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
                 aria-current={isActive(path, item.href) ? 'page' : undefined}
               >
                 {item.label}
-                <Icon name="chevron-right" size={18} class="text-gold-ink" />
+                <Icon name="chevron-right" size={18} class="text-accent-ink" />
               </a>
             </li>
           ))
@@ -129,7 +133,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
       </ul>
       <ul class="mb-8 divide-y divide-line border-y border-line">
         {
-          nav.main.map((item) => (
+          [nav.home, ...nav.main].map((item) => (
             <li>
               <a
                 href={url(item.href)}
@@ -137,7 +141,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
                 aria-current={isActive(path, item.href) ? 'page' : undefined}
               >
                 {item.label}
-                <Icon name="chevron-right" size={18} class="text-gold-ink" />
+                <Icon name="chevron-right" size={18} class="text-accent-ink" />
               </a>
             </li>
           ))
@@ -163,13 +167,18 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
       chevron?.classList.toggle('rotate-180', open);
     };
 
-    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+    let openedByHover = false;
+    button.addEventListener('click', (event) => {
+      setOpen((openedByHover && event.detail > 0) || button.getAttribute('aria-expanded') !== 'true');
+      openedByHover = false;
+    });
 
-    // Hover support for mouse users
+    // Keep an already-open hover menu visible on the first pointer click.
     const hoverable = window.matchMedia('(hover: hover)').matches;
     if (hoverable) {
       dropdown.addEventListener('mouseenter', () => {
         window.clearTimeout(closeTimer);
+        openedByHover = button.getAttribute('aria-expanded') !== 'true';
         setOpen(true);
       });
       dropdown.addEventListener('mouseleave', () => {
@@ -201,13 +210,17 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
 
     const setMenu = (open: boolean) => {
       menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menuButton.setAttribute('aria-label', open ? menuButton.dataset.closeLabel! : menuButton.dataset.openLabel!);
       mobileMenu.hidden = !open;
       iconOpen.hidden = open;
       iconClose.hidden = !open;
       document.body.style.overflow = open ? 'hidden' : '';
     };
 
+    const header = menuButton.closest('header');
+    header?.addEventListener('focusout', ({ relatedTarget }) => {
+      if (!mobileMenu.hidden && relatedTarget instanceof Node && !header.contains(relatedTarget)) setMenu(false);
+    });
     menuButton.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !mobileMenu.hidden) {
@@ -222,3 +235,26 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
     });
   }
 </script>
+
+<style>
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    min-height: 2.75rem;
+    cursor: pointer;
+    color: var(--color-navy-900);
+    font-size: 0.9375rem;
+    font-weight: 525;
+  }
+  .nav-link:is(:hover, [aria-current], .current, [aria-expanded='true']) {
+    color: var(--color-accent-ink);
+  }
+  .nav-link:is([aria-current], .current)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: 2px;
+    background: var(--color-accent);
+  }
+</style>

@@ -79,7 +79,7 @@ const crumbs = [
   <div class="reading-progress" aria-hidden="true"></div>
 
   <article>
-    <header class="relative overflow-hidden border-b border-line bg-ivory-200/60">
+    <header class="relative overflow-hidden border-b border-line bg-mist-200/60">
       <div
         class="pattern-molecule pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)] md:block"
         aria-hidden="true"
@@ -103,7 +103,7 @@ const crumbs = [
           <p class="reveal mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate" style="--reveal-delay:200ms">
             <a href={url('/about/')} rel="author" class="link font-semibold text-navy-900">{person.name}</a>
             <span class="flex items-center gap-1.5">
-              <Icon name="calendar" size={16} class="text-gold-ink" />
+              <Icon name="calendar" size={16} class="text-accent-ink" />
               <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
             </span>
             {
@@ -114,7 +114,7 @@ const crumbs = [
               )
             }
             <span class="flex items-center gap-1.5">
-              <Icon name="clock" size={16} class="text-gold-ink" />
+              <Icon name="clock" size={16} class="text-accent-ink" />
               {minutes} min read
             </span>
           </p>
@@ -137,14 +137,14 @@ const crumbs = [
           {
             keyPoints.length > 0 && (
               <section aria-labelledby="key-points" class="key-points mb-12">
-                <h2 id="key-points" class="flex items-center gap-2.5 font-sans text-sm font-semibold tracking-[0.12em] text-gold-ink uppercase">
+                <h2 id="key-points" class="flex items-center gap-2.5 font-sans text-sm font-semibold tracking-[0.12em] text-accent-ink uppercase">
                   <Icon name="lightbulb" size={18} />
                   Key points
                 </h2>
                 <ul class="mt-5 space-y-3.5">
                   {keyPoints.map((k) => (
                     <li class="flex gap-3.5 text-[1.0625rem] leading-relaxed text-navy-900">
-                      <Icon name="check" size={18} class="mt-1 shrink-0 text-gold" />
+                      <Icon name="check" size={18} class="mt-1 shrink-0 text-accent" />
                       <span>{k}</span>
                     </li>
                   ))}
@@ -159,7 +159,7 @@ const crumbs = [
               <details class="card mb-12 lg:hidden">
                 <summary class="flex cursor-pointer list-none items-center justify-between gap-3 p-5 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden">
                   <span class="flex items-center gap-2.5">
-                    <Icon name="list" size={18} class="text-gold-ink" />
+                    <Icon name="list" size={18} class="text-accent-ink" />
                     On this page
                   </span>
                   <Icon name="chevron-down" size={18} class="text-slate transition-transform [details[open]_&]:rotate-180" />
@@ -182,9 +182,9 @@ const crumbs = [
           </div>
 
           <!-- Cite this article -->
-          <section aria-labelledby="cite-title" class="mt-14 rounded-[var(--radius-card)] border border-line bg-ivory-200/60 p-6 sm:p-7">
+          <section aria-labelledby="cite-title" class="mt-14 rounded-[var(--radius-card)] border border-line bg-mist-200/60 p-6 sm:p-7">
             <div class="flex items-center justify-between gap-4">
-              <h2 id="cite-title" class="font-sans text-sm font-semibold tracking-[0.12em] text-gold-ink uppercase">
+              <h2 id="cite-title" class="font-sans text-sm font-semibold tracking-[0.12em] text-accent-ink uppercase">
                 Cite this article
               </h2>
               <button
@@ -216,7 +216,7 @@ const crumbs = [
             {
               toc.length > 0 && (
                 <nav aria-labelledby="toc-title">
-                  <p id="toc-title" class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">
+                  <p id="toc-title" class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-ink uppercase">
                     On this page
                   </p>
                   <ol class="toc mt-4 border-l border-line">
@@ -238,7 +238,7 @@ const crumbs = [
             {
               terms.length > 0 && (
                 <div>
-                  <p class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Terms explained</p>
+                  <p class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-ink uppercase">Terms explained</p>
                   <ul class="mt-4 flex flex-wrap gap-2">
                     {terms.map((t) => (
                       <li>
@@ -266,7 +266,7 @@ const crumbs = [
       {
         terms.length > 0 && (
           <div class="mt-12 lg:hidden">
-            <p class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-ink uppercase">Terms explained</p>
+            <p class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-ink uppercase">Terms explained</p>
             <ul class="mt-4 flex flex-wrap gap-2">
               {terms.map((t) => (
                 <li>
@@ -287,7 +287,7 @@ const crumbs = [
 
   {
     related.length > 0 && (
-      <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="related-title">
+      <section class="section border-t border-line bg-mist-200/60" aria-labelledby="related-title">
         <div class="container-site">
           <h2 id="related-title" class="reveal text-3xl">
             Further reading

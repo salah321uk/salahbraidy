@@ -35,7 +35,7 @@ const crumbs = [{ label: 'Glossary', href: '/glossary/' }];
   <!-- A to Z jump bar -->
   <nav
     aria-label="Glossary letters"
-    class="sticky top-[4.5rem] z-30 border-b border-line bg-ivory/90 backdrop-blur-md supports-[backdrop-filter]:bg-ivory/80"
+    class="sticky top-[4.5rem] z-30 border-b border-line bg-mist/90 backdrop-blur-md supports-[backdrop-filter]:bg-mist/80"
   >
     <ul class="container-site flex gap-1 overflow-x-auto py-2.5 [scrollbar-width:none]">
       {
@@ -63,13 +63,13 @@ const crumbs = [{ label: 'Glossary', href: '/glossary/' }];
         >
           <h2
             id={`letter-${g.letter.toLowerCase()}-title`}
-            class="font-serif text-5xl leading-none text-gold-ink md:col-span-2 md:sticky md:top-40 md:self-start"
+            class="font-serif text-5xl leading-none text-accent-ink md:col-span-2 md:sticky md:top-40 md:self-start"
           >
             {g.letter}
           </h2>
           <dl class="space-y-10 md:col-span-10 lg:col-span-8">
             {g.terms.map((t) => (
-              <div id={t.id} class="reveal group scroll-mt-16 target:[&_dt]:text-gold-ink">
+              <div id={t.id} class="reveal group scroll-mt-16 target:[&_dt]:text-accent-ink">
                 <dt class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                   <dfn class="font-serif text-2xl text-navy-900 not-italic">{t.term}</dfn>
                   {t.expansion && <span class="text-sm font-semibold tracking-wide text-slate">{t.expansion}</span>}

@@ -26,19 +26,19 @@ const fontCss = `
 *{margin:0;box-sizing:border-box}
 `;
 
-const pattern = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23b08d57' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%23b08d57' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E")`;
+const pattern = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%2316868a' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%2316868a' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E")`;
 
 const ogHtml = `<html><head><style>${fontCss}
-body{width:1200px;height:630px;background:linear-gradient(135deg,#1c3a64,#08142a);font-family:'Sans';color:#fff;position:relative;overflow:hidden}
+body{width:1200px;height:630px;background:linear-gradient(135deg,#164665,#071b30);font-family:'Sans';color:#fff;position:relative;overflow:hidden}
 .pat{position:absolute;inset:0;background-image:${pattern};background-size:120px 104px;opacity:.55;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 65%)}
 .wrap{position:absolute;inset:0;padding:84px 90px;display:flex;flex-direction:column}
-.mono{width:88px;height:88px;border-radius:50%;border:1.5px solid #b08d57;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-size:34px;font-weight:600;color:#dcc394;letter-spacing:1px}
-.eyebrow{margin-top:48px;font-size:20px;letter-spacing:5px;font-weight:600;color:#dcc394;text-transform:uppercase;display:flex;align-items:center;gap:18px}
-.eyebrow:before{content:'';width:44px;height:1.5px;background:#dcc394}
+.mono{width:88px;height:88px;border-radius:50%;border:1.5px solid #16868a;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-size:34px;font-weight:600;color:#7dded6;letter-spacing:1px}
+.eyebrow{margin-top:48px;font-size:20px;letter-spacing:5px;font-weight:600;color:#7dded6;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.eyebrow:before{content:'';width:44px;height:1.5px;background:#7dded6}
 h1{font-family:'Serif';font-weight:600;font-size:84px;line-height:1.02;margin-top:22px;letter-spacing:-1px}
-.pn{margin-top:14px;font-size:22px;letter-spacing:3px;color:#dcc394;font-weight:600}
+.pn{margin-top:14px;font-size:22px;letter-spacing:3px;color:#7dded6;font-weight:600}
 .title{margin-top:auto;font-family:'Serif';font-size:34px;color:#e8edf5}
-.rule{position:absolute;left:90px;right:90px;bottom:64px;height:1px;background:rgba(220,195,148,.35)}
+.rule{position:absolute;left:90px;right:90px;bottom:64px;height:1px;background:rgba(125,222,214,.35)}
 </style></head><body><div class="pat"></div><div class="wrap">
 <div class="mono">SB</div>
 <div class="eyebrow">Expert Witness · Laboratory Consultancy</div>
@@ -48,18 +48,18 @@ h1{font-family:'Serif';font-weight:600;font-size:84px;line-height:1.02;margin-to
 </div><div class="rule"></div></body></html>`;
 
 const iconHtml = (size) => `<html><head><style>${fontCss}
-body{width:${size}px;height:${size}px;background:#12284a;display:flex;align-items:center;justify-content:center}
-.r{width:${size * 0.86}px;height:${size * 0.86}px;border-radius:50%;border:${Math.max(1, size * 0.025)}px solid #b08d57;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-weight:600;color:#dcc394;font-size:${size * 0.4}px;letter-spacing:${size * 0.01}px;padding-bottom:${size * 0.02}px}
+body{width:${size}px;height:${size}px;background:#103250;display:flex;align-items:center;justify-content:center}
+.r{width:${size * 0.86}px;height:${size * 0.86}px;border-radius:50%;border:${Math.max(1, size * 0.025)}px solid #16868a;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-weight:600;color:#7dded6;font-size:${size * 0.4}px;letter-spacing:${size * 0.01}px;padding-bottom:${size * 0.02}px}
 </style></head><body><div class="r">SB</div></body></html>`;
 
 const cvHtml = `<html><head><style>${fontCss}
-body{font-family:'Sans';color:#1a2230;padding:64px 70px;font-size:12.5px;line-height:1.6}
-h1{font-family:'Serif';font-size:34px;color:#0c1d38}
-h2{font-family:'Serif';font-size:17px;color:#0c1d38;margin-top:26px;padding-bottom:6px;border-bottom:1px solid #e3dccd}
-.pn{color:#7a5c2a;font-weight:600;letter-spacing:1.5px;margin-top:4px}
-.demo{margin-top:22px;padding:12px 16px;border:1px dashed #7a5c2a;background:#f4ecdc;color:#7a5c2a;font-weight:600}
+body{font-family:'Sans';color:#192f43;padding:64px 70px;font-size:12.5px;line-height:1.6}
+h1{font-family:'Serif';font-size:34px;color:#0b253f}
+h2{font-family:'Serif';font-size:17px;color:#0b253f;margin-top:26px;padding-bottom:6px;border-bottom:1px solid #d9e4ea}
+.pn{color:#006a70;font-weight:600;letter-spacing:1.5px;margin-top:4px}
+.demo{margin-top:22px;padding:12px 16px;border:1px dashed #006a70;background:#e0f5f3;color:#006a70;font-weight:600}
 ul{padding-left:18px;margin-top:8px} li{margin-top:3px}
-.row{display:flex;justify-content:space-between;gap:20px} .row span:last-child{color:#5d6878;white-space:nowrap}
+.row{display:flex;justify-content:space-between;gap:20px} .row span:last-child{color:#536779;white-space:nowrap}
 </style></head><body>
 <h1>Dr Salah Breidi</h1>
 <div class="pn">PhD, FRSC, FIBMS, HCPC, ERT</div>
@@ -103,10 +103,12 @@ await shot(iconHtml(180), 180, 180, pub('apple-touch-icon.png'));
 await shot(iconHtml(192), 192, 192, pub('icon-192.png'));
 await shot(iconHtml(512), 512, 512, pub('icon-512.png'));
 
-const page = await browser.newPage();
-await page.setContent(cvHtml);
-await page.evaluate(() => document.fonts.ready);
-await page.pdf({ path: pub('cv/salah-breidi-cv.pdf'), format: 'A4', printBackground: true });
-console.log('✓', pub('cv/salah-breidi-cv.pdf'));
+if (!process.argv.includes('--brand-only')) {
+  const page = await browser.newPage();
+  await page.setContent(cvHtml);
+  await page.evaluate(() => document.fonts.ready);
+  await page.pdf({ path: pub('cv/salah-breidi-cv.pdf'), format: 'A4', printBackground: true });
+  console.log('✓', pub('cv/salah-breidi-cv.pdf'));
+}
 
 await browser.close();

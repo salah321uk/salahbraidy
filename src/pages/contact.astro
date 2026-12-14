@@ -40,10 +40,10 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
           <h2 id="details-title" class="text-2xl !text-white">{page.panelTitle}</h2>
           <ul class="mt-6 space-y-5 text-[0.9375rem]">
             <li class="flex gap-3.5">
-              <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <Icon name="mail" size={20} class="mt-0.5 shrink-0 text-accent-light" />
               <div>
                 <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Email</p>
-                <a href={`mailto:${contact.email}`} class="break-all text-white underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light">
+                <a href={`mailto:${contact.email}`} class="break-all text-white underline decoration-accent-light/50 underline-offset-4 hover:decoration-accent-light">
                   {contact.email}
                 </a>
                 <DemoTag show={contact.emailIsDemo} class="ml-1" />
@@ -52,7 +52,7 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
             {
               contact.phone && (
                 <li class="flex gap-3.5">
-                  <Icon name="phone" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+                  <Icon name="phone" size={20} class="mt-0.5 shrink-0 text-accent-light" />
                   <div>
                     <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Phone</p>
                     <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="text-white">
@@ -63,23 +63,23 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
               )
             }
             <li class="flex gap-3.5">
-              <LinkedInIcon size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <LinkedInIcon size={20} class="mt-0.5 shrink-0 text-accent-light" />
               <div>
                 <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">LinkedIn</p>
-                <a href={contact.linkedin} target="_blank" rel="noopener" class="text-white underline decoration-gold-light/50 underline-offset-4 hover:decoration-gold-light">
+                <a href={contact.linkedin} target="_blank" rel="noopener" class="text-white underline decoration-accent-light/50 underline-offset-4 hover:decoration-accent-light">
                   View profile<span class="sr-only"> (opens in a new tab)</span>
                 </a>
               </div>
             </li>
             <li class="flex gap-3.5">
-              <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <Icon name="map-pin" size={20} class="mt-0.5 shrink-0 text-accent-light" />
               <div>
                 <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Location</p>
                 <p class="text-white">{contact.location}</p>
               </div>
             </li>
             <li class="flex gap-3.5">
-              <Icon name="clock" size={20} class="mt-0.5 shrink-0 text-gold-light" />
+              <Icon name="clock" size={20} class="mt-0.5 shrink-0 text-accent-light" />
               <div>
                 <p class="text-xs font-semibold tracking-[0.14em] text-white/70 uppercase">Response</p>
                 <p class="text-white">
@@ -90,7 +90,7 @@ const crumbs = [{ label: 'Contact', href: '/contact/' }];
             </li>
           </ul>
           <p class="mt-7 flex gap-3 border-t border-white/15 pt-6 text-sm leading-relaxed text-white/80">
-            <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-gold-light" />
+            <Icon name="lock" size={18} class="mt-0.5 shrink-0 text-accent-light" />
             {page.panelNote}
           </p>
         </div>

@@ -60,10 +60,10 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
         {
           page.expertise.groups.map((g, i) => (
             <div class:list={['card reveal p-7', i === 2 && 'lg:col-span-1']} style={`--reveal-delay:${i * 80}ms`}>
-              <h3 class="font-sans text-xs font-semibold tracking-[0.16em] !text-gold-ink uppercase">{g.label}</h3>
+              <h3 class="font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">{g.label}</h3>
               <ul class="mt-5 flex flex-wrap gap-2">
                 {g.items.map((item) => (
-                  <li class="rounded-full border border-line-strong bg-ivory px-3.5 py-1.5 text-sm font-medium text-navy-800">
+                  <li class="rounded-full border border-line-strong bg-mist px-3.5 py-1.5 text-sm font-medium text-navy-800">
                     {item}
                   </li>
                 ))}
@@ -76,7 +76,7 @@ const crumbs = [{ label: 'Laboratory Consultancy', href: '/consultancy/' }];
   </section>
 
   <!-- Engagement model -->
-  <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="engagement-title">
+  <section class="section border-t border-line bg-mist-200/60" aria-labelledby="engagement-title">
     <div class="container-site">
       <SectionHeading id="engagement-title" title={page.engagement.title} text={page.engagement.intro} />
       <div class="mt-12">

@@ -29,7 +29,7 @@ export function isActive(current: string, href: string): boolean {
   const strip = (p: string) => p.split('?')[0].replace(/\/+$/, '') || '/';
   const cur = strip(current);
   const target = strip(url(href));
-  return cur === target || cur.startsWith(`${target}/`);
+  return cur === target || (strip(href) !== '/' && cur.startsWith(`${target}/`));
 }
 
 /** Format a date in UK style, e.g. 12 March 2026. */

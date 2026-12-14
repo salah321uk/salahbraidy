@@ -28,7 +28,7 @@ const { title, text, primary, secondary } = Astro.props;
       {text && <p class="mt-5 max-w-xl text-lg text-white/80">{text}</p>}
     </div>
     <div class="reveal flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end" style="--reveal-delay:120ms">
-      <a href={url(primary.href)} class="btn btn-gold">
+      <a href={url(primary.href)} class="btn btn-accent">
         {primary.label}
         <Icon name="arrow-right" size={18} />
       </a>

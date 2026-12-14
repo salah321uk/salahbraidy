@@ -21,13 +21,13 @@ const year = new Date().getFullYear();
         <Monogram />
         <span class="font-serif text-xl font-semibold text-white">{person.name}</span>
       </a>
-      <p class="mt-2 text-sm tracking-wide text-gold-light">{person.postNominals}</p>
+      <p class="mt-2 text-sm tracking-wide text-accent-light">{person.postNominals}</p>
       <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">{footer.bio}</p>
     </div>
 
     <!-- Services -->
     <div class="lg:col-span-2">
-      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-light uppercase">Services</h2>
+      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-light uppercase">Services</h2>
       <ul class="mt-5 space-y-3 text-[0.9375rem]">
         {
           nav.services.map((s) => (
@@ -52,7 +52,7 @@ const year = new Date().getFullYear();
 
     <!-- Case areas -->
     <div class="lg:col-span-3">
-      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-light uppercase">Case areas</h2>
+      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-light uppercase">Case areas</h2>
       <ul class="mt-5 space-y-3 text-[0.9375rem]">
         {
           caseAreaPages.map((a) => (
@@ -68,10 +68,10 @@ const year = new Date().getFullYear();
 
     <!-- Contact -->
     <div class="lg:col-span-3">
-      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-gold-light uppercase">Contact</h2>
+      <h2 class="font-sans text-xs font-semibold tracking-[0.16em] text-accent-light uppercase">Contact</h2>
       <ul class="mt-5 space-y-3 text-[0.9375rem]">
         <li class="flex items-start gap-3">
-          <Icon name="mail" size={18} class="mt-1 shrink-0 text-gold-light" />
+          <Icon name="mail" size={18} class="mt-1 shrink-0 text-accent-light" />
           <span>
             <a href={`mailto:${contact.email}`} class="break-all transition-colors hover:text-white">{contact.email}</a>
             <DemoTag show={contact.emailIsDemo} class="ml-1" />
@@ -80,7 +80,7 @@ const year = new Date().getFullYear();
         {
           contact.phone && (
             <li class="flex items-start gap-3">
-              <Icon name="phone" size={18} class="mt-1 shrink-0 text-gold-light" />
+              <Icon name="phone" size={18} class="mt-1 shrink-0 text-accent-light" />
               <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="transition-colors hover:text-white">
                 {contact.phone}
               </a>
@@ -88,11 +88,11 @@ const year = new Date().getFullYear();
           )
         }
         <li class="flex items-start gap-3">
-          <Icon name="map-pin" size={18} class="mt-1 shrink-0 text-gold-light" />
+          <Icon name="map-pin" size={18} class="mt-1 shrink-0 text-accent-light" />
           <span>{contact.location}</span>
         </li>
         <li class="flex items-start gap-3">
-          <LinkedInIcon size={18} class="mt-1 shrink-0 text-gold-light" />
+          <LinkedInIcon size={18} class="mt-1 shrink-0 text-accent-light" />
           <a href={contact.linkedin} class="transition-colors hover:text-white" rel="noopener" target="_blank">
             LinkedIn profile<span class="sr-only"> (opens in a new tab)</span>
           </a>

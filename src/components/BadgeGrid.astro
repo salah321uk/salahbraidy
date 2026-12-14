@@ -31,12 +31,12 @@ const { items, variant = 'grid' } = Astro.props;
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((b, i) => (
         <li class="card reveal flex gap-5 p-6" style={`--reveal-delay:${(i % 3) * 70}ms`}>
-          <span class="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-md border border-gold/60 bg-gold-100 px-2 font-serif text-[0.9375rem] font-semibold text-navy-800">
+          <span class="flex h-14 min-w-14 shrink-0 items-center justify-center rounded-md border border-accent/60 bg-accent-100 px-2 font-serif text-[0.9375rem] font-semibold text-navy-800">
             {b.short}
           </span>
           <div>
             <h3 class="font-sans text-base leading-snug font-semibold text-navy-900">{b.name}</h3>
-            {b.year && <p class="mt-1 text-sm font-medium text-gold-ink">Since {b.year}</p>}
+            {b.year && <p class="mt-1 text-sm font-medium text-accent-ink">Since {b.year}</p>}
             {b.text && <p class="mt-1.5 text-[0.9375rem] leading-relaxed text-slate">{b.text}</p>}
           </div>
         </li>

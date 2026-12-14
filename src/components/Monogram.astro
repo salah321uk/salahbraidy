@@ -16,7 +16,7 @@ const { size = 'sm', class: className = '' } = Astro.props;
   size === 'sm' ? (
     <span
       class:list={[
-        'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-gold/70 bg-navy-800 font-serif text-[0.95rem] font-semibold tracking-wide text-gold-light',
+        'inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-navy-900 bg-navy-900 font-serif text-lg font-medium tracking-tight text-white shadow-[inset_0_0_0_1px_var(--color-accent-light)]',
         className,
       ]}
       aria-hidden="true"
@@ -32,22 +32,22 @@ const { size = 'sm', class: className = '' } = Astro.props;
     >
       <defs>
         <linearGradient id="mono-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#1c3a64" />
-          <stop offset="1" stop-color="#08142a" />
+          <stop offset="0" stop-color="#164665" />
+          <stop offset="1" stop-color="#071b30" />
         </linearGradient>
       </defs>
       <rect width="400" height="480" fill="url(#mono-bg)" />
-      <g fill="none" stroke="#b08d57" stroke-opacity="0.22" stroke-width="1">
+      <g fill="none" stroke="#16868a" stroke-opacity="0.22" stroke-width="1">
         <path d="M300 40l52 30v60l-52 30-52-30V70zM352 130l52 30M248 130l-40 24M300 160v60" />
         <path d="M70 330l40 23v46l-40 23-40-23v-46zM110 399l36 21M30 353l-30-17" />
       </g>
-      <g fill="#b08d57" fill-opacity="0.4">
+      <g fill="#16868a" fill-opacity="0.4">
         <circle cx="300" cy="40" r="3" />
         <circle cx="352" cy="130" r="3" />
         <circle cx="70" cy="330" r="3" />
       </g>
-      <circle cx="200" cy="225" r="112" fill="none" stroke="#dcc394" stroke-opacity="0.55" stroke-width="1.25" />
-      <circle cx="200" cy="225" r="101" fill="none" stroke="#dcc394" stroke-opacity="0.22" stroke-width="1" />
+      <circle cx="200" cy="225" r="112" fill="none" stroke="#7dded6" stroke-opacity="0.55" stroke-width="1.25" />
+      <circle cx="200" cy="225" r="101" fill="none" stroke="#7dded6" stroke-opacity="0.22" stroke-width="1" />
       <text
         x="200"
         y="257"
@@ -56,7 +56,7 @@ const { size = 'sm', class: className = '' } = Astro.props;
         font-size="92"
         font-weight="500"
         letter-spacing="4"
-        fill="#dcc394"
+        fill="#7dded6"
       >
         {person.initials}
       </text>
@@ -68,7 +68,7 @@ const { size = 'sm', class: className = '' } = Astro.props;
         font-size="13"
         font-weight="600"
         letter-spacing="4.5"
-        fill="#dcc394"
+        fill="#7dded6"
         fill-opacity="0.85"
       >
         FORENSIC TOXICOLOGY

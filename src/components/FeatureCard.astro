@@ -1,7 +1,7 @@
 ---
 /**
  * FeatureCard – title + short text, with an optional quiet icon.
- *  - "line":  thin gold rule on top, no box (default; calm and easy to scan)
+ *  - "line":  thin accent rule on top, no box (default; calm and easy to scan)
  *  - "card":  white card with border
  */
 import Icon from './Icon.astro';
@@ -19,10 +19,10 @@ const { icon, title, text, demo = false, delay = 0, variant = 'line' } = Astro.p
 ---
 
 <div
-  class:list={['reveal h-full', variant === 'card' ? 'card p-7' : 'border-t border-gold/60 pt-5']}
+  class:list={['reveal h-full', variant === 'card' ? 'card p-7' : 'border-t border-accent/60 pt-5']}
   style={`--reveal-delay:${delay}ms`}
 >
-  {icon && <Icon name={icon} size={24} strokeWidth={1.4} class="mb-4 text-gold-ink" />}
+  {icon && <Icon name={icon} size={24} strokeWidth={1.4} class="mb-4 text-accent-ink" />}
   <h3 class="text-xl">
     {title}
     {demo && <DemoTag class="ml-1.5 -translate-y-0.5" />}

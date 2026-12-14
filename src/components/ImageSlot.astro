@@ -39,7 +39,7 @@ const hasFallback = Astro.slots.has('default');
 
 {
   image ? (
-    <div class:list={['overflow-hidden bg-ivory-200', aspect, className]}>
+    <div class:list={['overflow-hidden bg-mist-200', aspect, className]}>
       <Image
         src={image}
         alt={slot.alt}
@@ -56,7 +56,7 @@ const hasFallback = Astro.slots.has('default');
     <div class:list={['relative overflow-hidden', aspect, className]}>
       <slot />
       {SHOW_DEMO_LABELS && (
-        <span class="absolute bottom-3 left-3 rounded-full border border-dashed border-gold-ink/60 bg-gold-100 px-2.5 py-1 text-[0.6875rem] leading-none font-semibold text-gold-ink">
+        <span class="absolute bottom-3 left-3 rounded-full border border-dashed border-accent-ink/60 bg-accent-100 px-2.5 py-1 text-[0.6875rem] leading-none font-semibold text-accent-ink">
           Add photo: {slot.file}.jpg
         </span>
       )}
@@ -65,7 +65,7 @@ const hasFallback = Astro.slots.has('default');
     SHOW_DEMO_LABELS && (
       <div
         class:list={[
-          'photo-placeholder relative flex flex-col items-center justify-center overflow-hidden border border-dashed border-gold/60 bg-ivory-200 text-center',
+          'photo-placeholder relative flex flex-col items-center justify-center overflow-hidden border border-dashed border-accent/60 bg-mist-200 text-center',
           compact ? 'gap-1.5 p-4' : 'gap-3 p-6 sm:p-8',
           aspect,
           className,
@@ -73,7 +73,7 @@ const hasFallback = Astro.slots.has('default');
         role="img"
         aria-label={`Photo space: ${slot.alt}`}
       >
-        <Icon name="camera" size={compact ? 22 : 28} strokeWidth={1.25} class="text-gold-ink" />
+        <Icon name="camera" size={compact ? 22 : 28} strokeWidth={1.25} class="text-accent-ink" />
         <p class="font-mono text-[0.8125rem] font-semibold text-navy-800">{slot.file}.jpg</p>
         {!compact && <p class="max-w-sm text-[0.8125rem] leading-relaxed text-slate">{slot.brief}</p>}
       </div>

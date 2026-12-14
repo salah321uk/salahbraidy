@@ -19,7 +19,7 @@ const trail = [{ label: 'Home', href: '/' }, ...crumbs];
     {
       trail.map((c, i) => (
         <li class="flex items-center gap-2">
-          {i > 0 && <Icon name="chevron-right" size={14} class="text-gold-ink" />}
+          {i > 0 && <Icon name="chevron-right" size={14} class="text-accent-ink" />}
           {i === trail.length - 1 ? (
             <span aria-current="page" class="text-navy-900">
               {c.label}

@@ -41,7 +41,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
             class:list={['reveal flex flex-col', i > 0 && 'lg:border-l lg:border-white/15 lg:pl-8']}
             style={`--reveal-delay:${i * 80}ms`}
           >
-            <dt class="font-serif text-2xl text-gold-light sm:text-[1.75rem]">{t.title}</dt>
+            <dt class="font-serif text-2xl text-accent-light sm:text-[1.75rem]">{t.title}</dt>
             <dd class="mt-1.5 text-sm leading-snug text-white/80 sm:text-[0.9375rem]">{t.text}</dd>
           </div>
         ))
@@ -91,7 +91,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
         <dl class:list={['mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2', !labPhoto && 'lg:grid-cols-4']}>
           {
             home.why.points.map((p, i) => (
-              <div class="reveal border-t border-gold/60 pt-5" style={`--reveal-delay:${i * 80}ms`}>
+              <div class="reveal border-t border-accent/60 pt-5" style={`--reveal-delay:${i * 80}ms`}>
                 <dt class="font-serif text-xl text-navy-900">{p.title}</dt>
                 <dd class="mt-2 text-[0.9875rem] leading-relaxed text-slate">{p.text}</dd>
               </div>
@@ -130,7 +130,7 @@ const quotes = testimonials.filter((t) => SHOW_DEMO_LABELS || !t.demo);
   )}
 
   <!-- Latest insights -->
-  <section class="section border-t border-line bg-ivory-200/60" aria-labelledby="insights-title">
+  <section class="section border-t border-line bg-mist-200/60" aria-labelledby="insights-title">
     <div class="container-site">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <SectionHeading id="insights-title" {...home.insightsIntro} />

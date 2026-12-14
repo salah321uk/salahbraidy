@@ -30,14 +30,14 @@ const { photo, title, text, href, cta = 'Learn more', delay = 0 } = Astro.props;
   <h3 class="text-2xl">
     <a
       href={url(href)}
-      class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-gold-ink"
+      class="after:absolute after:inset-0 after:rounded-[var(--radius-card)] focus:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-4 focus-visible:after:outline-accent-ink"
     >
       {title}
     </a>
   </h3>
   <p class="mt-3 text-slate">{text}</p>
   <span class="mt-auto inline-flex items-center gap-2 pt-5 text-[0.9375rem] font-semibold text-navy-800" aria-hidden="true">
-    <span class="underline decoration-gold/60 underline-offset-4 group-hover:decoration-navy-800">{cta}</span>
+    <span class="underline decoration-accent/60 underline-offset-4 group-hover:decoration-navy-800">{cta}</span>
     <Icon name="arrow-right" size={17} class="transition-transform duration-300 group-hover:translate-x-1" />
   </span>
 </article>

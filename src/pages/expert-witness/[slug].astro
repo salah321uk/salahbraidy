@@ -64,7 +64,7 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
                 <ul class="mt-5 space-y-3">
                   {s.points.map((pt) => (
                     <li class="flex gap-3.5 text-[1.0625rem] leading-relaxed text-ink">
-                      <Icon name="check" size={18} class="mt-1.5 shrink-0 text-gold-ink" />
+                      <Icon name="check" size={18} class="mt-1.5 shrink-0 text-accent-ink" />
                       <span>{pt}</span>
                     </li>
                   ))}
@@ -79,18 +79,18 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
       <aside class="lg:col-span-5" aria-label="Instructing Dr Breidi">
         <div class="space-y-6 lg:sticky lg:top-28">
           <div class="card reveal p-7">
-            <h2 class="font-sans text-xs font-semibold tracking-[0.16em] !text-gold-ink uppercase">How Dr Breidi can help</h2>
+            <h2 class="font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">How Dr Breidi can help</h2>
             <ul class="mt-5 space-y-3.5">
               {
                 area.help.map((h) => (
                   <li class="flex gap-3 text-[0.9875rem] leading-snug text-navy-900">
-                    <Icon name="circle-check" size={18} class="mt-0.5 shrink-0 text-gold-ink" />
+                    <Icon name="circle-check" size={18} class="mt-0.5 shrink-0 text-accent-ink" />
                     <span>{h}</span>
                   </li>
                 ))
               }
             </ul>
-            <h2 class="mt-8 font-sans text-xs font-semibold tracking-[0.16em] !text-gold-ink uppercase">Usually instructed by</h2>
+            <h2 class="mt-8 font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">Usually instructed by</h2>
             <ul class="mt-4 flex flex-wrap gap-2">
               {
                 area.audience.map((a) => (
@@ -105,13 +105,13 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
             <p class="mt-2 text-[0.9375rem] text-white/80">
               Send a brief outline and your deadlines. Please leave out confidential details at this stage.
             </p>
-            <a href={url(instruct.href)} class="btn btn-gold mt-6 w-full justify-center">
+            <a href={url(instruct.href)} class="btn btn-accent mt-6 w-full justify-center">
               {instruct.label} <Icon name="arrow-right" size={18} />
             </a>
             {
               contact.phone && (
                 <a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="mt-4 flex items-center justify-center gap-2 text-sm text-white/85 hover:text-white">
-                  <Icon name="phone" size={16} class="text-gold-light" /> {contact.phone}
+                  <Icon name="phone" size={16} class="text-accent-light" /> {contact.phone}
                 </a>
               )
             }
@@ -143,9 +143,9 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
             <li class="reveal" style={`--reveal-delay:${i * 60}ms`}>
               <a
                 href={url(`/expert-witness/${o.slug}/`)}
-                class="card group flex h-full items-center gap-4 p-5 transition-colors hover:border-gold/60"
+                class="card group flex h-full items-center gap-4 p-5 transition-colors hover:border-accent/60"
               >
-                <Icon name={o.icon} size={24} strokeWidth={1.25} class="shrink-0 text-gold-ink" />
+                <Icon name={o.icon} size={24} strokeWidth={1.25} class="shrink-0 text-accent-ink" />
                 <span class="font-serif text-lg leading-snug text-navy-900">{o.label}</span>
                 <Icon name="arrow-right" size={17} class="ml-auto shrink-0 text-navy-800 transition-transform group-hover:translate-x-1" />
               </a>

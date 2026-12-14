@@ -85,9 +85,9 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
             <li class="reveal" style={`--reveal-delay:${i * 60}ms`}>
               <a
                 href={url(a.href)}
-                class="card group flex h-full items-center gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-gold/60 lg:flex-col lg:items-start lg:p-6"
+                class="card group flex h-full items-center gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/60 lg:flex-col lg:items-start lg:p-6"
               >
-                <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-gold-ink" />
+                <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-accent-ink" />
                 <span class="font-serif text-lg leading-snug text-navy-900">{a.label}</span>
                 <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 lg:mt-auto lg:ml-0">
                   <span class="hidden lg:inline">Read more</span>
@@ -102,7 +102,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   </section>
 
   <!-- How to instruct -->
-  <section class="section border-y border-line bg-ivory-200/60" aria-labelledby="process-title">
+  <section class="section border-y border-line bg-mist-200/60" aria-labelledby="process-title">
     <div class="container-site">
       <SectionHeading id="process-title" title={page.process.title} text={page.process.intro} />
       <div class="mt-12">

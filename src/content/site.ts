@@ -182,6 +182,11 @@ export type PhotoName = keyof typeof photos;
  * ------------------------------------------------------------------------- */
 
 export const nav = {
+  home: { label: 'Home', href: '/' },
+  specialty: 'Forensic Toxicology',
+  servicesLabel: 'Services',
+  openMenu: 'Open menu',
+  closeMenu: 'Close menu',
   services: [
     {
       label: 'Expert Witness',
