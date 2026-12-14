@@ -276,7 +276,7 @@ export const seo = {
     consultancy: {
       title: 'Toxicology Laboratory Consultancy & ISO 15189',
       description:
-        'Toxicology laboratory consultancy covering ISO 15189 and ISO 22870 readiness, quality systems, method validation, chain of custody and laboratory growth.',
+        'Toxicology laboratory consultancy covering ISO 15189 readiness, point-of-care testing, quality systems, method validation, chain of custody and laboratory growth.',
     },
     training: {
       title: 'Toxicology Training & CPD for Legal Teams',
@@ -810,7 +810,7 @@ export const consultancy = {
   hero: {
     eyebrow: 'Laboratory and Quality Consultancy',
     title: 'Support for toxicology laboratories, from accreditation to growth',
-    text: 'Senior, hands-on help from a former Laboratory Director and Head of Toxicology. Build quality in, prepare for ISO 15189 and ISO 22870 assessment, and grow with confidence.',
+    text: 'Senior, hands-on help from a former Laboratory Director and Head of Toxicology. Prepare for ISO 15189 assessment, review point-of-care testing and plan new services.',
     cta: { label: 'Book a discovery call', href: '/contact/?service=consultancy' },
     photo: 'consultancy' as const,
   },
@@ -818,7 +818,7 @@ export const consultancy = {
     title: 'Who it is for',
     items: [
       { title: 'Toxicology and testing laboratories', text: 'Clinical, forensic and workplace laboratories improving quality or preparing for assessment.' },
-      { title: 'Clinics', text: 'Clinics adding point of care testing under ISO 22870.' },
+      { title: 'Clinics', text: 'Clinics introducing point-of-care testing under ISO 15189:2022.' },
       { title: 'New providers', text: 'Organisations entering the drug, alcohol or DNA testing market.' },
       { title: 'Growing laboratories', text: 'Laboratories adding capacity, new sites or new methods.' },
     ],
@@ -829,7 +829,7 @@ export const consultancy = {
     items: [
       {
         icon: 'shield-check',
-        title: 'ISO 15189 and ISO 22870 readiness',
+        title: 'ISO 15189 readiness and point-of-care testing',
         text: 'Gap analysis, document review and practical preparation for accreditation assessment.',
       },
       {
@@ -864,7 +864,7 @@ export const consultancy = {
     title: 'Technical expertise',
     groups: [
       { label: 'Analytical techniques', items: ['LC-MS/MS', 'GC-MS', 'AAS', 'ICP', 'UV', 'FT-IR'] },
-      { label: 'Standards', items: ['ISO 15189', 'ISO 22870'] },
+      { label: 'Standards', items: ['ISO 15189:2022, including point-of-care testing'] },
       {
         label: 'Laboratory leadership',
         items: [
@@ -1571,7 +1571,7 @@ export const glossary: GlossaryTerm[] = [
     id: 'iso-22870',
     term: 'ISO 22870',
     definition:
-      'The international standard for point of care testing, meaning tests carried out near the patient rather than in the main laboratory. It is used together with ISO 15189.',
+      'An earlier standard for point-of-care testing, where testing takes place near the patient. ISO 15189:2022 now incorporates point-of-care testing requirements for medical laboratories.',
     aliases: ['ISO 22870'],
     related: { label: 'Laboratory consultancy', href: '/consultancy/' },
   },
@@ -1654,7 +1654,7 @@ export const glossary: GlossaryTerm[] = [
     id: 'single-joint-expert',
     term: 'Single joint expert',
     definition:
-      'An expert instructed jointly by all parties to a case, rather than by one side. The expert’s report is shared with every party and the court.',
+      'An expert who provides evidence on behalf of two or more parties in the same proceedings. The expert owes a duty to the court.',
     aliases: ['single joint expert', 'Single joint expert'],
     related: { label: 'Expert witness services', href: '/expert-witness/' },
   },

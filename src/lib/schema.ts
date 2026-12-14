@@ -209,7 +209,7 @@ export function serviceSchema(
     serviceType: s.serviceType,
     description: s.description,
     url: pageUrl,
-    provider: { '@id': id.person },
+    provider: { '@type': 'Person', '@id': id.person, name: person.name, url: absoluteUrl('/about/', site) },
     brand: { '@id': id.service },
     areaServed: [
       { '@type': 'Country', name: 'United Kingdom' },
@@ -311,11 +311,11 @@ export function glossarySchema(site: Site) {
   };
 }
 
-export function faqSchema(items: { q: string; a: string }[]) {
+export function faqSchema(items: { q: string; a: string; demo?: boolean }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map((f) => ({
+    mainEntity: items.filter((f) => !f.demo).map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },

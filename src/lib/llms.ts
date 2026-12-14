@@ -34,7 +34,7 @@ const confirmed = <T extends object>(items: readonly T[]) => items.filter((i) =>
 
 export async function buildLlms(site: URL | undefined, full: boolean): Promise<string> {
   const abs = (path: string) => absoluteUrl(path, site);
-  const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort(
+  const posts = (await getCollection('insights', ({ data }) => !data.hidden && !data.demo)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   const confirmedFaqs = confirmed(faqs);
@@ -143,7 +143,7 @@ A: ${f.a}
   }
 
   if (full) {
-    for (const p of confirmed(posts.map((p) => ({ ...p, demo: p.data.demo })))) {
+    for (const p of posts) {
       lines.push(
         '',
         '---',

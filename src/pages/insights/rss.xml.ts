@@ -11,7 +11,7 @@ const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = async ({ site }) => {
-  const posts = (await getCollection('insights', ({ data }) => !data.hidden)).sort(
+  const posts = (await getCollection('insights', ({ data }) => !data.hidden && !data.demo)).sort(
     (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
   );
   const feedUrl = absoluteUrl('/insights/rss.xml', site);
