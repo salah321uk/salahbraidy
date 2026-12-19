@@ -3,6 +3,7 @@
 import GuideLinks from '../components/GuideLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
+import CaseAreas from '../components/CaseAreas.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import FeatureCard from '../components/FeatureCard.astro';
 import Steps from '../components/Steps.astro';
@@ -37,8 +38,10 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
 >
   <PageHeader crumbs={crumbs} {...page.hero} />
 
+  <CaseAreas />
+
   <!-- Who it is for -->
-  <section class="section" aria-labelledby="audience-title">
+  <section class="section bg-paper" aria-labelledby="audience-title">
     <div class="container-site">
       <SectionHeading id="audience-title" title={page.audience.title} />
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -48,7 +51,7 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
   </section>
 
   <!-- Services -->
-  <section class="section border-y border-line bg-paper" aria-labelledby="ew-services-title">
+  <section class="section border-t border-line bg-paper" aria-labelledby="ew-services-title">
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
         <div class="lg:sticky lg:top-28">
@@ -65,7 +68,6 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
               <div>
                 <h3 class="text-xl sm:text-2xl">
                   {s.title}
-                  
                 </h3>
                 <p class="mt-2 text-slate">{s.text}</p>
               </div>
@@ -76,34 +78,8 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
     </div>
   </section>
 
-  <!-- Case areas -->
-  <section class="section" aria-labelledby="areas-title">
-    <div class="container-site">
-      <SectionHeading id="areas-title" title={page.caseAreas.title} />
-      <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          page.caseAreas.items.map((a, i) => (
-            <li class="reveal" style={`--reveal-delay:${i * 60}ms`}>
-              <a
-                href={url(a.href)}
-                class="card group flex h-full items-center gap-4 p-5 transition-[border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-accent/60 lg:flex-col lg:items-start lg:p-6"
-              >
-                <Icon name={a.icon} size={26} strokeWidth={1.25} class="shrink-0 text-accent-ink" />
-                <span class="font-serif text-lg leading-snug text-navy-900">{a.label}</span>
-                <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold text-navy-800 lg:mt-auto lg:ml-0">
-                  <span class="hidden lg:inline">Read more</span>
-                  <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
-                </span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
   <!-- How to instruct -->
-  <section class="section border-y border-line bg-mist-200/60" aria-labelledby="process-title">
+  <section id="instructions" class="section border-y border-line bg-mist-200/60" aria-labelledby="process-title">
     <div class="container-site">
       <SectionHeading id="process-title" title={page.process.title} text={page.process.intro} />
       <div class="mt-12">
@@ -117,13 +93,15 @@ const crumbs = [{ label: 'Expert Witness', href: '/expert-witness/' }];
           </h3>
           <p class="mt-2 text-slate">{page.fees.text}</p>
         </div>
-        <a href={url(page.hero.cta.href)} class="btn btn-primary shrink-0">Request a quote</a>
+        <a href={url(page.hero.cta.href)} class="btn btn-primary shrink-0">
+          {page.fees.request} <Icon name="arrow-right" size={18} />
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FAQ -->
-  <section id="faq" class="section" aria-labelledby="faq-title">
+  <section id="faq" class="section bg-paper" aria-labelledby="faq-title">
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
         <SectionHeading id="faq-title" title={page.faqTitle} />

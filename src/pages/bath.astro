@@ -12,11 +12,11 @@ const crumbs = [{ label: bath.link, href: bath.path }];
 <BaseLayout title={bath.title} description={bath.description} crumbs={crumbs} jsonLd={[bathSchema(Astro.site)]}>
   <PageHeader crumbs={crumbs} title={bath.title} eyebrow={person.name} text={bath.intro} photo="bath">
     <div class="mt-7 flex flex-wrap items-center gap-5">
-      <a class="btn btn-primary" href={url('/contact/')}>
+      <a class="btn btn-accent" href={url('/contact/')}>
         {bath.enquiry} <Icon name="arrow-right" size={18} />
       </a>
       {contact.phone && (
-        <a class="link inline-flex items-center gap-2 text-base font-semibold" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
+        <a class="inline-flex items-center gap-2 text-base font-semibold underline-offset-4 hover:underline" href={`tel:${contact.phone.replace(/\s/g, '')}`}>
           <Icon name="phone" size={18} /> {contact.phone}
         </a>
       )}

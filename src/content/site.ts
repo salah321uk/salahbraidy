@@ -409,12 +409,11 @@ export const home = {
   servicesIntro: {
     title: 'Areas of expertise',
   },
-  caseAreas: 'Expert witness case areas',
   profileLink: 'Read the full profile',
   insightsLink: 'All insights',
   why: {
     eyebrow: 'Why instruct Dr Breidi',
-    title: 'Experience on both sides of the result',
+    title: 'From the laboratory to the courtroom',
     text: 'Dr Breidi has run toxicology laboratories and given evidence on their results in court. He knows how a result is produced, and how it should be explained.',
     points: [
       {
@@ -456,8 +455,8 @@ export const services = [
     photo: 'expertWitness' as const,
     title: 'Expert Witness',
     href: '/expert-witness/',
-    text: 'Independent toxicology reports and oral evidence in criminal, civil and family proceedings and tribunals.',
-    cta: 'Reports and case areas',
+    text: 'Independent reports, reviews of test results and oral evidence for courts and tribunals.',
+    cta: 'Expert witness services',
   },
   {
     id: 'consultancy',
@@ -465,8 +464,8 @@ export const services = [
     photo: 'consultancy' as const,
     title: 'Laboratory Consultancy',
     href: '/consultancy/',
-    text: 'Hands-on support for testing laboratories with accreditation, quality systems, methods and growth.',
-    cta: 'Consultancy services',
+    text: 'Support for testing laboratories preparing for assessment, reviewing methods or adding services.',
+    cta: 'Laboratory support',
   },
   {
     id: 'training',
@@ -474,7 +473,7 @@ export const services = [
     photo: 'training' as const,
     title: 'Training & CPD',
     href: '/training/',
-    text: 'CPD accredited training that helps legal teams read, question and use toxicology evidence.',
+    text: 'Accredited CPD webinars and in-house training for legal teams working with toxicology evidence.',
     cta: 'Courses and webinars',
   },
 ] as const;
@@ -485,10 +484,10 @@ export const services = [
 
 export const expertWitness = {
   hero: {
-    eyebrow: 'Expert Witness Services',
+    eyebrow: 'Expert witness services',
     title: 'Toxicology expert witness for UK courts',
-    text: 'Independent toxicology expert reports for criminal, civil and family proceedings and tribunals. Written for the court, based on the science and delivered on time.',
-    cta: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
+    text: 'Dr Breidi interprets drug and alcohol results for criminal, civil and family proceedings and tribunals. Each report explains how the tests were carried out and what conclusions the evidence supports.',
+    cta: { label: 'Discuss a case', href: '/contact/?service=expert-witness' },
     photo: 'expertWitness' as const,
   },
   audience: {
@@ -532,17 +531,19 @@ export const expertWitness = {
     ],
   },
   caseAreas: {
-    title: 'Case areas',
-    items: [
-      { icon: 'baby', label: 'Family law and child custody', href: '/expert-witness/family-law-hair-strand-testing/' },
-      { icon: 'gavel', label: 'Criminal forensic toxicology', href: '/expert-witness/criminal-toxicology/' },
-      { icon: 'car', label: 'Drink and drug driving', href: '/expert-witness/drink-and-drug-driving/' },
-      { icon: 'microscope', label: 'Post-mortem toxicology and cause of death', href: '/expert-witness/post-mortem-toxicology/' },
-    ],
+    title: 'Expert witness case areas',
+    label: 'For legal teams',
+    intro: 'Dr Breidi accepts private and legal aid instructions. You receive a written fee estimate and a proposed timetable before you decide whether to instruct him.',
+    processLink: 'How to instruct Dr Breidi',
+    sidebar: 'Instructing Dr Breidi',
+    helpTitle: 'How Dr Breidi can help',
+    audienceTitle: 'Usually instructed by',
+    othersTitle: 'Other case areas',
+    allServices: 'All expert witness services',
   },
   process: {
-    title: 'How to instruct',
-    intro: 'A simple process that fits around court timetables.',
+    title: 'How to instruct Dr Breidi',
+    intro: 'If a hearing is close, include the date in your first message. Dr Breidi usually replies the same working day.',
     steps: [
       {
         title: 'Enquiry',
@@ -563,15 +564,16 @@ export const expertWitness = {
     ],
   },
   fees: {
-    title: 'Fees and availability on request',
-    text: 'Fees depend on the amount of material and the questions asked. You receive a written estimate before any work begins. Legal aid funded and privately funded instructions are both accepted.',
+    title: 'Fees and funding',
+    text: 'Fees depend on the questions and the amount of material to review. Dr Breidi provides a written estimate for both legal aid and privately funded cases.',
+    request: 'Request a fee estimate',
   },
   faqTitle: 'Common questions',
   cta: {
-    title: 'Need a toxicology expert for a case?',
-    text: 'Send a brief outline and your deadlines. You will receive a conflict check, a fee estimate and a timetable.',
-    primary: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
-    secondary: { label: 'Read the questions', href: '#faq' },
+    title: 'Discuss a case with Dr Breidi',
+    text: 'Send a short outline, your questions and any hearing dates. Please leave out confidential details at this stage.',
+    primary: { label: 'Make an enquiry', href: '/contact/?service=expert-witness' },
+    secondary: { label: 'Common questions', href: '#faq' },
   },
 };
 
@@ -882,10 +884,10 @@ export const caseAreaPages: CaseAreaPage[] = [
 
 export const consultancy = {
   hero: {
-    eyebrow: 'Laboratory and Quality Consultancy',
-    title: 'Support for toxicology laboratories, from accreditation to growth',
-    text: 'Senior, hands-on help from a former Laboratory Director and Head of Toxicology. Prepare for ISO 15189 assessment, review point-of-care testing and plan new services.',
-    cta: { label: 'Book a discovery call', href: '/contact/?service=consultancy' },
+    eyebrow: 'Laboratory consultancy',
+    title: 'Quality and accreditation support for laboratories',
+    text: 'Dr Breidi helps testing laboratories prepare for ISO 15189 assessment, review point-of-care testing and plan new services. He has worked as a Laboratory Director and Head of Toxicology.',
+    cta: { label: 'Discuss a project', href: '/contact/?service=consultancy' },
     photo: 'consultancy' as const,
   },
   audience: {
@@ -981,7 +983,7 @@ export const training = {
   hero: {
     eyebrow: 'Training and CPD',
     title: 'Toxicology training for legal professionals',
-    text: 'Practical, CPD accredited training that helps solicitors, barristers and local authority teams read, question and use toxicology evidence with confidence.',
+    text: 'Learn how to read an expert report, question test results and assess the limits of the evidence. Training is available for solicitors, barristers and local authority teams.',
     cta: { label: 'Ask about training', href: '/contact/?service=training' },
     photo: 'training' as const,
   },
@@ -1767,10 +1769,10 @@ export const notFound = {
 
 /** Call to action band at the bottom of the home page. */
 export const finalCta = {
-  title: 'Discuss your case with an independent toxicology expert',
-  text: 'Send a brief outline and your deadlines. You will receive a prompt reply, a conflict check and clear next steps.',
-  primary: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
-  secondary: { label: 'Book a Consultation', href: '/contact/?service=consultancy' },
+  title: 'Speak to Dr Breidi',
+  text: 'Describe the help you need and any deadlines. Please leave out confidential case details.',
+  primary: { label: 'Get in touch', href: '/contact/' },
+  secondary: { label: 'View qualifications', href: '/about/#credentials-title' },
 };
 
 /* ---------------------------------------------------------------------------

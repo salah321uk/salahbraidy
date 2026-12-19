@@ -30,7 +30,7 @@ const reading = [
   ...guides.filter((g) => g.group === 'reports'),
 ].slice(0, 3);
 const others = caseAreaPages.filter((a) => a.slug !== area.slug);
-const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' };
+const { caseAreas, fees, hero } = expertWitness;
 ---
 
 <BaseLayout
@@ -52,7 +52,7 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
     faqSchema(area.faqs),
   ]}
 >
-  <PageHeader crumbs={crumbs} eyebrow={area.eyebrow} title={area.title} text={area.intro} cta={instruct} />
+  <PageHeader crumbs={crumbs} eyebrow={area.eyebrow} title={area.title} text={area.intro} cta={hero.cta} />
 
   <div class="container-site section">
     <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -81,10 +81,10 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
       </div>
 
       <!-- Sidebar -->
-      <aside class="lg:col-span-5" aria-label="Instructing Dr Breidi">
+      <aside class="lg:col-span-5" aria-label={caseAreas.sidebar}>
         <div class="space-y-6 lg:sticky lg:top-28">
           <div class="card reveal p-7">
-            <h2 class="font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">How Dr Breidi can help</h2>
+            <h2 class="font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">{caseAreas.helpTitle}</h2>
             <ul class="mt-5 space-y-3.5">
               {
                 area.help.map((h) => (
@@ -95,7 +95,7 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
                 ))
               }
             </ul>
-            <h2 class="mt-8 font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">Usually instructed by</h2>
+            <h2 class="mt-8 font-sans text-xs font-semibold tracking-[0.16em] !text-accent-ink uppercase">{caseAreas.audienceTitle}</h2>
             <ul class="mt-4 flex flex-wrap gap-2">
               {
                 area.audience.map((a) => (
@@ -106,12 +106,12 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
           </div>
 
           <div class="on-dark reveal rounded-[var(--radius-card)] bg-navy-900 p-7 text-white">
-            <p class="font-serif text-2xl text-white">Discuss a case</p>
+            <h2 class="font-serif text-2xl text-white">{fees.title}</h2>
             <p class="mt-2 text-[0.9375rem] text-white/80">
-              Send a brief outline and your deadlines. Please leave out confidential details at this stage.
+              {caseAreas.intro}
             </p>
-            <a href={url(instruct.href)} class="btn btn-accent mt-6 w-full justify-center">
-              {instruct.label} <Icon name="arrow-right" size={18} />
+            <a href={url(hero.cta.href)} class="btn btn-accent mt-6 w-full justify-center">
+              {fees.request} <Icon name="arrow-right" size={18} />
             </a>
             {
               contact.phone && (
@@ -130,7 +130,7 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
   <section id="faq" class="section border-t border-line bg-paper" aria-labelledby="faq-title">
     <div class="container-site grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div class="lg:col-span-4">
-        <SectionHeading id="faq-title" title="Common questions" />
+        <SectionHeading id="faq-title" title={expertWitness.faqTitle} />
       </div>
       <div class="lg:col-span-8">
         <FAQ items={area.faqs} />
@@ -141,7 +141,7 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
   <!-- Other case areas -->
   <section class="section" aria-labelledby="others-title">
     <div class="container-site">
-      <h2 id="others-title" class="reveal text-3xl">Other case areas</h2>
+      <h2 id="others-title" class="reveal text-3xl">{caseAreas.othersTitle}</h2>
       <ul class="mt-8 grid gap-4 sm:grid-cols-3">
         {
           others.map((o, i) => (
@@ -162,5 +162,5 @@ const instruct = { label: 'Instruct an Expert', href: '/contact/?service=expert-
   </section>
 
   <GuideLinks items={reading} />
-  <CTA {...expertWitness.cta} secondary={{ label: 'All expert witness services', href: '/expert-witness/' }} />
+  <CTA {...expertWitness.cta} secondary={{ label: caseAreas.allServices, href: '/expert-witness/' }} />
 </BaseLayout>
