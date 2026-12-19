@@ -29,6 +29,7 @@ const { name, class: className = '', sizes = '100vw', priority = false, compact 
 const slot = photos[name];
 const image = getPhoto(name);
 const maxWidth = image && Math.min(image.width, 1920);
+const widths = name === 'headshot' ? [160, 320, 480, 640, 800, 1200] : [480, 800, 1200, 1600];
 const aspect = {
   portrait: 'aspect-[4/5]',
   landscape: 'aspect-[3/2]',
@@ -44,10 +45,10 @@ const hasFallback = Astro.slots.has('default');
       <Image
         src={image}
         alt={slot.alt}
-        widths={[480, 800, 1200, 1600].filter((w) => w < maxWidth).concat(maxWidth)}
+        widths={widths.filter((w) => w < maxWidth).concat(maxWidth)}
         sizes={sizes}
         format="webp"
-        quality={name === 'headshot' ? 90 : 78}
+        quality={name === 'headshot' ? 86 : 78}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         class="h-full w-full object-cover"

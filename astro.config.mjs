@@ -46,6 +46,8 @@ export default defineConfig({
     }),
   ],
   vite: {
+    // Inline small page styles while keeping the shared stylesheet cacheable.
+    build: { assetsInlineLimit: 6144 },
     plugins: [tailwindcss()],
   },
 });
