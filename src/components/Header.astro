@@ -50,7 +50,7 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
           </button>
           <div
             id="services-menu"
-            class="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility] duration-200 data-[open=true]:visible data-[open=true]:opacity-100"
+            class="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-200 data-[open=true]:visible data-[open=true]:opacity-100"
             data-dropdown-menu
           >
             <ul class="card overflow-hidden p-2 shadow-[0_18px_40px_-18px_rgb(12_29_56/0.35)]">
@@ -194,15 +194,17 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
         setOpen(true);
       });
       dropdown.addEventListener('mouseleave', () => {
-        closeTimer = window.setTimeout(() => setOpen(false), 150);
+        closeTimer = window.setTimeout(() => {
+          if (!menu.contains(document.activeElement)) setOpen(false);
+        }, 150);
       });
     }
 
     // Close on Escape or when focus / clicks move elsewhere
-    dropdown.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
-        button.focus();
+        if (dropdown.contains(document.activeElement)) button.focus();
       }
     });
     dropdown.addEventListener('focusout', (e) => {
