@@ -1052,9 +1052,13 @@ export const about = {
     eyebrow: 'About',
     title: 'Dr Salah Breidi',
     text: 'Forensic toxicologist, expert witness and laboratory consultant based in Bath, Somerset.',
+    navigation: 'Profile sections',
+    qualifications: 'Qualifications',
+    publications: 'Publications',
   },
+  bioTitle: 'Professional background',
   bio: [
-    'Dr Salah Breidi is a forensic toxicologist and expert witness. He brings laboratory leadership, academic training and courtroom experience to every instruction. He has investigated and reported on thousands of toxicology cases and gives expert evidence at the UK High Court, Magistrates’ Courts and Family Courts.',
+    'Dr Breidi has investigated and reported on thousands of toxicology cases. He gives expert evidence in the High Court, Magistrates’ Courts and Family Courts.',
     'His career covers every stage of a toxicology result. He has led laboratories as Laboratory Director, Toxicology Director and General Manager of forensic services, working to ISO 15189 and ISO 22870. He now leads AttoLife, which provides drug, alcohol and DNA testing for the legal sector, and reports as an expert with Experts Reports in Oxford.',
     'Alongside his forensic work, Dr Breidi spent nine years lecturing in analytical and physical chemistry at Kingston University, where he also completed his PhD in Toxicology.',
     'He is a Fellow of the Royal Society of Chemistry, a Fellow of the Institute of Biomedical Science, registered with the Health and Care Professions Council and a European Registered Toxicologist.',
@@ -1070,6 +1074,8 @@ export const about = {
     title: 'Curriculum vitae',
     text: 'A full CV, including publications and case experience, is available to download.',
     label: 'Download CV (PDF)',
+    preview: 'This sample PDF is a placeholder for Dr Breidi’s full CV.',
+    previewLabel: 'Preview CV (PDF)',
   },
   cta: {
     title: 'Discuss a case or project',
