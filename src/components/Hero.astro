@@ -12,93 +12,176 @@ const portrait = getPhoto('headshot');
 const outlined = portrait?.width === 722 && portrait.height === 722;
 ---
 
-<section class="hero relative isolate overflow-hidden bg-mist">
+<section class="hero on-dark relative isolate overflow-hidden bg-navy-950 text-white">
   {getPhoto('heroLab') && (
-    <div class="backdrop absolute inset-0 -z-20" aria-hidden="true">
-      <ImageSlot name="heroLab" priority sizes="(min-width: 768px) 80vw, 100vw" class="h-full w-full aspect-auto!" />
+    <div class="backdrop absolute -z-20" aria-hidden="true">
+      <ImageSlot name="heroLab" priority sizes="(min-width: 768px) 72vw, 100vw" class="h-full w-full aspect-auto!" />
     </div>
   )}
   <div class="container-site relative">
+    <svg class="bonds" viewBox="0 0 310 255" fill="none" aria-hidden="true">
+      <path d="M5 234l58-33 58 33v67M63 201v-67l58-33 58 33v67l-58 33m58-100 58-33 58 33m-58-33V34L179 1M71 139l50-29m49 29v57m-99 0 50 29" stroke="currentColor"/>
+      <g fill="currentColor">
+        <circle cx="63" cy="201" r="4"/><circle cx="63" cy="134" r="3"/>
+        <circle cx="121" cy="101" r="5"/><circle cx="179" cy="134" r="3"/>
+        <circle cx="179" cy="201" r="4"/><circle cx="121" cy="234" r="3"/>
+        <circle cx="237" cy="101" r="5"/><circle cx="237" cy="34" r="3"/>
+      </g>
+    </svg>
     <div class="intro">
       <p class="eyebrow">{hero.eyebrow}</p>
-      <h1 class="mt-4 leading-[1.05] tracking-[-0.045em]">{person.name}</h1>
-      <p class="mt-3 text-sm font-semibold tracking-[0.085em] text-accent-ink sm:text-base">
-        {person.postNominals}
-      </p>
-      <p class="role mt-6 font-serif leading-tight font-medium tracking-[-0.025em] text-navy-900">
+      <h1 class="mt-5 text-white">
         {hero.role}
-      </p>
-      <p class="mt-4 max-w-[34rem] leading-relaxed text-slate lg:text-[1.125rem]">{hero.description}</p>
-      <div class="actions mt-7 flex flex-wrap gap-3 sm:gap-4">
-        <a href={url(hero.primaryCta.href)} class="btn btn-primary">
+        <span class="block text-accent-light italic">{hero.speciality}</span>
+      </h1>
+      <p class="description mt-6 text-white/90">{hero.description}</p>
+      <div class="actions mt-8 flex flex-wrap gap-3 sm:gap-4">
+        <a href={url(hero.primaryCta.href)} class="btn btn-accent">
           {hero.primaryCta.label}
           <Icon name="arrow-right" size={19} />
         </a>
-        <a href={url(hero.secondaryCta.href)} class="btn btn-secondary">
+        <a href={url(hero.secondaryCta.href)} class="btn btn-ghost-light">
           {hero.secondaryCta.label}
           <Icon name="arrow-down" size={18} />
         </a>
       </div>
-      <p class="mt-6 flex items-start gap-2 text-sm text-slate">
-        <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-accent-ink" />
-        <a class="underline decoration-accent/50 underline-offset-4 hover:decoration-accent-ink" href={url(bath.path)}>{hero.note}</a>
-      </p>
+      <a class="location mt-7 inline-flex items-start gap-2.5 text-sm text-white/80 underline-offset-4 hover:underline" href={url(bath.path)}>
+        <Icon name="map-pin" size={17} class="mt-0.5 shrink-0 text-accent-light" />
+        {hero.note}
+      </a>
     </div>
-    <div class:list={['portrait', { outlined }]}>
-      {outlined && (
-        <svg width="0" height="0" class="absolute" aria-hidden="true">
-          <defs>
-            <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
-              <path transform={`scale(${1 / 722})`} d="
-                M178 723 L182 699 Q160 663 147 630 L121 567 Q111 531 108 469
-                L109 425 L105 408 L114 374 Q124 345 143 342
-                L163 330 Q229 306 262 276 L281 248 Q274 230 270 207
-                Q261 209 261 193 L250 167 Q245 128 262 140 L264 94
-                Q268 46 308 29 Q330 21 345 14 Q357 9 373 15
-                C425 27 451 50 450 144 Q466 129 466 158
-                Q466 170 452 188 Q454 205 447 208 Q441 233 423 269
-                L422 282 L430 289 L441 296 Q502 303 535 313
-                Q557 315 569 358 L580 381 L599 418 L599 432
-                L606 445 L606 456 Q614 450 618 466 L626 486 L625 497
-                L636 528 Q649 542 648 563 Q664 569 660 592
-                Q668 612 658 642 Q660 692 655 723 Z" />
-            </clipPath>
-          </defs>
-        </svg>
-      )}
-      <ImageSlot name="headshot" priority ratio="square" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 52vw, 22rem" class="w-full">
-        <Monogram size="lg" />
-      </ImageSlot>
+    <div class:list={['profile', !outlined && 'framed']}>
+      <div class:list={['portrait', { outlined }]}>
+        {outlined && (
+          <svg width="0" height="0" class="absolute" aria-hidden="true">
+            <defs>
+              <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
+                <path transform={`scale(${1 / 722})`} d="
+                  M178 723 L182 699 Q160 663 147 630 L121 567 Q111 531 108 469
+                  L109 425 L105 408 L114 374 Q124 345 143 342
+                  L163 330 Q229 306 262 276 L281 248 Q274 230 270 207
+                  Q261 209 261 193 L250 167 Q245 128 262 140 L264 94
+                  Q268 46 308 29 Q330 21 345 14 Q357 9 373 15
+                  C425 27 451 50 450 144 Q466 129 466 158
+                  Q466 170 452 188 Q454 205 447 208 Q441 233 423 269
+                  L422 282 L430 289 L441 296 Q502 303 535 313
+                  Q557 315 569 358 L580 381 L599 418 L599 432
+                  L606 445 L606 456 Q614 450 618 466 L626 486 L625 497
+                  L636 528 Q649 542 648 563 Q664 569 660 592
+                  Q668 612 658 642 Q660 692 655 723 Z" />
+              </clipPath>
+            </defs>
+          </svg>
+        )}
+        <ImageSlot name="headshot" priority ratio="square" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 53vw, 22rem" class="w-full bg-transparent!">
+          <Monogram size="lg" />
+        </ImageSlot>
+      </div>
+      <a class="signature group" href={url('/about/')}>
+        <span>
+          <span class="block font-serif text-2xl leading-tight tracking-tight">{person.name}</span>
+          <span class="mt-1 block text-[0.8125rem] font-medium tracking-[0.06em] text-accent-light">{person.postNominals}</span>
+        </span>
+        <span class="grid size-9 place-items-center rounded-full border border-white/50 transition-colors group-hover:bg-white group-hover:text-navy-900">
+          <Icon name="arrow-up-right" size={18} />
+        </span>
+      </a>
     </div>
   </div>
 </section>
 
 <style>
+  .hero {
+    background-image: linear-gradient(110deg, var(--color-navy-950), var(--color-navy-800));
+  }
   .backdrop {
-    filter: blur(2px);
-    top: auto;
-    height: min(105vw, 24rem);
-    mask-image: linear-gradient(transparent, black 68%);
+    inset: auto 0 0;
+    height: min(105vw, 25rem);
+    filter: saturate(0.55) blur(2px);
+    opacity: 0.7;
+    mask-image: linear-gradient(transparent, black 80%);
   }
   .intro {
-    padding-top: 2.5rem;
+    padding-top: 2.375rem;
   }
-  h1 { font-size: clamp(2.5rem, 12.6vw, 4.25rem); }
-  .role { font-size: 1.625rem; text-wrap: balance; }
-  .portrait {
-    width: min(100%, 22rem);
+  .bonds {
+    position: absolute;
+    z-index: -1;
+    width: 25%;
+    bottom: -1rem;
+    left: 43%;
+    color: var(--color-navy-100);
+    opacity: 0.26;
+    mask-image: radial-gradient(ellipse, black, transparent 70%);
+  }
+  h1 {
+    font-size: clamp(1.875rem, 9.65vw, 4rem);
+    font-weight: 450;
+    line-height: 1.07;
+    letter-spacing: -0.035em;
+  }
+  h1 span { font-weight: 400; letter-spacing: -0.025em; }
+  .description {
+    max-width: 35rem;
+    line-height: 1.65;
+  }
+  .profile {
+    position: relative;
     margin: 1rem auto 0;
+    width: min(100%, 22rem);
   }
-  .portrait:not(.outlined) {
+  .framed .portrait {
     border-radius: var(--radius-card);
     overflow: hidden;
-    margin-block: 2rem;
+    margin: 2rem auto 0;
   }
+  .framed {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1.5rem;
+    padding-bottom: 2rem;
+  }
+  .profile.framed .signature {
+    position: static;
+    translate: none;
+  }
+  .framed::after { display: none; }
   .outlined {
     clip-path: url(#portrait-outline);
   }
+  .profile::after {
+    content: '';
+    position: absolute;
+    inset: auto -100vw 0;
+    height: 10rem;
+    background: linear-gradient(transparent, var(--color-navy-950));
+    pointer-events: none;
+  }
+  .signature {
+    position: absolute;
+    bottom: 1.75rem;
+    left: 50%;
+    translate: -50% 0;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    width: max-content;
+    border-left: 2px solid var(--color-accent-light);
+    padding-left: 1rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 22rem) {
+    .eyebrow::before { display: none; }
+    .signature { gap: 0.625rem; padding-left: 0.625rem; }
+    .location { font-size: 0.8125rem; }
+  }
   @media (max-width: 39.99rem) {
-    .eyebrow { font-size: 0.65625rem; letter-spacing: 0.1em; }
+    .description { font-size: 1rem; margin-top: 1.25rem; }
+    .actions { margin-top: 1.5rem; }
+    .location { margin-top: 1.25rem; }
+    .eyebrow { font-size: 0.65625rem; letter-spacing: 0.11em; }
     .eyebrow::before { width: 1.4rem; margin-right: 0.625rem; }
     .actions .btn {
       flex: 1 0 auto;
@@ -109,44 +192,48 @@ const outlined = portrait?.width === 722 && portrait.height === 722;
   }
   @media (min-width: 48rem) {
     .backdrop {
-      inset: 0 0 0 20%;
+      inset: -4px -4px -4px 28%;
       height: auto;
-      mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.08) 30%, black 70%);
+      mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.08) 28%, black 70%);
     }
     .intro {
-      width: 56%;
-      padding-block: clamp(3.75rem, 5.3vw, 5rem);
+      width: 58%;
+      padding-block: clamp(3.5rem, 4.65vw, 4.375rem);
     }
-    h1 { font-size: clamp(3.375rem, 6vw, 5.5rem); }
-    .role { font-size: clamp(1.625rem, 2.3vw, 2.125rem); }
-    .portrait {
+    h1 { font-size: clamp(2.5rem, 5.25vw, 4.5rem); }
+    .description { font-size: clamp(1.0625rem, 1.35vw, 1.15rem); }
+    .profile {
       position: absolute;
-      bottom: 0;
-      left: 75%;
-      translate: -50% 0;
-      width: min(50%, 36rem);
+      inset: 0 2rem 0 auto;
+      width: 40%;
       margin: 0;
     }
-    .portrait:not(.outlined) {
-      width: 35%;
-      top: 50%;
-      bottom: auto;
-      translate: -45% -50%;
-      margin: 0;
+    .profile::after {
+      left: -40%;
+      height: 40%;
+      mask-image: linear-gradient(90deg, transparent, black 20%);
     }
     .outlined {
-      height: 96%;
-      bottom: -4%;
-      display: grid;
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      height: 100%;
+      bottom: -7%;
       aspect-ratio: 1;
-      width: auto;
-      max-height: 52vw;
+      max-height: 53vw;
       z-index: -1;
     }
+    .signature { bottom: 2.5rem; }
+    .framed .portrait { width: min(80%, 24rem); }
+  }
+  @media (max-width: 63.99rem) {
+    .bonds { display: none; }
   }
   @media (min-width: 48rem) and (max-width: 63.99rem) {
-    .intro { padding-block: 2.75rem; }
+    .intro { padding-block: 3rem; }
     .actions .btn { padding-inline: 1rem; gap: 0.5rem; }
+    .profile { right: 1rem; }
+    .outlined { max-height: 57vw; }
     .backdrop { mask-image: linear-gradient(90deg, transparent 10%, #0001 40%, black 78%); }
   }
 </style>

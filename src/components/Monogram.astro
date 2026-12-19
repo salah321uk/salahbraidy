@@ -3,7 +3,7 @@
  * Monogram – the "SB" mark. Used as the logo and as the headshot
  * placeholder until a real photo is added (see person.headshot in site.ts).
  */
-import { person } from '../content/site';
+import { nav, person } from '../content/site';
 
 interface Props {
   size?: 'sm' | 'lg';
@@ -16,12 +16,12 @@ const { size = 'sm', class: className = '' } = Astro.props;
   size === 'sm' ? (
     <span
       class:list={[
-        'inline-flex h-11 w-11 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-full border-[3px] border-navy-900 bg-navy-900 font-serif text-lg font-medium tracking-tight text-white shadow-[inset_0_0_0_1px_var(--color-accent-light)]',
+        'inline-flex size-11 sm:size-[3.25rem] shrink-0 items-center justify-center rounded-full border-[3px] border-navy-900 bg-navy-900 font-serif text-[1.4rem] sm:text-[1.65rem] font-medium tracking-[-0.08em] text-white shadow-[inset_0_0_0_1px_var(--color-accent-light)]',
         className,
       ]}
       aria-hidden="true"
     >
-      {person.initials}
+      <span class="pr-0.5">{person.initials}</span>
     </span>
   ) : (
     <svg
@@ -32,22 +32,22 @@ const { size = 'sm', class: className = '' } = Astro.props;
     >
       <defs>
         <linearGradient id="mono-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#164665" />
-          <stop offset="1" stop-color="#071b30" />
+          <stop offset="0" stop-color="var(--color-navy-700)" />
+          <stop offset="1" stop-color="var(--color-navy-950)" />
         </linearGradient>
       </defs>
       <rect width="400" height="480" fill="url(#mono-bg)" />
-      <g fill="none" stroke="#16868a" stroke-opacity="0.22" stroke-width="1">
+      <g fill="none" stroke="var(--color-accent)" stroke-opacity="0.22" stroke-width="1">
         <path d="M300 40l52 30v60l-52 30-52-30V70zM352 130l52 30M248 130l-40 24M300 160v60" />
         <path d="M70 330l40 23v46l-40 23-40-23v-46zM110 399l36 21M30 353l-30-17" />
       </g>
-      <g fill="#16868a" fill-opacity="0.4">
+      <g fill="var(--color-accent)" fill-opacity="0.4">
         <circle cx="300" cy="40" r="3" />
         <circle cx="352" cy="130" r="3" />
         <circle cx="70" cy="330" r="3" />
       </g>
-      <circle cx="200" cy="225" r="112" fill="none" stroke="#7dded6" stroke-opacity="0.55" stroke-width="1.25" />
-      <circle cx="200" cy="225" r="101" fill="none" stroke="#7dded6" stroke-opacity="0.22" stroke-width="1" />
+      <circle cx="200" cy="225" r="112" fill="none" stroke="var(--color-accent-light)" stroke-opacity="0.55" stroke-width="1.25" />
+      <circle cx="200" cy="225" r="101" fill="none" stroke="var(--color-accent-light)" stroke-opacity="0.22" stroke-width="1" />
       <text
         x="200"
         y="257"
@@ -56,7 +56,7 @@ const { size = 'sm', class: className = '' } = Astro.props;
         font-size="92"
         font-weight="500"
         letter-spacing="4"
-        fill="#7dded6"
+        fill="var(--color-accent-light)"
       >
         {person.initials}
       </text>
@@ -68,10 +68,10 @@ const { size = 'sm', class: className = '' } = Astro.props;
         font-size="13"
         font-weight="600"
         letter-spacing="4.5"
-        fill="#7dded6"
+        fill="var(--color-accent-light)"
         fill-opacity="0.85"
       >
-        FORENSIC TOXICOLOGY
+        {nav.specialty.toUpperCase()}
       </text>
     </svg>
   )

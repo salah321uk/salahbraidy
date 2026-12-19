@@ -5,7 +5,7 @@ import Icon from '../components/Icon.astro';
 import { nav, notFound, seo } from '../content/site';
 import { url } from '../lib/utils';
 
-const links = [{ label: 'Home', href: '/' }, ...nav.services, ...nav.main];
+const links = [{ label: 'Home', href: '/' }, ...nav.services, ...nav.main, nav.cta];
 ---
 
 <BaseLayout title={seo.pages.notFound.title} description={seo.pages.notFound.description} noindex>

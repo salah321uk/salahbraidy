@@ -26,19 +26,19 @@ const fontCss = `
 *{margin:0;box-sizing:border-box}
 `;
 
-const pattern = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%2316868a' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%2316868a' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E")`;
+const pattern = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23ad8348' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%23ad8348' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E")`;
 
 const ogHtml = `<html><head><style>${fontCss}
-body{width:1200px;height:630px;background:linear-gradient(135deg,#164665,#071b30);font-family:'Sans';color:#fff;position:relative;overflow:hidden}
+body{width:1200px;height:630px;background:linear-gradient(135deg,#15334b,#081927);font-family:'Sans';color:#fff;position:relative;overflow:hidden}
 .pat{position:absolute;inset:0;background-image:${pattern};background-size:120px 104px;opacity:.55;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 65%)}
 .wrap{position:absolute;inset:0;padding:84px 90px;display:flex;flex-direction:column}
-.mono{width:88px;height:88px;border-radius:50%;border:1.5px solid #16868a;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-size:34px;font-weight:600;color:#7dded6;letter-spacing:1px}
-.eyebrow{margin-top:48px;font-size:20px;letter-spacing:5px;font-weight:600;color:#7dded6;text-transform:uppercase;display:flex;align-items:center;gap:18px}
-.eyebrow:before{content:'';width:44px;height:1.5px;background:#7dded6}
+.mono{width:88px;height:88px;border-radius:50%;border:1.5px solid #ad8348;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-size:34px;font-weight:600;color:#edca92;letter-spacing:1px}
+.eyebrow{margin-top:48px;font-size:20px;letter-spacing:5px;font-weight:600;color:#edca92;text-transform:uppercase;display:flex;align-items:center;gap:18px}
+.eyebrow:before{content:'';width:44px;height:1.5px;background:#edca92}
 h1{font-family:'Serif';font-weight:600;font-size:84px;line-height:1.02;margin-top:22px;letter-spacing:-1px}
-.pn{margin-top:14px;font-size:22px;letter-spacing:3px;color:#7dded6;font-weight:600}
+.pn{margin-top:14px;font-size:22px;letter-spacing:3px;color:#edca92;font-weight:600}
 .title{margin-top:auto;font-family:'Serif';font-size:34px;color:#e8edf5}
-.rule{position:absolute;left:90px;right:90px;bottom:64px;height:1px;background:rgba(125,222,214,.35)}
+.rule{position:absolute;left:90px;right:90px;bottom:64px;height:1px;background:rgba(237,202,146,.35)}
 </style></head><body><div class="pat"></div><div class="wrap">
 <div class="mono">SB</div>
 <div class="eyebrow">Expert Witness · Laboratory Consultancy</div>
@@ -48,8 +48,8 @@ h1{font-family:'Serif';font-weight:600;font-size:84px;line-height:1.02;margin-to
 </div><div class="rule"></div></body></html>`;
 
 const iconHtml = (size) => `<html><head><style>${fontCss}
-body{width:${size}px;height:${size}px;background:#103250;display:flex;align-items:center;justify-content:center}
-.r{width:${size * 0.86}px;height:${size * 0.86}px;border-radius:50%;border:${Math.max(1, size * 0.025)}px solid #16868a;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-weight:600;color:#7dded6;font-size:${size * 0.4}px;letter-spacing:${size * 0.01}px;padding-bottom:${size * 0.02}px}
+body{width:${size}px;height:${size}px;background:#10263a;display:flex;align-items:center;justify-content:center}
+.r{width:${size * 0.86}px;height:${size * 0.86}px;border-radius:50%;border:${Math.max(1, size * 0.019)}px solid #edca92;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-weight:500;color:#fff;font-size:${size * 0.48}px;letter-spacing:-0.07em;padding-right:${size * 0.035}px;padding-bottom:${size * 0.02}px}
 </style></head><body><div class="r">SB</div></body></html>`;
 
 const cvHtml = `<html><head><style>${fontCss}

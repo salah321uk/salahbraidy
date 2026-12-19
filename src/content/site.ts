@@ -256,6 +256,10 @@ export type PhotoName = keyof typeof photos;
 
 export const nav = {
   home: { label: 'Home', href: '/' },
+  homeSuffix: 'home page',
+  mainLabel: 'Main',
+  mobileLabel: 'Mobile',
+  call: 'Call Dr Breidi',
   specialty: 'Forensic Toxicology',
   servicesLabel: 'Services',
   openMenu: 'Open menu',
@@ -281,11 +285,10 @@ export const nav = {
     { label: 'About', href: '/about/' },
     { label: 'Guides', href: '/guides/' },
     { label: 'Insights', href: '/insights/' },
-    { label: 'Contact', href: '/contact/' },
   ],
   /** Extra links shown in the footer. */
-  resources: [{ label: 'Glossary', href: '/glossary/' }],
-  cta: { label: 'Instruct an Expert', href: '/contact/?service=expert-witness' },
+  resources: [{ label: 'Glossary', href: '/glossary/' }, { label: 'Contact', href: '/contact/' }],
+  cta: { label: 'Get in touch', href: '/contact/' },
 };
 
 /* ---------------------------------------------------------------------------
@@ -389,18 +392,19 @@ export const seo = {
 export const home = {
   hero: {
     eyebrow: 'Independent forensic toxicologist',
-    role: 'Expert Witness & Laboratory Consultant',
-    description: 'Expert reports on drug and alcohol evidence for UK courts, laboratory quality consultancy and training for legal teams.',
+    role: 'Expert witness &',
+    speciality: 'laboratory consultant',
+    description: 'Dr Breidi explains what drug and alcohol tests can show and where the evidence is uncertain. He prepares reports for UK courts, advises laboratories and trains legal teams.',
     primaryCta: { label: 'Discuss a case', href: '/contact/?service=expert-witness' },
     secondaryCta: { label: 'Explore services', href: '#services' },
-    note: 'Based in Bath, working across the UK and internationally',
+    note: 'Bath, UK · Working internationally',
   },
-  trustLabel: 'Experience at a glance',
+  trustLabel: 'Experience, funding and response times',
   trust: [
-    { icon: 'award', title: '15+ years', text: 'in forensic and analytical science' },
-    { icon: 'file-check', title: 'Thousands', text: 'of toxicology cases investigated and reported' },
-    { icon: 'landmark', title: 'UK courts', text: 'High Court, Magistrates’ Courts and Family Courts' },
-    { icon: 'flask', title: 'FRSC', text: 'Fellow of the Royal Society of Chemistry' },
+    { icon: 'award', title: '15+ years', text: 'In forensic and analytical science' },
+    { icon: 'landmark', title: 'UK courts', text: 'Reports and oral evidence' },
+    { icon: 'scale', title: 'Legal aid accepted', text: 'Private instructions welcome' },
+    { icon: 'clock', title: 'Same working day', text: 'Usual response to enquiries' },
   ],
   servicesIntro: {
     title: 'Areas of expertise',

@@ -9,6 +9,7 @@
 
 /* Self-hosted variable fonts (no external requests) */
 @import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/source-serif-4/wght-italic.css';
 @import '@fontsource-variable/inter';
 
 @theme {
@@ -17,34 +18,34 @@
   --font-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   /* Primary – deep navy */
-  --color-navy-950: #071b30;
-  --color-navy-900: #0b253f;
-  --color-navy-800: #103250;
-  --color-navy-700: #164665;
-  --color-navy-600: #285d7c;
-  --color-navy-100: #e0ebf2;
+  --color-navy-950: #081927;
+  --color-navy-900: #10263a;
+  --color-navy-800: #15334b;
+  --color-navy-700: #214766;
+  --color-navy-600: #395e7a;
+  --color-navy-100: #dce5eb;
 
   /* Backgrounds – mist / paper */
-  --color-mist: #f7fafb;
-  --color-mist-200: #e7f1f5;
+  --color-mist: #f9f8f5;
+  --color-mist-200: #f0ede6;
   --color-paper: #ffffff;
-  --color-line: #d9e4ea;
-  --color-line-strong: #aabfc9;
+  --color-line: #deddd6;
+  --color-line-strong: #93958f;
 
   /* Text – slate */
-  --color-ink: #192f43;
-  --color-slate: #40566a;
-  --color-slate-light: #536779;
+  --color-ink: #203344;
+  --color-slate: #455566;
+  --color-slate-light: #596776;
 
-  /* Accent – teal (use -ink for text on light backgrounds) */
-  --color-accent: #16868a;
-  --color-accent-ink: #006a70;
-  --color-accent-light: #7dded6;
-  --color-accent-100: #e0f5f3;
+  /* Brass – use ink on light surfaces and light on navy. */
+  --color-accent: #ad8348;
+  --color-accent-ink: #805924;
+  --color-accent-light: #edca92;
+  --color-accent-100: #f8efdf;
 
   /* Shape & rhythm */
-  --radius-card: 0.625rem;
-  --radius-btn: 0.375rem;
+  --radius-card: 0.5rem;
+  --radius-btn: 0.3125rem;
   --spacing-section: 5rem;
   --container-content: 79rem;
   --container-prose: 42rem;
@@ -86,9 +87,9 @@
   h4 {
     font-family: var(--font-serif);
     color: var(--color-navy-900);
-    font-weight: 550;
+    font-weight: 500;
     line-height: 1.14;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
   }
   p {
@@ -138,16 +139,16 @@
     display: block;
     font-family: var(--font-sans);
     font-size: 0.75rem;
-    font-weight: 650;
-    letter-spacing: 0.15em;
+    font-weight: 600;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
     color: var(--color-accent-ink);
   }
   .eyebrow::before {
     content: '';
     display: inline-block;
-    width: 2rem;
-    height: 2px;
+    width: 2.5rem;
+    height: 1px;
     background: currentColor;
     vertical-align: middle;
     margin-right: 0.875rem;
@@ -174,7 +175,7 @@
     border-radius: var(--radius-btn);
     font-size: 0.9375rem;
     font-weight: 600;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.01em;
     line-height: 1.2;
     text-decoration: none;
     transition:
@@ -188,13 +189,13 @@
     transform: translateY(1px);
   }
   .btn-primary {
-    background: var(--color-navy-800);
+    background: var(--color-navy-900);
     color: #fff;
-    border: 1px solid var(--color-navy-800);
+    border: 1px solid var(--color-navy-900);
   }
   .btn-primary:hover {
-    background: var(--color-navy-950);
-    border-color: var(--color-navy-950);
+    background: var(--color-navy-700);
+    border-color: var(--color-navy-700);
   }
   .btn-secondary {
     background: rgb(255 255 255 / 0.5);
@@ -211,12 +212,13 @@
     border: 1px solid var(--color-accent-light);
   }
   .btn-accent:hover {
-    background: #adede9;
+    background: var(--color-accent-100);
+    border-color: var(--color-accent-100);
   }
   .btn-ghost-light {
     background: transparent;
     color: #fff;
-    border: 1px solid rgb(255 255 255 / 0.35);
+    border: 1px solid rgb(255 255 255 / 0.6);
   }
   .btn-ghost-light:hover {
     border-color: #fff;
@@ -260,7 +262,7 @@
 
   /* Subtle molecular line pattern used as a background accent */
   .pattern-molecule {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%2316868a' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%2316868a' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='104' viewBox='0 0 120 104'%3E%3Cg fill='none' stroke='%23ad8348' stroke-width='1' stroke-opacity='0.35'%3E%3Cpath d='M30 2l26 15v30L30 62 4 47V17z'/%3E%3Cpath d='M56 47l26 15M82 62l26-15v-30M82 62v30'/%3E%3C/g%3E%3Cg fill='%23ad8348' fill-opacity='0.45'%3E%3Ccircle cx='30' cy='2' r='2'/%3E%3Ccircle cx='56' cy='47' r='2'/%3E%3Ccircle cx='82' cy='62' r='2'/%3E%3Ccircle cx='108' cy='17' r='2'/%3E%3C/g%3E%3C/svg%3E");
     background-size: 120px 104px;
   }
 
@@ -365,7 +367,7 @@
       transform 0.45s var(--ease-out-soft);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  .js .reveal.is-visible {
+  .js .reveal:is(.is-visible, :focus-within) {
     opacity: 1;
     transform: none;
   }
