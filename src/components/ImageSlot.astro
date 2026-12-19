@@ -28,7 +28,9 @@ interface Props {
 const { name, class: className = '', sizes = '100vw', priority = false, compact = false, ratio } = Astro.props;
 const slot = photos[name];
 const image = getPhoto(name);
-const maxWidth = image && Math.min(image.width, 1920);
+// The laboratory backdrop is blurred in the hero. Larger files add no visible detail.
+const maxWidth = image && Math.min(image.width, name === 'heroLab' ? 1000 : 1920);
+const quality = name === 'headshot' ? 86 : name === 'heroLab' ? 50 : 78;
 const widths = name === 'headshot' ? [160, 320, 480, 640, 800, 1200] : [480, 800, 1200, 1600];
 const aspect = {
   portrait: 'aspect-[4/5]',
@@ -48,7 +50,7 @@ const hasFallback = Astro.slots.has('default');
         widths={widths.filter((w) => w < maxWidth).concat(maxWidth)}
         sizes={sizes}
         format="webp"
-        quality={name === 'headshot' ? 86 : 78}
+        quality={quality}
         loading={priority ? 'eager' : 'lazy'}
         fetchpriority={priority ? 'high' : 'auto'}
         class="h-full w-full object-cover"

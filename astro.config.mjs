@@ -32,7 +32,8 @@ export default defineConfig({
   base: BASE_PATH,
   trailingSlash: 'ignore',
   output: 'static',
-  build: { format: 'directory' },
+  // Deliver the first render without a blocking stylesheet request on mobile.
+  build: { format: 'directory', inlineStylesheets: 'always' },
   integrations: [
     sitemap({
       // Keep the 404 page out of the sitemap
@@ -46,8 +47,6 @@ export default defineConfig({
     }),
   ],
   vite: {
-    // Inline small page styles while keeping the shared stylesheet cacheable.
-    build: { assetsInlineLimit: 6144 },
     plugins: [tailwindcss()],
   },
 });
