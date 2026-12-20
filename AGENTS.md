@@ -26,7 +26,7 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - **Static assets:** `public/`. OG image and icons are generated with `scripts/generate-assets.mjs` (run `npm i --no-save playwright` first).
 
 ## Rules
-- **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The site deploys both at `/salahbraidy/` (GitHub Pages) and at `/` (Cloudflare). `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
+- **Base path:** every internal link and asset must go through `url()` from `src/lib/utils.ts`. The live site is served from the domain root, but `url()` keeps it working under a sub-folder too. `astro.config.mjs` reads `SITE_URL` and `BASE_PATH` from the environment.
 - **Demo content:** placeholders are marked `// DEMO – CONFIRM WITH CLIENT` and/or `demo: true`. Setting `SHOW_DEMO_LABELS` in `site.ts` toggles the visible "Demo" tags. When the client confirms an item, update the value and remove its demo flag and comment.
 - **Contact form:** posts to `/api/contact` (`functions/api/contact.ts`, Cloudflare Pages Function) which emails the enquiry via Resend, with optional Cloudflare Turnstile. `contact.formEnabled: false` means demo mode (nothing is sent). Secrets (`RESEND_API_KEY`, `TURNSTILE_SECRET_KEY`) live only in Cloudflare Pages settings, never in the repo. Setup steps: README section 4. If you add a third-party script or endpoint, update the CSP in `public/_headers`.
 - **Copy:** UK English. Avoid en and em dashes in visible text; use commas, full stops or "to". Tone is factual, calm and impartial, because experts must appear independent. No hype ("win your case", "guaranteed", "best in the UK").
@@ -38,10 +38,10 @@ Built by Habib Asfahani. The site is currently a **DEMO** shown to the client. A
 - `npm run dev`: local development at http://localhost:4321
 - `npm run build`: must finish with zero errors or warnings
 - `npx astro check`: type check, must report 0 errors
-- Test the base path with `SITE_URL=https://hasfahani.github.io BASE_PATH=/salahbraidy npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
+- Optional sub-folder check: `SITE_URL=https://example.com BASE_PATH=/salahbraidy npm run build`. On Windows Git Bash, prefix it with `MSYS_NO_PATHCONV=1`.
 
 ## Deployment
-- **GitHub Pages:** `.github/workflows/deploy.yml` builds and deploys on every push to `main`. Repository: `salah321uk/salahbraidy` (owned by Dr Breidi; Habib is a collaborator). Transferred from `Hasfahani/salahbraidy`. Pages source: GitHub Actions.
+- **GitHub:** code only, no hosting. Repository: `salah321uk/salahbraidy` (owned by Dr Breidi; Habib is a collaborator). Transferred from `Hasfahani/salahbraidy`. The GitHub Pages workflow was removed; do not add it back, as a second copy of the site would compete with the real domain in search.
 - **Cloudflare Pages (live, www.toxwitness.co.uk):** deploys on every push to `main`. Build command `npm run build`, output `dist`. Set the `SITE_URL` env var to the custom domain and leave `BASE_PATH` unset. `public/_headers` and `public/_redirects` apply there.
 
 ## Git

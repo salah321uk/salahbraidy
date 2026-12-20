@@ -4,8 +4,8 @@
 
 /**
  * Prefix an internal path with the deploy base path so links work both at the
- * domain root (Cloudflare, "/") and in a sub-folder (GitHub Pages,
- * "/salah-breidi-site/"). External links, mailto:, tel: and #anchors are
+ * domain root (Cloudflare, "/") and in a sub-folder (BASE_PATH, e.g.
+ * "/salahbraidy/"). External links, mailto:, tel: and #anchors are
  * returned unchanged.
  *
  *   url('/about/')             → '/salah-breidi-site/about/'

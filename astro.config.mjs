@@ -5,12 +5,10 @@ import tailwindcss from '@tailwindcss/vite';
 import { readdirSync, readFileSync } from 'node:fs';
 
 /**
- * Site URL and base path come from environment variables so the same code
- * deploys to GitHub Pages (sub-folder) and Cloudflare Pages (domain root).
+ * Site URL and base path come from environment variables.
  *
- *  - GitHub Pages: the workflow sets SITE_URL=https://<user>.github.io
- *                  and BASE_PATH=/salahbraidy
- *  - Cloudflare:   set SITE_URL=https://your-domain.co.uk (BASE_PATH unset = "/")
+ *  - Cloudflare Pages (live): SITE_URL=https://www.toxwitness.co.uk, BASE_PATH unset = "/"
+ *  - Sub-folder hosting (optional): also set BASE_PATH, e.g. /salahbraidy
  *  - Local:        defaults below
  */
 const SITE_URL = process.env.SITE_URL || 'http://localhost:4321';

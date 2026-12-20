@@ -92,7 +92,7 @@ node scripts/generate-assets.mjs
 
 ## 4. Connect the contact form (Resend + Cloudflare Turnstile)
 
-The form posts to `/api/contact`, a Cloudflare Pages Function (`functions/api/contact.ts`). It checks the submission and emails it through [Resend](https://resend.com), with the sender's address as reply-to. Nothing is stored. Until `contact.formEnabled` is `true` in `site.ts`, the form runs in **demo mode** (validates, sends nothing). The function only runs on Cloudflare Pages, not on GitHub Pages.
+The form posts to `/api/contact`, a Cloudflare Pages Function (`functions/api/contact.ts`). It checks the submission and emails it through [Resend](https://resend.com), with the sender's address as reply-to. Nothing is stored. Until `contact.formEnabled` is `true` in `site.ts`, the form runs in **demo mode** (validates, sends nothing). The function runs on Cloudflare Pages.
 
 1. **Resend:** create an account, then **Domains → Add domain** → `toxwitness.co.uk` (Region: Ireland, eu-west-1). Use the Cloudflare auto-setup or copy the DNS records into Cloudflare DNS. Wait until the domain shows **Verified**.
 2. **Resend → API Keys → Create**: permission **Sending access**, domain `toxwitness.co.uk`. Copy the key (starts with `re_`).
@@ -108,24 +108,9 @@ Local test: create `.dev.vars` with `RESEND_API_KEY=...`, run `npm run build` th
 
 ---
 
-## 5. Deploy to GitHub Pages (preview)
+## 5. Deploy to Cloudflare Pages (live site)
 
-The workflow in `.github/workflows/deploy.yml` builds and publishes the site on every push to `main`.
-
-```bash
-git remote add origin https://github.com/Hasfahani/salahbraidy.git
-git push -u origin main
-```
-
-Then, on GitHub, go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
-
-After about a minute, the site is live at `https://hasfahani.github.io/salahbraidy/`.
-
-The workflow sets `SITE_URL` and `BASE_PATH` automatically, so every link works inside the `/salahbraidy/` sub-folder.
-
----
-
-## 6. Deploy to Cloudflare Pages (live site)
+The code is kept on GitHub (`salah321uk/salahbraidy`) and the site is hosted only on Cloudflare Pages, which builds and deploys every push to `main`. GitHub Pages is not used.
 
 1. Log in to [Cloudflare](https://dash.cloudflare.com) and go to **Workers & Pages → Create → Pages → Connect to Git**.
 2. Select the `salahbraidy` repository.
@@ -144,7 +129,7 @@ The workflow sets `SITE_URL` and `BASE_PATH` automatically, so every link works 
 
 ---
 
-## 7. Connect a custom domain
+## 6. Connect a custom domain
 
 1. In the Cloudflare Pages project, open **Custom domains → Set up a custom domain** and enter the domain, for example `www.your-domain.co.uk`.
 2. If the domain's DNS is already on Cloudflare, the record is created automatically. If not, add the CNAME record that Cloudflare shows at your domain registrar.
@@ -154,7 +139,7 @@ The workflow sets `SITE_URL` and `BASE_PATH` automatically, so every link works 
 
 ---
 
-## 8. Optional analytics
+## 7. Optional analytics
 
 Cookie-free [Plausible](https://plausible.io) analytics can be enabled in `site.ts`:
 
@@ -186,10 +171,9 @@ src/
   layouts/BaseLayout    Page wrapper (head, header, footer)
   lib/                  URL helper (base path), JSON-LD builders
   pages/                One file per page (URL = file name)
-.github/workflows/      GitHub Pages deployment
 astro.config.mjs        Reads SITE_URL and BASE_PATH
 ```
 
 ### Linking to pages and files in code
 
-Always wrap internal links with the `url()` helper from `src/lib/utils.ts`, for example `href={url('/about/')}`. It adds the base path automatically, so the same code works on GitHub Pages and on Cloudflare.
+Always wrap internal links with the `url()` helper from `src/lib/utils.ts`, for example `href={url('/about/')}`. It adds the base path automatically, so links keep working if the site is ever served from a sub-folder.
