@@ -8,7 +8,8 @@ import { url } from '../lib/utils';
 
 const { hero } = home;
 const portrait = getPhoto('headshot');
-// The outline below follows the original square portrait. Keep other crops intact.
+// The mask follows the original portrait, just inside its grey backdrop.
+// Keep other crops intact and show them in a frame.
 const outlined = portrait?.width === 722 && portrait.height === 722;
 ---
 
@@ -55,21 +56,30 @@ const outlined = portrait?.width === 722 && portrait.height === 722;
         {outlined && (
           <svg width="0" height="0" class="absolute" aria-hidden="true">
             <defs>
-              <clipPath id="portrait-outline" clipPathUnits="objectBoundingBox">
-                <path transform={`scale(${1 / 722})`} d="
-                  M178 723 L182 699 Q160 663 147 630 L121 567 Q111 531 108 469
-                  L109 425 L105 408 L114 374 Q124 345 143 342
-                  L163 330 Q229 306 262 276 L281 248 Q274 230 270 207
-                  Q261 209 261 193 L250 167 Q245 128 262 140 L264 94
-                  Q268 46 308 29 Q330 21 345 14 Q357 9 373 15
-                  C425 27 451 50 450 144 Q466 129 466 158
-                  Q466 170 452 188 Q454 205 447 208 Q441 233 423 269
-                  L422 282 L430 289 L441 296 Q502 303 535 313
-                  Q557 315 569 358 L580 381 L599 418 L599 432
-                  L606 445 L606 456 Q614 450 618 466 L626 486 L625 497
-                  L636 528 Q649 542 648 563 Q664 569 660 592
-                  Q668 612 658 642 Q660 692 655 723 Z" />
-              </clipPath>
+              <filter id="portrait-edge" color-interpolation-filters="sRGB">
+                <feGaussianBlur stdDeviation="1" />
+              </filter>
+              <mask id="portrait-outline" maskContentUnits="objectBoundingBox">
+                <path fill="white" filter="url(#portrait-edge)" transform={`scale(${1 / 722})`} d="
+                  M180 728 L185 699 C153 647 137 600 125 565
+                  C119 548 118 514 112 479 Q109 459 111 432
+                  C112 419 105 409 109 399 C115 375 124 347 143 344
+                  Q150 342 159 335 Q168 329 184 323
+                  C221 305 230 304 264 277 L284 247 Q276 231 272 206
+                  Q264 206 264 196 C264 185 250 174 251 158
+                  Q251 131 265 143 L266 103
+                  C267 68 288 39 315 29 Q330 24 343 16
+                  C355 11 368 15 385 21 Q429 36 436 67
+                  C446 76 447 113 448 145 Q464 131 464 158
+                  C464 174 447 181 449 194 Q452 205 444 206
+                  C438 236 418 256 418 273 Q418 287 439 298
+                  C470 302 506 306 531 315 Q553 315 568 363
+                  Q578 382 592 410 Q597 419 596 432
+                  Q604 437 601 447 L605 460 Q611 454 614 465
+                  Q625 485 623 497 Q626 516 634 530
+                  Q647 545 645 565 Q660 571 656 593
+                  Q665 613 655 642 Q659 701 652 728 Z" />
+              </mask>
             </defs>
           </svg>
         )}
@@ -151,7 +161,7 @@ const outlined = portrait?.width === 722 && portrait.height === 722;
   }
   .framed::after { display: none; }
   .outlined {
-    clip-path: url(#portrait-outline);
+    mask-image: url(#portrait-outline);
   }
   .profile::after {
     content: '';
