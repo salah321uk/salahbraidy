@@ -3,7 +3,7 @@
  * Footer – short bio, service links, contact details, LinkedIn,
  * copyright, privacy link and an optional website credit.
  */
-import Monogram from './Monogram.astro';
+import Brand from './Brand.astro';
 import Icon from './Icon.astro';
 import LinkedInIcon from './LinkedInIcon.astro';
 import DemoTag from './DemoTag.astro';
@@ -17,11 +17,10 @@ const year = new Date().getFullYear();
   <div class="container-site grid gap-12 py-16 sm:grid-cols-2 md:py-20 lg:grid-cols-12">
     <!-- Brand -->
     <div class="sm:col-span-2 lg:col-span-4">
-      <a href={url('/')} class="inline-flex items-center gap-3 rounded-sm">
-        <Monogram />
-        <span class="font-serif text-xl font-semibold text-white">{person.name}</span>
+      <a href={url('/')} class="inline-flex rounded-sm">
+        <Brand variant="footer" />
+        <span class="sr-only">, {nav.homeSuffix}</span>
       </a>
-      <p class="mt-2 text-sm tracking-wide text-accent-light">{person.postNominals}</p>
       <p class="mt-5 max-w-sm text-[0.9375rem] leading-relaxed">{footer.bio}</p>
     </div>
 

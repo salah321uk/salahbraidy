@@ -1,0 +1,24 @@
+---
+import { brand, nav } from '../content/site';
+import { url } from '../lib/utils';
+
+interface Props {
+  variant?: 'header' | 'footer' | 'placeholder' | 'icon';
+}
+const { variant = 'header' } = Astro.props;
+const inverse = variant === 'footer' || variant === 'placeholder';
+---
+
+<span class:list={[
+  'inline-flex items-center gap-2 sm:gap-2.5',
+  variant === 'placeholder' && 'h-full w-full justify-center bg-navy-950',
+]}>
+  <img src={url('/favicon.svg?v=2')} width="56" height="56" alt=""
+    class={variant === 'icon' ? 'size-16' : 'size-12 sm:size-14'} />
+  {variant !== 'icon' && (
+    <span class="flex flex-col gap-1 leading-none">
+      <span class:list={['font-serif text-[1.65rem] font-semibold tracking-[-0.045em] sm:text-[1.95rem]', inverse ? 'text-white' : 'text-navy-900']}>{brand}</span>
+      <span class:list={['text-[0.55rem] font-semibold tracking-[0.15em] uppercase sm:text-[0.65rem]', inverse ? 'text-accent-light' : 'text-accent-ink']}>{nav.specialty}</span>
+    </span>
+  )}
+</span>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#10263a"/>
-  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#edca92" stroke-width="1.5"/>
-  <text x="31" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" font-weight="500" letter-spacing="-2" fill="#fff">SB</text>
+  <path d="M29 2.7Q32 1 35 2.7L56 14.8Q59 16.5 59 20V44Q59 47.5 56 49.2L35 61.3Q32 63 29 61.3L8 49.2Q5 47.5 5 44V20Q5 16.5 8 14.8Z" fill="#10263a" stroke="#edca92" stroke-width="1.6"/>
+  <path d="M15 17H49V22L46 21H34.5V31H29.5V21H18L15 22Z" fill="#fff"/>
+  <path d="M13 26H18.5L24 40L30 28H34L40 40L45.5 26H51L42 47H38L32 35L26 47H22Z" fill="#edca92"/>
 </svg>

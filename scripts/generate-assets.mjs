@@ -1,5 +1,6 @@
 /**
- * Generates the branded raster assets from HTML using Playwright:
+ * Generates the brand assets from public/favicon.svg and site.ts (Node 22.18+):
+ *   public/images/logo.svg, public/site.webmanifest
  *   public/images/og-image.png   (1200×630 social sharing image)
  *   public/favicon-32x32.png, public/apple-touch-icon.png,
  *   public/icon-192.png, public/icon-512.png
@@ -7,15 +8,23 @@
  *
  * Only needed if you change the name/title/colours. Run:
  *   npm install --no-save playwright && npx playwright install chromium
- *   node scripts/generate-assets.mjs
+ *   node scripts/generate-assets.mjs --brand-only
+ * Omit --brand-only only if the demo CV should also be regenerated.
  */
 import { chromium } from 'playwright';
-import { readFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
+import { brand, nav, person } from '../src/content/site.ts';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const pub = (p) => join(root, 'public', p);
+const mark = readFileSync(pub('favicon.svg'), 'utf8').trim();
+const logo = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-label="${brand}, ${nav.specialty}">
+  ${mark.replace('<svg ', '<svg width="64" height="64" ')}
+  <text x="74" y="36" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="Georgia, serif" font-size="34" font-weight="bold" letter-spacing="-1" fill="#10263a">${brand}</text>
+  <text x="76" y="55" textLength="182" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="1.8" fill="#805924">${nav.specialty.toUpperCase()}</text>
+</svg>\n`;
 
 // Embed the self-hosted fonts as data URIs so rendering matches the site
 const font = (pkg, file) =>
@@ -32,25 +41,21 @@ const ogHtml = `<html><head><style>${fontCss}
 body{width:1200px;height:630px;background:linear-gradient(135deg,#15334b,#081927);font-family:'Sans';color:#fff;position:relative;overflow:hidden}
 .pat{position:absolute;inset:0;background-image:${pattern};background-size:120px 104px;opacity:.55;-webkit-mask-image:linear-gradient(to left,#000 10%,transparent 65%)}
 .wrap{position:absolute;inset:0;padding:84px 90px;display:flex;flex-direction:column}
-.mono{width:88px;height:88px;border-radius:50%;border:1.5px solid #ad8348;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-size:34px;font-weight:600;color:#edca92;letter-spacing:1px}
-.eyebrow{margin-top:48px;font-size:20px;letter-spacing:5px;font-weight:600;color:#edca92;text-transform:uppercase;display:flex;align-items:center;gap:18px}
-.eyebrow:before{content:'';width:44px;height:1.5px;background:#edca92}
-h1{font-family:'Serif';font-weight:600;font-size:84px;line-height:1.02;margin-top:22px;letter-spacing:-1px}
+.brand{display:flex;align-items:center;gap:18px;font:600 64px/1 'Serif';letter-spacing:-.045em}
+.brand svg{width:104px}
+.brand small{display:block;margin-top:9px;font:600 21px/1 'Sans';letter-spacing:.15em;color:#edca92;text-transform:uppercase}
+h1{font-family:'Serif';font-weight:500;font-size:68px;line-height:1.05;margin-top:54px;letter-spacing:-1.5px;max-width:920px}
 .pn{margin-top:14px;font-size:22px;letter-spacing:3px;color:#edca92;font-weight:600}
 .title{margin-top:auto;font-family:'Serif';font-size:34px;color:#e8edf5}
 .rule{position:absolute;left:90px;right:90px;bottom:64px;height:1px;background:rgba(237,202,146,.35)}
 </style></head><body><div class="pat"></div><div class="wrap">
-<div class="mono">SB</div>
-<div class="eyebrow">Expert Witness · Laboratory Consultancy</div>
-<h1>Dr Salah Breidi</h1>
-<div class="pn">PhD, FRSC, FIBMS, HCPC, ERT</div>
-<div class="title">Forensic Toxicology Expert &amp; Laboratory Consultant</div>
+<div class="brand">${mark}<div>${brand}<small>${nav.specialty}</small></div></div>
+<h1>${person.jobTitle}</h1>
+<div class="title">${person.name}</div>
+<div class="pn">${person.postNominals}</div>
 </div><div class="rule"></div></body></html>`;
 
-const iconHtml = (size) => `<html><head><style>${fontCss}
-body{width:${size}px;height:${size}px;background:#10263a;display:flex;align-items:center;justify-content:center}
-.r{width:${size * 0.86}px;height:${size * 0.86}px;border-radius:50%;border:${Math.max(1, size * 0.019)}px solid #edca92;display:flex;align-items:center;justify-content:center;font-family:'Serif';font-weight:500;color:#fff;font-size:${size * 0.48}px;letter-spacing:-0.07em;padding-right:${size * 0.035}px;padding-bottom:${size * 0.02}px}
-</style></head><body><div class="r">SB</div></body></html>`;
+const iconHtml = (size) => `<body style="margin:0;background:#081927;padding:${size === 32 ? 0 : '7%'}">${mark}</body>`;
 
 const cvHtml = `<html><head><style>${fontCss}
 body{font-family:'Sans';color:#192f43;padding:64px 70px;font-size:12.5px;line-height:1.6}
@@ -96,6 +101,11 @@ const shot = async (html, w, h, out) => {
 };
 
 mkdirSync(pub('images'), { recursive: true });
+writeFileSync(pub('images/logo.svg'), logo);
+const manifest = JSON.parse(readFileSync(pub('site.webmanifest'), 'utf8'));
+manifest.name = `${brand}, ${nav.specialty}`;
+manifest.short_name = brand;
+writeFileSync(pub('site.webmanifest'), JSON.stringify(manifest, null, 2) + '\n');
 mkdirSync(pub('cv'), { recursive: true });
 await shot(ogHtml, 1200, 630, pub('images/og-image.png'));
 await shot(iconHtml(32), 32, 32, pub('favicon-32x32.png'));

@@ -39,6 +39,8 @@ export const analytics = {
  * 2. IDENTITY & CONTACT
  * ------------------------------------------------------------------------- */
 
+export const brand = 'ToxWitness';
+
 export const person = {
   name: 'Dr Salah Breidi',
   fullName: 'Salah Breidi',
@@ -46,7 +48,6 @@ export const person = {
   firstName: 'Salah',
   surnameRef: 'Dr Breidi',
   postNominals: 'PhD, FRSC, FIBMS, HCPC, ERT',
-  initials: 'SB',
   jobTitle: 'Forensic Toxicology Expert & Laboratory Consultant',
   promise:
     'Independent expert evidence and scientific consultancy on drugs, alcohol and laboratory quality.',
@@ -296,8 +297,8 @@ export const nav = {
  * ------------------------------------------------------------------------- */
 
 export const seo = {
-  siteName: 'Dr Salah Breidi, Forensic Toxicology',
-  titleSuffix: ' | Dr Salah Breidi',
+  siteName: brand,
+  titleSuffix: ` | ${brand}`,
   locale: 'en_GB',
   twitterHandle: '', // optional, e.g. '@handle'
   defaultImage: 'images/og-image.png',
@@ -334,7 +335,7 @@ export const seo = {
   ],
   pages: {
     home: {
-      title: 'Toxicology Expert Witness, Bath UK | Dr Salah Breidi',
+      title: `Toxicology Expert Witness, Bath UK | ${brand}`,
       description:
         'Dr Salah Breidi is a forensic toxicology expert witness based in Bath, providing independent toxicology reports for UK courts and ISO 15189 laboratory consultancy.',
     },

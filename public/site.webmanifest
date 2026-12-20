@@ -1,9 +1,17 @@
 {
-  "name": "Dr Salah Breidi, Forensic Toxicology",
-  "short_name": "Dr Breidi",
+  "name": "ToxWitness, Forensic Toxicology",
+  "short_name": "ToxWitness",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ],
   "theme_color": "#10263a",
   "background_color": "#f9f8f5",

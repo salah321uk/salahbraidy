@@ -1,7 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import ImageSlot from './ImageSlot.astro';
-import Monogram from './Monogram.astro';
+import Brand from './Brand.astro';
 import { bath, home, person } from '../content/site';
 import { getPhoto } from '../lib/photos';
 import { url } from '../lib/utils';
@@ -84,7 +84,7 @@ const outlined = portrait?.width === 722 && portrait.height === 722;
           </svg>
         )}
         <ImageSlot name="headshot" priority ratio="square" sizes="(min-width: 1280px) 36rem, (min-width: 768px) 53vw, 22rem" class="w-full bg-transparent!">
-          <Monogram size="lg" />
+          <Brand variant="placeholder" />
         </ImageSlot>
       </div>
       <a class="signature group" href={url('/about/')}>

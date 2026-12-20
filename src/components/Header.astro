@@ -3,9 +3,9 @@
  * Header – sticky top bar with service links, phone and enquiry routes.
  * Nav items come from site.ts → nav.
  */
-import Monogram from './Monogram.astro';
+import Brand from './Brand.astro';
 import Icon from './Icon.astro';
-import { contact, nav, person } from '../content/site';
+import { contact, nav } from '../content/site';
 import { isActive, url } from '../lib/utils';
 
 const path = Astro.url.pathname;
@@ -18,15 +18,9 @@ const servicesActive = nav.services.some((s) => isActive(path, s.href));
 >
   <div class="container-site flex h-[var(--site-header-height)] items-center justify-between gap-2 lg:gap-5">
     <!-- Logo -->
-    <a href={url('/')} class="flex min-w-0 items-center gap-2.5 rounded-sm sm:gap-3">
-      <Monogram />
-      <span class="flex min-w-0 flex-col leading-tight">
-        <span class="truncate font-serif text-xl font-semibold tracking-[-0.035em] text-navy-900 sm:text-2xl">{person.name}</span>
-        <span class="mt-1 truncate text-[0.58rem] font-semibold tracking-[0.16em] text-accent-ink uppercase sm:text-[0.67rem]">
-          {nav.specialty}
-        </span>
-        <span class="sr-only">, {nav.homeSuffix}</span>
-      </span>
+    <a href={url('/')} class="flex rounded-sm">
+      <Brand />
+      <span class="sr-only">, {nav.homeSuffix}</span>
     </a>
 
     <!-- Desktop navigation -->

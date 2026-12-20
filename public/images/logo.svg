@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 64" role="img" aria-label="Dr Salah Breidi – Forensic Toxicology">
-  <circle cx="32" cy="32" r="31" fill="#12284a"/>
-  <circle cx="32" cy="32" r="27.5" fill="none" stroke="#b08d57" stroke-width="1.25"/>
-  <text x="32" y="41" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="24" font-weight="600" letter-spacing="1" fill="#dcc394">SB</text>
-  <text x="78" y="32" font-family="'Source Serif 4', Georgia, serif" font-size="24" font-weight="600" fill="#0c1d38">Dr Salah Breidi</text>
-  <text x="78" y="52" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="600" letter-spacing="2.4" fill="#465264">FORENSIC TOXICOLOGY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 64" role="img" aria-label="ToxWitness, Forensic Toxicology">
+  <svg width="64" height="64" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path d="M29 2.7Q32 1 35 2.7L56 14.8Q59 16.5 59 20V44Q59 47.5 56 49.2L35 61.3Q32 63 29 61.3L8 49.2Q5 47.5 5 44V20Q5 16.5 8 14.8Z" fill="#10263a" stroke="#edca92" stroke-width="1.6"/>
+  <path d="M15 17H49V22L46 21H34.5V31H29.5V21H18L15 22Z" fill="#fff"/>
+  <path d="M13 26H18.5L24 40L30 28H34L40 40L45.5 26H51L42 47H38L32 35L26 47H22Z" fill="#edca92"/>
+</svg>
+  <text x="74" y="36" textLength="190" lengthAdjust="spacingAndGlyphs" font-family="Georgia, serif" font-size="34" font-weight="bold" letter-spacing="-1" fill="#10263a">ToxWitness</text>
+  <text x="76" y="55" textLength="182" lengthAdjust="spacingAndGlyphs" font-family="Arial, sans-serif" font-size="12" font-weight="bold" letter-spacing="1.8" fill="#805924">FORENSIC TOXICOLOGY</text>
 </svg>

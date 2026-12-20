@@ -13,7 +13,7 @@ The website resizes and compresses every photo by itself, so it loads fast on ph
 
 **Important:** photos of Dr Breidi must be real photos of him, not AI images. For the other photos, use your own photos or photos you have a licence for (for example from Unsplash or a paid stock site). Avoid anything that looks fake, too blue or too "stock".
 
-When `SHOW_DEMO_LABELS` is set to `false` in `src/content/site.ts`, any photo space without a photo disappears neatly. The headshot is the exception: it shows the "SB" monogram instead.
+When `SHOW_DEMO_LABELS` is set to `false` in `src/content/site.ts`, empty photo spaces disappear. A missing headshot falls back to the ToxWitness logo.
 
 ---
 
